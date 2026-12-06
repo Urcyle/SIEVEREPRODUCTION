@@ -1,0 +1,285 @@
+diff --color -ruN a/libCacheSim/libCacheSim/cache/eviction/Sieve.c b/libCacheSim/libCacheSim/cache/eviction/Sieve.c
+--- a/libCacheSim/libCacheSim/cache/eviction/Sieve.c	2024-08-01 20:22:17.000000000 -0700
++++ b/libCacheSim/libCacheSim/cache/eviction/Sieve.c	2026-10-19 19:13:43.609669466 -0700
+@@ -1,5 +1,11 @@
+ 
+ 
++#include <glib.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++
+ #include "../../dataStructure/hashtable/hashtable.h"
+ #include "../../include/libCacheSim/cache.h"
+ 
+@@ -7,13 +13,43 @@
+ extern "C" {
+ #endif
+ 
++/* Opt-in experimental parameters (docs/variant_protocol.md). With no
++ * parameters every field below keeps its default and the policy is exactly
++ * the pinned artifact's SIEVE:
++ *   max-freq=K        hit sets freq=min(freq+1,K); sweep decrements by one
++ *   ghost-ratio=g     ghost FIFO of floor(g*C) evicted IDs; a ghost hit is
++ *                     inserted with freq=1
++ *   age-period-x=m    visited bits are valid only in the epoch
++ *                     floor(n/(m*C)) in which they were set */
++typedef struct ghost_node {
++  obj_id_t id;
++  struct ghost_node *older;
++  struct ghost_node *newer;
++} ghost_node_t;
++
+ typedef struct {
+   cache_obj_t *q_head;
+   cache_obj_t *q_tail;
+ 
+   cache_obj_t *pointer;
++
++  int32_t max_freq;
++  int64_t ghost_cap;
++  int64_t age_period;
++  uint64_t req_idx;
++  uint64_t cur_epoch;
++  GHashTable *ghost_map;
++  ghost_node_t *ghost_oldest;
++  ghost_node_t *ghost_newest;
++  int64_t ghost_n;
++  bool ghost_hit_pending;
+ } Sieve_params_t;
+ 
++static void Sieve_parse_params(cache_t *cache, const char *params_str,
++                               double *ghost_ratio, int64_t *age_mult);
++static void ghost_push(Sieve_params_t *params, obj_id_t id);
++static bool ghost_take(Sieve_params_t *params, obj_id_t id);
++
+ // ***********************************************************************
+ // ****                                                               ****
+ // ****                   function declarations                       ****
+@@ -67,6 +103,22 @@
+   params->pointer = NULL;
+   params->q_head = NULL;
+   params->q_tail = NULL;
++  params->max_freq = 1;
++
++  double ghost_ratio = 0;
++  int64_t age_mult = 0;
++  if (cache_specific_params != NULL) {
++    Sieve_parse_params(cache, cache_specific_params, &ghost_ratio, &age_mult);
++  }
++  if (ghost_ratio > 0) {
++    params->ghost_cap = (int64_t)(ghost_ratio * (double)ccache_params.cache_size);
++    if (params->ghost_cap < 1) params->ghost_cap = 1;
++    params->ghost_map = g_hash_table_new(g_direct_hash, g_direct_equal);
++  }
++  if (age_mult > 0) {
++    params->age_period = age_mult * (int64_t)ccache_params.cache_size;
++    if (params->age_period < 1) params->age_period = 1;
++  }
+ 
+   return cache;
+ }
+@@ -77,6 +129,16 @@
+  * @param cache
+  */
+ static void Sieve_free(cache_t *cache) {
++  Sieve_params_t *params = (Sieve_params_t *)cache->eviction_params;
++  if (params->ghost_map != NULL) {
++    ghost_node_t *node = params->ghost_oldest;
++    while (node != NULL) {
++      ghost_node_t *next = node->newer;
++      free(node);
++      node = next;
++    }
++    g_hash_table_destroy(params->ghost_map);
++  }
+   free(cache->eviction_params);
+   cache_struct_free(cache);
+ }
+@@ -102,7 +164,41 @@
+  */
+ 
+ static bool Sieve_get(cache_t *cache, const request_t *req) {
++  Sieve_params_t *params = (Sieve_params_t *)cache->eviction_params;
++  if (params->age_period > 0) {
++    params->cur_epoch = params->req_idx / (uint64_t)params->age_period;
++    if (params->cur_epoch > UINT32_MAX) {
++      ERROR("Sieve age epoch exceeds 32 bits\n");
++      abort();
++    }
++  }
++  params->req_idx += 1;
++  /* A ghost hit is decided before any eviction caused by this miss. */
++  params->ghost_hit_pending = false;
++  if (params->ghost_map != NULL) {
++    params->ghost_hit_pending = ghost_take(params, req->obj_id);
++  }
+   bool ck_hit = cache_get_base(cache, req);
++#ifdef SIEVE_VARIANT_STATE_DEBUG
++  fprintf(stderr, "SIEVE_STATE hit=%d hand=", ck_hit ? 1 : 0);
++  if (params->pointer == NULL) {
++    fprintf(stderr, "none");
++  } else {
++    fprintf(stderr, "%llu", (unsigned long long)params->pointer->obj_id);
++  }
++  fprintf(stderr, " queue=");
++  for (cache_obj_t *obj = params->q_head; obj != NULL; obj = obj->queue.next) {
++    fprintf(stderr, "%s%llu:%d:%u", obj == params->q_head ? "" : ",",
++            (unsigned long long)obj->obj_id, obj->sieve.freq,
++            (unsigned)obj->sieve.epoch_stamp);
++  }
++  fprintf(stderr, " ghost=");
++  for (ghost_node_t *g = params->ghost_oldest; g != NULL; g = g->newer) {
++    fprintf(stderr, "%s%llu", g == params->ghost_oldest ? "" : ",",
++            (unsigned long long)g->id);
++  }
++  fprintf(stderr, "\n");
++#endif
+   return ck_hit;
+ }
+ 
+@@ -124,9 +220,17 @@
+  */
+ static cache_obj_t *Sieve_find(cache_t *cache, const request_t *req,
+                                const bool update_cache) {
++  Sieve_params_t *params = (Sieve_params_t *)cache->eviction_params;
+   cache_obj_t *cache_obj = cache_find_base(cache, req, update_cache);
+   if (cache_obj != NULL && update_cache) {
+-    cache_obj->sieve.freq = 1;
++    if (params->max_freq == 1) {
++      cache_obj->sieve.freq = 1;
++    } else if (cache_obj->sieve.freq < params->max_freq) {
++      cache_obj->sieve.freq += 1;
++    }
++    if (params->age_period > 0) {
++      cache_obj->sieve.epoch_stamp = (uint32_t)params->cur_epoch;
++    }
+   }
+ 
+   return cache_obj;
+@@ -147,7 +251,10 @@
+   Sieve_params_t *params = cache->eviction_params;
+   cache_obj_t *obj = cache_insert_base(cache, req);
+   prepend_obj_to_head(&params->q_head, &params->q_tail, obj);
+-  obj->sieve.freq = 0;
++  obj->sieve.freq = params->ghost_hit_pending ? 1 : 0;
++  obj->sieve.epoch_stamp =
++      params->age_period > 0 ? (uint32_t)params->cur_epoch : 0;
++  params->ghost_hit_pending = false;
+ 
+   return obj;
+ }
+@@ -221,14 +328,18 @@
+   /* if we have run one full around or first eviction */
+   cache_obj_t *obj = params->pointer == NULL ? params->q_tail : params->pointer;
+ 
+-  while (obj->sieve.freq > 0) {
++  /* A visited mark counts only in the epoch it was set when aging is on. */
++  while (obj->sieve.freq > 0 && (params->age_period == 0 ||
++                                 obj->sieve.epoch_stamp == (uint32_t)params->cur_epoch)) {
+     obj->sieve.freq -= 1;
+     obj = obj->queue.prev == NULL ? params->q_tail : obj->queue.prev;
+   }
+ 
+   params->pointer = obj->queue.prev;
++  obj_id_t evicted_id = obj->obj_id;
+   remove_obj_from_list(&params->q_head, &params->q_tail, obj);
+   cache_evict_base(cache, obj, true);
++  if (params->ghost_map != NULL) ghost_push(params, evicted_id);
+ }
+ 
+ static void Sieve_remove_obj(cache_t *cache, cache_obj_t *obj_to_remove) {
+@@ -265,6 +376,81 @@
+   return true;
+ }
+ 
++static void ghost_push(Sieve_params_t *params, obj_id_t id) {
++  ghost_node_t *node = (ghost_node_t *)malloc(sizeof(ghost_node_t));
++  node->id = id;
++  node->newer = NULL;
++  node->older = params->ghost_newest;
++  if (params->ghost_newest != NULL) params->ghost_newest->newer = node;
++  params->ghost_newest = node;
++  if (params->ghost_oldest == NULL) params->ghost_oldest = node;
++  g_hash_table_insert(params->ghost_map, GSIZE_TO_POINTER(id), node);
++  params->ghost_n += 1;
++  while (params->ghost_n > params->ghost_cap) {
++    ghost_node_t *drop = params->ghost_oldest;
++    params->ghost_oldest = drop->newer;
++    if (params->ghost_oldest != NULL) params->ghost_oldest->older = NULL;
++    else params->ghost_newest = NULL;
++    g_hash_table_remove(params->ghost_map, GSIZE_TO_POINTER(drop->id));
++    free(drop);
++    params->ghost_n -= 1;
++  }
++}
++
++static bool ghost_take(Sieve_params_t *params, obj_id_t id) {
++  ghost_node_t *node =
++      (ghost_node_t *)g_hash_table_lookup(params->ghost_map, GSIZE_TO_POINTER(id));
++  if (node == NULL) return false;
++  if (node->older != NULL) node->older->newer = node->newer;
++  else params->ghost_oldest = node->newer;
++  if (node->newer != NULL) node->newer->older = node->older;
++  else params->ghost_newest = node->older;
++  g_hash_table_remove(params->ghost_map, GSIZE_TO_POINTER(id));
++  free(node);
++  params->ghost_n -= 1;
++  return true;
++}
++
++static void Sieve_parse_params(cache_t *cache, const char *cache_specific_params,
++                               double *ghost_ratio, int64_t *age_mult) {
++  Sieve_params_t *params = (Sieve_params_t *)cache->eviction_params;
++  char *params_str = strdup(cache_specific_params);
++  char *old_params_str = params_str;
++  while (params_str != NULL && params_str[0] != '\0') {
++    char *key = strsep((char **)&params_str, "=");
++    char *value = strsep((char **)&params_str, ",");
++    while (params_str != NULL && *params_str == ' ') params_str++;
++    if (strcasecmp(key, "max-freq") == 0) {
++      long k = strtol(value, NULL, 10);
++      if (k < 1 || k > 255) {
++        ERROR("Sieve max-freq must be in [1,255]\n");
++        exit(1);
++      }
++      params->max_freq = (int32_t)k;
++    } else if (strcasecmp(key, "ghost-ratio") == 0) {
++      *ghost_ratio = strtod(value, NULL);
++      if (*ghost_ratio < 0) {
++        ERROR("Sieve ghost-ratio must be non-negative\n");
++        exit(1);
++      }
++    } else if (strcasecmp(key, "age-period-x") == 0) {
++      *age_mult = strtol(value, NULL, 10);
++      if (*age_mult < 0) {
++        ERROR("Sieve age-period-x must be non-negative\n");
++        exit(1);
++      }
++    } else if (strcasecmp(key, "print") == 0) {
++      printf("parameters: max-freq=%d,ghost-ratio=%.4f,age-period-x=%lld\n",
++             params->max_freq, *ghost_ratio, (long long)*age_mult);
++      exit(0);
++    } else {
++      ERROR("%s does not have parameter %s\n", cache->cache_name, key);
++      exit(1);
++    }
++  }
++  free(old_params_str);
++}
++
+ static void Sieve_verify(cache_t *cache) {
+   Sieve_params_t *params = cache->eviction_params;
+   int64_t n_obj = 0, n_byte = 0;
+diff --color -ruN a/libCacheSim/libCacheSim/include/libCacheSim/cacheObj.h b/libCacheSim/libCacheSim/include/libCacheSim/cacheObj.h
+--- a/libCacheSim/libCacheSim/include/libCacheSim/cacheObj.h	2024-08-01 20:22:17.000000000 -0700
++++ b/libCacheSim/libCacheSim/include/libCacheSim/cacheObj.h	2026-10-19 19:13:36.777130137 -0700
+@@ -123,6 +123,7 @@
+ 
+ typedef struct {
+   int32_t freq;
++  uint32_t epoch_stamp;  // used only when age-period-x > 0
+ } __attribute__((packed)) Sieve_obj_params_t;
+ 
+ typedef struct {
