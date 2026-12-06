@@ -1,0 +1,60 @@
+{
+  "fig4_own_traces": {
+    "metaCDN": [
+      "meta_reag",
+      "meta_rprn",
+      "meta_rnha"
+    ],
+    "wiki": [
+      "wiki_2016u",
+      "wiki_2019t",
+      "wiki_2019u"
+    ]
+  },
+  "fig4_own_max_distance_to_nearest_paper_dot": {
+    "SIEVE": 0.0019,
+    "ARC": 0.0018,
+    "LIRS": 0.0022,
+    "CACHEUS": 0.038,
+    "LHD": 0.0046,
+    "TwoQ": 0.0022,
+    "CLOCK": 0.0024,
+    "LRU": 0.002,
+    "TinyLFU": 0.0104,
+    "B-LRU": 0.0023,
+    "Hyperbolic": 0.0019
+  },
+  "fig4_snapshot_sieve_cells": 26,
+  "fig4_snapshot_sieve_max_distance": 0.0001,
+  "fig4_snapshot_deterministic_within_0.0005": [
+    207,
+    208
+  ],
+  "fig3_sieve_paper_mean_readoff": {
+    "large": 0.155,
+    "small": 0.083
+  },
+  "fig3_sieve_paper_mean_in_comparison": {
+    "large": 0.153,
+    "small": 0.083
+  },
+  "fig3_sieve_union_mean": {
+    "large": 0.1603,
+    "small": 0.0931
+  },
+  "fig3_union_clusters": {
+    "large": 47,
+    "small": 48
+  },
+  "fig3_spearman_union": {
+    "large": 0.991,
+    "small": 0.982
+  },
+  "fig8a_max_abs_difference": 0.0007,
+  "fig9a_max_abs_difference": 0.0018,
+  "fig11_printed_equal": [
+    18,
+    18
+  ],
+  "fig1_paper_sieve_mean_reduction": 0.1883
+}

@@ -1,0 +1,128 @@
+{
+  "dev_candidates": {
+    "ghost-fp=0.5|0.001": {
+      "n": 9,
+      "median": 0.468,
+      "min": 0.08,
+      "max": 16.85
+    },
+    "ghost-fp=0.5,ghost-adapt=0.25:1.0|0.001": {
+      "n": 9,
+      "median": 0.271,
+      "min": 0.079,
+      "max": 15.076
+    },
+    "ghost-fp=1.0,ghost-adapt=0.1:2.0|0.001": {
+      "n": 9,
+      "median": 0.339,
+      "min": 0.042,
+      "max": 13.308
+    },
+    "ghost-fp=0.5,victim-k=2|0.001": {
+      "n": 1,
+      "median": 0.468,
+      "min": 0.468,
+      "max": 0.468
+    },
+    "probation=0.1|0.001": {
+      "n": 9,
+      "median": -1.276,
+      "min": -4.911,
+      "max": 18.287
+    },
+    "probation=0.25|0.001": {
+      "n": 9,
+      "median": -0.972,
+      "min": -8.959,
+      "max": 18.286
+    },
+    "probation=0.5|0.001": {
+      "n": 9,
+      "median": -0.749,
+      "min": -129.979,
+      "max": 18.27
+    },
+    "ghost-fp=0.5|0.1": {
+      "n": 8,
+      "median": 1.052,
+      "min": 0.0,
+      "max": 2.328
+    },
+    "ghost-fp=0.5,ghost-adapt=0.25:1.0|0.1": {
+      "n": 8,
+      "median": 0.535,
+      "min": 0.0,
+      "max": 2.279
+    },
+    "ghost-fp=1.0,ghost-adapt=0.1:2.0|0.1": {
+      "n": 8,
+      "median": 0.399,
+      "min": 0.0,
+      "max": 2.393
+    },
+    "probation=0.1|0.1": {
+      "n": 9,
+      "median": -1.654,
+      "min": -3.092,
+      "max": 1.324
+    },
+    "probation=0.25|0.1": {
+      "n": 8,
+      "median": -1.137,
+      "min": -3.388,
+      "max": 0.022
+    },
+    "probation=0.5|0.1": {
+      "n": 8,
+      "median": -1.117,
+      "min": -23.309,
+      "max": 0.022
+    }
+  },
+  "cost_benefit": {
+    "0.001": {
+      "traces": [
+        "meta_reag",
+        "meta_rnha",
+        "meta_rprn",
+        "twitter_cluster10",
+        "twitter_cluster26",
+        "wiki_2019t"
+      ],
+      "dev_median": {
+        "0.25": 0.31,
+        "0.5": 0.451,
+        "1.0": 0.599,
+        "2.0": 0.747,
+        "4.0": 0.851
+      },
+      "sealed_mean": {
+        "0.25": 4.234,
+        "0.5": 4.271,
+        "1.0": 4.139
+      }
+    },
+    "0.1": {
+      "traces": [
+        "meta_reag",
+        "meta_rnha",
+        "meta_rprn",
+        "twitter_cluster10",
+        "twitter_cluster26",
+        "wiki_2019t"
+      ],
+      "dev_median": {
+        "0.25": 0.744,
+        "0.5": 1.052,
+        "1.0": 0.981,
+        "2.0": 0.716,
+        "4.0": 0.845
+      },
+      "sealed_mean": {
+        "0.25": 0.051,
+        "0.5": -0.415,
+        "1.0": -1.058
+      }
+    }
+  }
+}

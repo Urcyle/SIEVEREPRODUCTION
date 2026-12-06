@@ -361,6 +361,7 @@ def main() -> None:
 
         # The share-of-deficit table, which is the study's strongest positive claim.
     corrected_checks(head if head_path.is_file() else [])
+    replication_and_sensitivity_checks()
 
     print()
     print(f"{len(TRUE)} passed, {len(FALSE)} failed")
@@ -474,6 +475,65 @@ def corrected_checks(head: list[dict]) -> None:
                       "+6.91%", "40 of 42", "24.57%"):
             flat = " ".join(text.split())
             check(f"paper states {token}", True, token in flat)
+
+
+def replication_and_sensitivity_checks() -> None:
+    """The paper's replication tables and sensitivity numbers, recomputed from the raw records (not from the
+    figure scripts' JSON), so a figure-script bug cannot hide behind its own output."""
+    need = [ROOT / "config/paper_fig4_points.csv", ROOT / "local_results/independent_replication/fig3_twitter_means.csv",
+            ROOT / "local_results/independent_replication/summary.json",
+            ROOT / "local_results/instructions/figure11_printed_miss_ratio_check.csv"]
+    runs = [ROOT / "local_results/online_baselines_public_extension/public_twelve_subset.csv",
+            ROOT / "local_results/wiki_2016u_extension/wiki_2016u_extension.csv",
+            ROOT / "local_results/wiki_2019u_extension/wiki_2019u_extension.csv"]
+    if not all(p.is_file() for p in need + runs):
+        print("SKIP  replication checks: inputs missing")
+        return
+    fam = {"metaCDN": ("meta_reag", "meta_rprn", "meta_rnha"), "wiki": ("wiki_2016u", "wiki_2019t", "wiki_2019u")}
+    size = {"large": "0.1", "small": "0.001"}
+    ours = [r for p in runs for r in csv.DictReader(p.open())]
+    paper = list(csv.DictReader(need[0].open()))
+    flat = " ".join(PAPER.read_text().split()) if PAPER.is_file() else ""
+    for ds, traces in fam.items():
+        for lab, fr in size.items():
+            o = [float(r["reduction_from_fifo"]) for r in ours if r["policy"] == "sieve" and r["trace"] in traces
+                 and r["capacity_fraction"] == fr]
+            q = [float(r["value"]) for r in paper if r["algo"] == "SIEVE" and r["dataset"] == ds and r["size_label"] == lab]
+            check(f"paper states ours {ds} {lab} {min(o):.3f}-{max(o):.3f}", True, f"{min(o):.3f}-{max(o):.3f}" in flat)
+            check(f"paper states [1] {ds} {lab} {min(q):.3f}-{max(q):.3f}", True, f"{min(q):.3f}-{max(q):.3f}" in flat)
+    worst = max(min(abs(float(o["reduction_from_fifo"]) - float(p["value"])) for p in paper
+                    if p["algo"] == "SIEVE" and p["dataset"] == ds and p["size_label"] == lab)
+                for ds, traces in fam.items() for lab, fr in size.items() for o in ours
+                if o["policy"] == "sieve" and o["trace"] in traces and o["capacity_fraction"] == fr)
+    check("SIEVE max distance to nearest paper dot (0.0019)", 0.0019, round(worst, 4))
+    m = {r["size"]: r for r in csv.DictReader(need[1].open()) if r["algo"] == "SIEVE"}
+    check("Twitter union mean SIEVE 10% (0.160)", 0.160, round(float(m["large"]["union_mean"]), 3))
+    check("Twitter union mean SIEVE 0.1% (0.093)", 0.093, round(float(m["small"]["union_mean"]), 3))
+    check("Twitter union clusters 47 / 48", (47, 48), (int(m["large"]["union_n"]), int(m["small"]["union_n"])))
+    summ = json.loads(need[2].read_text())
+    check("rank correlation 0.991 / 0.982", (0.991, 0.982),
+          (summ["fig3_spearman_of_means_vs_paper"]["large/union_mean"], summ["fig3_spearman_of_means_vs_paper"]["small/union_mean"]))
+    check("second run: 26 SIEVE cells within 0.0001", (26, 0.0001),
+          (summ["fig4_theirs_sieve_cells"], summ["fig4_theirs_sieve_max_distance_to_nearest_dot"]))
+    check("Fig. 8a max difference 0.0007", 0.0007, round(summ["fig8a_max_abs_ours10k_minus_paper_excluding_LFU"], 4))
+    check("Fig. 9a max difference 0.0018", 0.0018, summ["fig9a_max_abs_ours_minus_paper"])
+    f11 = list(csv.DictReader(need[3].open()))
+    check("Fig. 11 printed values equal 18 of 18", (18, 18), (sum(r["equal_at_two_decimals"] == "True" for r in f11), len(f11)))
+    # sensitivity: development medians over the six traces measured at every table size
+    rows = list(csv.DictReader((OUT / "cells.csv").open()))
+    base = {(r["trace"], r["fraction"]): int(r["n_miss"]) for r in rows if r["config"] == "base"}
+    rel = {}
+    for r in rows:
+        if r["config"].startswith("ghost-fp=") and "," not in r["config"]:
+            k = (r["trace"], r["fraction"])
+            rel.setdefault(r["config"], {})[k] = 100 * (base[k] - int(r["n_miss"])) / base[k]
+    common = set.intersection(*(set(v) for v in rel.values()))
+    med = lambda g, fr: statistics.median(rel[f"ghost-fp={g}"][k] for k in common if k[1] == fr)
+    check("dev median 0.1% at 0.25 (+0.31%)", 0.31, round(med("0.25", "0.001"), 2))
+    check("dev median 0.1% at 4.0 (+0.85%)", 0.85, round(med("4.0", "0.001"), 2))
+    check("dev median 10% at 0.5 (+1.05%)", 1.05, round(med("0.5", "0.1"), 2))
+    for token in ("0.0019", "0.991", "0.982", "18 of 18", "+0.31%", "+0.85%", "+1.05%"):
+        check(f"paper states {token}", True, token in flat)
 
 
 def _requests(key: tuple[str, str]) -> int:
