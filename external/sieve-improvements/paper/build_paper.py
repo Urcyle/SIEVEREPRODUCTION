@@ -43,7 +43,7 @@ ESCAPES = {
     "≤": r"$\leq$", "±": r"$\pm$", "→": r"$\rightarrow$", "°": r"$^\circ$",
     "\u00a0": "~", "…": r"\ldots{}",
     # U+2212 has no glyph in the Times/Courier T1 fonts: without this every negative number loses its sign.
-    "−": r"\textminus{}",
+    "−": r"\textminus{}", "α": r"$\alpha$",
 }
 
 
@@ -76,6 +76,10 @@ def inline(text: str) -> str:
     text = re.sub("\x02(.+?)\x03", lambda m: r"\textbf{" + m.group(1) + "}", text)
     text = re.sub("\x04(.+?)\x05", lambda m: r"\emph{" + m.group(1) + "}", text)
     text = re.sub("\x00(.+?)\x01", lambda m: r"\texttt{" + m.group(1) + "}", text)
+    # Cross-references: @fig:name and @tab:name become numbered references to the matching {#...} label.
+    text = re.sub(r"@(fig|tab):([A-Za-z0-9-]+)",
+                  lambda m: ("Fig.~" if m.group(1) == "fig" else "Table~") + r"\ref{" + m.group(1) + ":" + m.group(2) + "}",
+                  text)
     return text
 
 
@@ -119,7 +123,8 @@ def convert(md: str) -> str:
             body.append(r"\begin{table}[!htb]\centering\footnotesize")
         if not caption:
             raise SystemExit(f"table without a 'Table:' caption line: {' | '.join(header)}")
-        body.append(r"\caption{" + inline(escape(caption.pop())) + "}")  # IEEE style: caption above
+        text_, label = re.match(r"(.*?)\s*(?:\{#(tab:[A-Za-z0-9-]+)\})?$", caption.pop()).groups()
+        body.append(r"\caption{" + inline(escape(text_)) + "}" + (r"\label{" + label + "}" if label else ""))
         body.append("\\begin{tabular}{" + spec + "}")
         body.append(r"\hline")
         header = header + [""] * (columns - len(header))
@@ -127,7 +132,9 @@ def convert(md: str) -> str:
         body.append(r"\hline")
         for row in rows:
             row = row + [""] * (columns - len(row))
-            body.append(" & ".join(inline(escape(cell)) for cell in row[:columns]) + r" \\")
+            line = " & ".join(inline(escape(cell)) for cell in row[:columns]) + r" \\"
+            # A row that starts with "[" right after "\\" would be read as its optional spacing argument.
+            body.append("{}" + line if line.startswith("[") else line)
         body.append(r"\hline")
         body.append(r"\end{tabular}")
         body.append(r"\end{table*}" if span else r"\end{table}")
@@ -188,7 +195,7 @@ def convert(md: str) -> str:
             index += 1
             continue
 
-        image = re.match(r"!\[(.*?)\]\((.+?)\)(\{wide\})?", stripped)
+        image = re.match(r"!\[(.*?)\]\((.+?)\)(\{wide\})?(?:\{#(fig:[A-Za-z0-9-]+)\})?", stripped)
         if image:
             name = Path(image.group(2)).name
             source = FIGS_V2 / name if (FIGS_V2 / name).is_file() else FIGS / name
@@ -200,7 +207,8 @@ def convert(md: str) -> str:
             env, width = ("figure*", r"\textwidth") if image.group(3) else ("figure", r"\columnwidth")
             body.append(r"\begin{" + env + "}" + ("[!t]" if image.group(3) else "[!htb]") + r"\centering")
             body.append(r"\includegraphics[width=" + width + "]{" + f"figures/{source.name}" + "}")
-            body.append(r"\caption{\footnotesize " + inline(escape(image.group(1))) + "}")
+            body.append(r"\caption{\footnotesize " + inline(escape(image.group(1))) + "}"
+                        + (r"\label{" + image.group(4) + "}" if image.group(4) else ""))
             body.append(r"\end{" + env + "}")
             index += 1
             continue
@@ -227,6 +235,10 @@ def convert(md: str) -> str:
                 body.append(inline(escape(" ".join(paragraph))))
                 body.append(r"\end{abstract}")
                 abstract_done = True
+                continue
+            if title.lower().startswith("acknowledg"):  # IEEE: unnumbered
+                body.append(r"\section*{Acknowledgment}")
+                index += 1
                 continue
             if title.lower().startswith("references"):
                 body.append(r"\begin{thebibliography}{99}\footnotesize")
@@ -297,10 +309,11 @@ def convert(md: str) -> str:
         r"\renewcommand{\floatpagefraction}{0.75}\renewcommand{\dblfloatpagefraction}{0.75}",
         r"\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}\setcounter{dbltopnumber}{3}",
         r"\begin{document}",
-        r"\title{" + (inline(escape(titles[0])).replace(": ", r":\\", 1) if titles else "Untitled") + "}",
+        r"\title{" + (re.sub(r"([:?]) ", r"\1\\\\", inline(escape(titles[0])), count=1) if titles else "Untitled") + "}",
         # Double-blind: no names, no institution, no acknowledgements.
         r"\author{\IEEEauthorblockN{Anonymous Submission}}",
         r"\maketitle",
+        r"\thispagestyle{plain}\pagestyle{plain}",  # ISPASS: number the pages
     ] + body + [r"\end{document}"]) + "\n"
 
 

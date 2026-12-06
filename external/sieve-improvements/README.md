@@ -5,8 +5,16 @@ pre-registered rule on 29 held-out Twitter clusters. Round two asks a follow-up 
 size is a parameter hold up on sealed traces under a stricter protocol? The ghost here is a direct-mapped table of
 ⌊g·C⌋ 32-bit fingerprints, costing 33·g bits per cache slot.
 
-Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (154 checks, all
+Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (181 checks, all
 passing).
+
+## Replication baseline
+
+The improvement is measured against SIEVE as reproduced in the authors' simulator (commit `0861f82`). On the six public
+Meta CDN and Wiki traces of the SIEVE paper's Figure 4, our SIEVE points lie within 0.0019 of the paper's. On Twitter,
+the ranking of eleven policies matches the paper's (rank correlation 0.991 at 10%, 0.982 at 0.1%). All 18 printed miss
+ratios in its Figure 11 are reproduced at two decimals. The paper's values and ours are drawn in separate figures
+(`paper_fig4_points`, `repro_fig4_points`) by `scripts/replication_for_paper.py`.
 
 ## Results, corrected on 2026-12-06
 
@@ -41,7 +49,7 @@ The folder keeps the study's relative layout, so the scripts run from here uncha
 The raw per-run records (`local_results/improvement/runs/*/complete.json`, `sim.log`) and the review re-run logs
 are published with local paths replaced by placeholders: `<KINGSTON>/` and `<KINGSTON1>/` for the trace drives,
 `<scratch>/` for a temporary trace copy, and repository-relative binary paths. Every count and spec field is
-otherwise unchanged, and the verifier re-derives all 154 checks from these copies. The traces themselves are not
+otherwise unchanged, and the verifier re-derives all 181 checks from these copies. The traces themselves are not
 in the repository; see the main README for where to download them.
 
 ## Rebuilding
@@ -50,6 +58,8 @@ in the repository; see the main README for where to download them.
 python3 -B scripts/verify_improvement_numbers.py      # re-derive every number in the paper and reports
 python3 -B scripts/sealed_verdict.py                  # apply Rules A and B to the sealed cells
 python3 -B scripts/improvement_figures_v2.py          # figures from saved results
+python3 -B scripts/improvement_figures_extra.py       # candidate and cost-benefit figures
+python3 -B scripts/replication_for_paper.py           # replication figures and summary
 python3 -B paper/build_paper.py                       # paper/main.pdf (needs tectonic)
 python3 presentation/build_deck.py                    # presentation/SIEVE-Improvements.pptx (needs python-pptx)
 ```
