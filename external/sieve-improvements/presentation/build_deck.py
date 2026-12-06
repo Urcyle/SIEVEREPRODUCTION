@@ -1,0 +1,698 @@
+#!/usr/bin/env python3
+"""Build the round-two improvement deck in the design of "SIEVE Presentation III.pptx".
+
+The original deck is the template: its theme (Arial; navy 16325C, orange F7861C, card grey EEF1F6), its two
+layouts (TITLE_DARK, CONTENT), its footer and slide-number placeholder are reused, and every slide is composed
+from the same shape vocabulary (28 pt navy titles, 18 pt orange section heads, rounded grey cards, stat cards,
+gate cards with status pills, step boxes, speaker tags, the A-F queue motif). Charts are native clustered
+column or bar charts styled like the original's (13 pt navy in-chart title, D9DEE7 gridlines, 10 pt labels,
+legend at the bottom).
+
+Every number is read from a saved record of the study at build time, or is quoted from a document that the
+study's verifier (scripts/verify_improvement_numbers.py) checks against saved records:
+
+  local_results/improvement/figures_v2/figure_data.json      sealed, development, share-of-gap, headroom
+  local_results/improvement/review_20261206/consistency_corrected.csv   21-trace panel at exact sizes
+  local_results/improvement/review_20261206/cloudphysics_w01/summary.csv
+
+  STUDY_ROOT=/path/to/study TEMPLATE=/path/to/template.pptx  python3 build_deck.py
+"""
+from __future__ import annotations
+
+import copy
+import csv
+import json
+import os
+import statistics
+from pathlib import Path
+
+from lxml import etree
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.dml.color import RGBColor
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION, XL_TICK_LABEL_POSITION
+from pptx.enum.dml import MSO_THEME_COLOR
+from pptx.enum.shapes import MSO_SHAPE, PP_PLACEHOLDER
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.util import Emu, Inches, Pt
+
+HERE = Path(__file__).resolve().parent
+# Inputs: the round-one deck as template, and the study folder. Both default to this folder's neighbours, which is
+# where they sit in the published bundle (presentation/template/, and the bundle root one level up).
+TEMPLATE = Path(os.environ.get("TEMPLATE", HERE / "template/SIEVE-Presentation-III.pptx"))
+STUDY = Path(os.environ.get("STUDY_ROOT", HERE.parent))
+OUT = HERE / "SIEVE-Improvements.pptx"
+FOOTER = "CSCI 7645 System Programming  |  Improvement, round two  |  ghost list"
+
+NAVY, ORANGE = RGBColor(0x16, 0x32, 0x5C), RGBColor(0xF7, 0x86, 0x1C)
+INK, GRID, MUTED = RGBColor(0x1F, 0x29, 0x37), RGBColor(0xD9, 0xDE, 0xE7), RGBColor(0x8A, 0x94, 0xA6)
+GREEN, RED, AMBER = RGBColor(0x2E, 0x8B, 0x57), RGBColor(0xC0, 0x39, 0x2B), RGBColor(0xD4, 0xA0, 0x17)
+FP1, FP2, FP3 = RGBColor(0x7B, 0x4F, 0xB0), RGBColor(0xA9, 0x8A, 0xD0), RGBColor(0xD5, 0xC5, 0xE8)
+SUB, WHITE = RGBColor(0xC9, 0xD6, 0xEA), RGBColor(0xFF, 0xFF, 0xFF)
+
+# --------------------------------------------------------------------------------------------- data
+FIG = json.loads((STUDY / "local_results/improvement/figures_v2/figure_data.json").read_text())
+PANEL = list(csv.DictReader((STUDY / "local_results/improvement/review_20261206/consistency_corrected.csv").open()))
+CLOUD = {r["fraction"]: r for r in csv.DictReader(
+    (STUDY / "local_results/improvement/review_20261206/cloudphysics_w01/summary.csv").open())}
+
+
+def panel_median(prefix: str, fraction: str, config: str = "ghost-fp=0.25") -> float:
+    return statistics.median(float(r[config]) for r in PANEL
+                             if r["trace"].startswith(prefix) and r["fraction"] == fraction)
+
+
+FIU_MED = panel_median("fiu", "0.001")
+MSR_MED = panel_median("msr", "0.001")
+TEN_MED = statistics.median(float(r["ghost-fp=0.25"]) for r in PANEL if r["fraction"] == "0.1")
+NEG = sum(float(r["ghost-fp=0.25"]) < 0 for r in PANEL)
+CLOUD_SMALL = float(CLOUD["0.001"]["ghost-fp=0.25"])
+assert (round(FIU_MED, 2), round(MSR_MED, 2), round(TEN_MED, 2), NEG, round(CLOUD_SMALL, 2)) == \
+    (9.14, 1.33, 1.14, 0, 6.91), "saved records disagree with the numbers this deck was written for"
+
+# --------------------------------------------------------------------------------------------- template
+prs = Presentation(str(TEMPLATE))
+for sld in list(prs.slides._sldIdLst):  # drop the original slides; keep theme, master and layouts
+    prs.part.drop_rel(sld.rId)
+    prs.slides._sldIdLst.remove(sld)
+DARK = prs.slide_layouts.get_by_name("TITLE_DARK")
+CONTENT = prs.slide_layouts.get_by_name("CONTENT")
+for shape in CONTENT.shapes:  # the footer lives on the layout
+    if shape.has_text_frame and "Presentation III" in shape.text_frame.text:
+        runs = shape.text_frame.paragraphs[0].runs
+        runs[0].text = FOOTER
+        for extra in runs[1:]:
+            extra.text = ""
+SLDNUM = next(ph for ph in CONTENT.placeholders if ph.placeholder_format.type == PP_PLACEHOLDER.SLIDE_NUMBER)
+
+
+# --------------------------------------------------------------------------------------------- helpers
+def text(slide, x, y, w, h, paras, size=14, bold=False, color=MSO_THEME_COLOR.TEXT_1, anchor="t",
+         align=None, bullets=False, space_after=6, name=None, italic=False, hang=None):
+    """A text box in the original's style: zero insets, wrap, scheme colours. `paras` is a str or a list of
+    paragraphs; a paragraph may be a list of (text, options) runs."""
+    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    if name:
+        box.name = name
+    tf = box.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = {"t": MSO_ANCHOR.TOP, "ctr": MSO_ANCHOR.MIDDLE, "b": MSO_ANCHOR.BOTTOM}[anchor]
+    for i, para in enumerate([paras] if isinstance(paras, str) else paras):
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        if align is not None:
+            p.alignment = align
+        if bullets:
+            pPr = p._p.get_or_add_pPr()
+            pPr.set("marL", "177800")
+            pPr.set("indent", "-177800")
+            etree.SubElement(pPr, qn("a:buSzPct")).set("val", "100000")
+            etree.SubElement(pPr, qn("a:buChar")).set("char", "•")
+        elif hang:  # hanging indent, so a wrapped line aligns under the text rather than a leading label
+            pPr = p._p.get_or_add_pPr()
+            pPr.set("marL", str(int(hang * 914400)))
+            pPr.set("indent", str(-int(hang * 914400)))
+        if space_after:
+            p.space_after = Pt(space_after)
+        for chunk, opt in (para if isinstance(para, list) else [(para, {})]):
+            r = p.add_run()
+            r.text = chunk
+            r.font.size = Pt(opt.get("size", size))
+            r.font.bold = opt.get("bold", bold)
+            r.font.italic = opt.get("italic", italic)
+            c = opt.get("color", color)
+            if isinstance(c, RGBColor):
+                r.font.color.rgb = c
+            else:
+                r.font.color.theme_color = c
+    return box
+
+
+def rect(slide, x, y, w, h, fill, shape=MSO_SHAPE.ROUNDED_RECTANGLE, adj=0.03077, name=None):
+    s = slide.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h))
+    if name:
+        s.name = name
+    if shape == MSO_SHAPE.ROUNDED_RECTANGLE:
+        s.adjustments[0] = adj
+    s.fill.solid()
+    if isinstance(fill, RGBColor):
+        s.fill.fore_color.rgb = fill
+    else:
+        s.fill.fore_color.theme_color = fill
+    s.line.fill.background()
+    s.shadow.inherit = False
+    return s
+
+
+def card(slide, x, y, w, h, name="card", adj=0.03077):
+    return rect(slide, x, y, w, h, MSO_THEME_COLOR.BACKGROUND_2, adj=adj, name=name)
+
+
+def head(slide, x, y, w, label):
+    text(slide, x, y, w, 0.4, label, size=18, bold=True, color=MSO_THEME_COLOR.ACCENT_1, space_after=0)
+
+
+def title_ph(slide):
+    """The template's title placeholders use idx 100, so python-pptx's `shapes.title` (idx 0) misses them."""
+    return next(ph for ph in slide.placeholders if ph.placeholder_format.type == PP_PLACEHOLDER.TITLE)
+
+
+def set_title(slide, title, size):
+    ph = title_ph(slide)
+    ph.text_frame.text = title
+    for r in ph.text_frame.paragraphs[0].runs:
+        r.font.size, r.font.bold = Pt(size), True
+
+
+def content_slide(title, speaker, notes):
+    s = prs.slides.add_slide(CONTENT)
+    set_title(s, title, 28)
+    title_ph(s).text_frame.paragraphs[0].runs[0].font.color.theme_color = MSO_THEME_COLOR.TEXT_2
+    s.shapes._spTree.append(copy.deepcopy(SLDNUM._element))
+    rect(s, 10.90, 6.98, 1.25, 0.32, MSO_THEME_COLOR.BACKGROUND_2, adj=0.5, name="speaker tag")
+    text(s, 10.90, 6.98, 1.25, 0.32, speaker, size=10, bold=True, color=MSO_THEME_COLOR.TEXT_2, anchor="ctr",
+         align=PP_ALIGN.CENTER, space_after=0)
+    s.notes_slide.notes_text_frame.text = notes
+    return s
+
+
+def stat(slide, x, y, w, value, label, h=1.15):
+    card(slide, x, y, w, h, name="stat card", adj=0.06957)
+    text(slide, x + 0.15, y + 0.1, w - 0.3, 0.55, value, size=28, bold=True, color=MSO_THEME_COLOR.TEXT_2,
+         anchor="ctr", space_after=0)
+    text(slide, x + 0.15, y + 0.68, w - 0.3, h - 0.72, label, size=12, space_after=0)
+
+
+def pill(slide, x, y, label, fill, w=1.2, h=0.4):
+    rect(slide, x, y, w, h, fill, adj=0.5)
+    text(slide, x, y, w, h, label, size=11, bold=True, color=WHITE, anchor="ctr", align=PP_ALIGN.CENTER,
+         space_after=0)
+
+
+def gate(slide, x, y, w, tag, title, body, status, fill):
+    card(slide, x, y, w, 0.96, name=f"gate {tag}", adj=0.06)
+    text(slide, x + 0.12, y, 0.55, 0.96, tag, size=18, bold=True, color=MSO_THEME_COLOR.TEXT_2, anchor="ctr",
+         space_after=0)
+    text(slide, x + 0.7, y + 0.08, w - 2.2, 0.3, title, size=13, bold=True, color=MSO_THEME_COLOR.TEXT_2,
+         space_after=0)
+    text(slide, x + 0.7, y + 0.38, w - 2.15, 0.55, body, size=11, space_after=0)
+    pill(slide, x + w - 1.33, y + 0.28, status, fill)
+
+
+def queue(slide, x, y, size, letters, fills, hand_at, hand_label_color=MSO_THEME_COLOR.BACKGROUND_1,
+          hand_fill=GREEN, gap=0.1):
+    for i, (ch, f) in enumerate(zip(letters, fills)):
+        bx = x + i * (size + gap)
+        box = rect(slide, bx, y, size, size, f, adj=0.1)
+        # the template outlines each square: orange in orange, navy in AFC0D9 (visible on the dark slide)
+        box.line.color.rgb = {WHITE: INK, NAVY: RGBColor(0xAF, 0xC0, 0xD9)}.get(f, f)
+        box.line.width = Pt(1.25)
+        text(slide, bx, y, size, size, ch, size=18, bold=True, color=WHITE if f != WHITE else INK, anchor="ctr",
+             align=PP_ALIGN.CENTER, space_after=0)
+    hx = x + hand_at * (size + gap) + size / 2
+    rect(slide, hx - 0.13, y + size + 0.08, 0.26, 0.36, hand_fill, shape=MSO_SHAPE.UP_ARROW)
+    text(slide, hx - 0.5, y + size + 0.46, 1.0, 0.25, "hand", size=11, bold=True, color=hand_label_color,
+         align=PP_ALIGN.CENTER, space_after=0)
+
+
+def style_chart(chart, title, colors, number_format="0.0", labels=True, legend=True, label_size=10):
+    chart.font.size = Pt(10)
+    chart.font.name = "Arial"
+    chart.font.color.rgb = INK
+    chart.has_title = True
+    tf = chart.chart_title.text_frame
+    tf.text = title
+    r = tf.paragraphs[0].runs[0]
+    r.font.size, r.font.bold = Pt(13), False
+    r.font.color.rgb = NAVY
+    plot = chart.plots[0]
+    plot.gap_width = 60
+    plot.overlap = 0
+    for ser, col in zip(plot.series, colors):
+        ser.format.fill.solid()
+        ser.format.fill.fore_color.rgb = col
+        ser.invert_if_negative = False
+    va = chart.value_axis
+    va.has_major_gridlines = True
+    va.major_gridlines.format.line.color.rgb = GRID
+    va.major_gridlines.format.line.width = Pt(0.75)
+    va.format.line.fill.background()
+    va.tick_labels.font.size = Pt(10)
+    va.tick_labels.number_format = "General"
+    va.tick_labels.number_format_is_linked = False
+    ca = chart.category_axis
+    ca.tick_labels.font.size = Pt(10)
+    ca.format.line.color.rgb = GRID
+    ca.has_major_gridlines = False
+    ca.tick_label_position = XL_TICK_LABEL_POSITION.LOW  # labels below the plot, clear of negative bars
+    if labels:
+        plot.has_data_labels = True
+        dl = plot.data_labels
+        dl.number_format = number_format
+        dl.number_format_is_linked = False
+        dl.font.size = Pt(label_size)
+        dl.font.color.rgb = INK
+        dl.position = XL_LABEL_POSITION.OUTSIDE_END
+    chart.has_legend = legend
+    if legend:
+        chart.legend.position = XL_LEGEND_POSITION.BOTTOM
+        chart.legend.include_in_layout = False
+        chart.legend.font.size = Pt(11)
+
+
+def column_chart(slide, x, y, w, h, categories, series, title, colors, kind=XL_CHART_TYPE.COLUMN_CLUSTERED, **kw):
+    data = CategoryChartData()
+    data.categories = categories
+    for name, values in series:
+        data.add_series(name, values)
+    frame = slide.shapes.add_chart(kind, Inches(x), Inches(y), Inches(w), Inches(h), data)
+    style_chart(frame.chart, title, colors, **kw)
+    return frame.chart
+
+
+def table(slide, x, y, widths, rows, row_h=0.36, size=11, fills=None):
+    """Original table style: navy header with white bold text, D9DEE7 hairlines, white body. `fills` maps
+    (row, col) to a status colour, which renders that cell as a coloured status cell with white bold text."""
+    fills = fills or {}
+    shape = slide.shapes.add_table(len(rows), len(widths), Inches(x), Inches(y), Inches(sum(widths)),
+                                   Inches(row_h * len(rows)))
+    tbl = shape.table
+    tblPr = tbl._tbl.tblPr
+    for attr in list(tblPr.attrib):
+        del tblPr.attrib[attr]
+    for child in list(tblPr):
+        tblPr.remove(child)
+    for c, w in enumerate(widths):
+        tbl.columns[c].width = Inches(w)
+    for r, row in enumerate(rows):
+        tbl.rows[r].height = Inches(row_h)
+        for c, value in enumerate(row):
+            cell = tbl.cell(r, c)
+            cell.margin_left = cell.margin_right = Emu(91440)
+            cell.margin_top = cell.margin_bottom = Emu(45720)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            tf = cell.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER if (r == 0 or c > 0) else PP_ALIGN.LEFT
+            run = p.add_run()
+            run.text = value
+            run.font.size = Pt(12 if r == 0 else size)
+            run.font.bold = r == 0 or (r, c) in fills
+            if r == 0:
+                run.font.color.theme_color = MSO_THEME_COLOR.BACKGROUND_1
+            elif (r, c) in fills:
+                run.font.color.rgb = WHITE
+            else:
+                run.font.color.theme_color = MSO_THEME_COLOR.TEXT_1
+            tcPr = cell._tc.get_or_add_tcPr()
+            for side in ("a:lnL", "a:lnR", "a:lnT", "a:lnB"):  # schema order: borders, then fill
+                ln = etree.SubElement(tcPr, qn(side), w="9525", cap="flat", cmpd="sng", algn="ctr")
+                etree.SubElement(etree.SubElement(ln, qn("a:solidFill")), qn("a:srgbClr")).set("val", "D9DEE7")
+                etree.SubElement(ln, qn("a:prstDash")).set("val", "solid")
+            fill = etree.SubElement(tcPr, qn("a:solidFill"))
+            if r == 0:
+                etree.SubElement(fill, qn("a:schemeClr")).set("val", "tx2")
+            else:
+                etree.SubElement(fill, qn("a:srgbClr")).set("val", str(fills.get((r, c), WHITE)))
+    return tbl
+
+
+def note(slide, x, y, w, h, body, size=11, italic=True):
+    return text(slide, x, y, w, h, body, size=size, space_after=0, italic=italic)
+
+
+# ============================================================================================ slide 1
+s = prs.slides.add_slide(DARK)
+text(s, 0.9, 1.0, 9.0, 0.4, "CSCI 7645   |   IMPROVEMENT, ROUND TWO", size=14, bold=True,
+     color=MSO_THEME_COLOR.ACCENT_1, space_after=0)
+set_title(s, "A ghost list for SIEVE, round two: a failed finalist and a corrected panel", 40)
+text(s, 0.9, 3.55, 11.0, 0.8, "A sized fingerprint ghost, frozen on development data and tested once on sealed "
+     "traces, with the corrections from our own review", size=20, color=SUB, space_after=0)
+text(s, 0.9, 4.75, 8.0, 0.45, "Kevin Arthur   and   Urcyle Umurangamirwa", size=22, bold=True,
+     color=MSO_THEME_COLOR.BACKGROUND_1, space_after=0)
+text(s, 0.9, 5.35, 7.4, 0.7, ["Paper: Zhang, Yang, Yue, Vigfusson and Rashmi, \"SIEVE is Simpler than LRU\", NSDI 2024",
+                               "Round one: SIEVE-G (Presentation III)", "Code and results: github.com/Urcyle/SIEVEREPRODUCTION"],
+     size=13, color=SUB, space_after=0)
+queue(s, 8.55, 5.45, 0.6, "ABCDEF", [ORANGE, NAVY, ORANGE, NAVY, NAVY, ORANGE], 4)
+s.notes_slide.notes_text_frame.text = (
+    "Round two of our improvement work. Round one, SIEVE-G, added a ghost list of recently evicted ids and passed its "
+    "pre-registered rule on 29 held-out Twitter clusters. Round two asked whether a cheaper, sized ghost holds up on "
+    "sealed traces under a stricter protocol. Short answer: the finalist we froze failed, a smaller setting held up on "
+    "21 later traces, and our own review found errors that we corrected and will show you.")
+
+# ============================================================================================ slide 2
+s = content_slide(
+    "SIEVE-G passed on held-out Twitter; round two asks whether a cheaper, sized ghost holds on sealed traces", "Urcyle",
+    "SIEVE: one FIFO queue, a hand and a visited bit. A hit sets the bit. On a miss the hand walks from the tail, clearing "
+    "bits, and evicts the first unvisited object. Its weak spot is tiny caches: a new object can be evicted before its "
+    "second request. SIEVE-G remembers the last quarter-cache of evicted ids and re-inserts a returning id already "
+    "visited. It passed on 29 held-out clusters: mean +1.90% at 0.1%, +0.45% at 10% (external/sieve-g/results/verdict.md). "
+    "Its 16-bit fingerprint variant failed at 10%. Round two widens fingerprints to 32 bits, stores them in a "
+    "direct-mapped table whose size g is a parameter, and costs 33 g bits per cache slot.")
+head(s, 0.5, 1.35, 4.0, "Where round one ended")
+text(s, 0.5, 1.8, 4.0, 2.4, [
+    "SIEVE: a hit sets the visited bit; on a miss the hand evicts the first unvisited object.",
+    "Weak spot: in tiny caches a new object is evicted before its second request.",
+    "SIEVE-G: remember the last 0.25 × C evicted ids; a returning id re-enters visited.",
+    "Its 16-bit fingerprint variant failed at 10%: 65,536 values are too few for a large table."],
+    size=14, bullets=True)
+head(s, 0.5, 4.45, 4.0, "Round two's change")
+text(s, 0.5, 4.9, 4.0, 1.9, [
+    "32-bit fingerprints in a direct-mapped table of ⌊g·C⌋ slots; a new victim overwrites its bucket.",
+    "Size g is a parameter; cost is 33·g bits per cache slot.",
+    "Protocol frozen first, then five sealed traces, run once."],
+    size=14, bullets=True)
+head(s, 4.85, 1.35, 3.9, "How the ghost re-admits")
+text(s, 4.85, 1.85, 2.0, 0.3, "head (newest)", size=11, space_after=0)
+text(s, 6.8, 1.85, 1.95, 0.3, "tail (oldest)", size=11, align=PP_ALIGN.RIGHT, space_after=0)
+queue(s, 4.85, 2.2, 0.47, "XABCDEF", [FP1, WHITE, ORANGE, WHITE, ORANGE, WHITE, ORANGE], 6,
+      hand_label_color=MSO_THEME_COLOR.TEXT_2, hand_fill=NAVY)
+rect(s, 4.85, 3.55, 0.22, 0.22, FP1, adj=0.1)
+text(s, 5.12, 3.53, 3.6, 0.26, "X came back from the ghost: inserted visited", size=11, space_after=0)
+card(s, 4.85, 4.1, 3.9, 2.6, name="mechanism card")
+text(s, 5.05, 4.25, 3.5, 0.35, "Why it helps, and its risk", size=15, bold=True, color=MSO_THEME_COLOR.TEXT_2,
+     space_after=0)
+text(s, 5.05, 4.65, 3.5, 1.95, [
+    "An object evicted just before its next request gets the extra trip through the queue that FIFO would have given it.",
+    "The risk: where returning objects are not worth keeping, re-admitting them evicts better ones."], size=13)
+head(s, 9.1, 1.35, 3.75, "Round one, held out")
+stat(s, 9.1, 1.85, 3.73, "+1.90%", "SIEVE-G mean reduction vs SIEVE at 0.1%, 29 Twitter clusters")
+stat(s, 9.1, 3.15, 3.73, "+0.45%", "at 10%, same clusters; its pre-registered rule passed at both sizes")
+stat(s, 9.1, 4.45, 3.73, "33·g bits", "per slot for round two's table: 8.25 at g = 0.25, 16.5 at g = 0.5")
+note(s, 9.1, 5.8, 3.73, 0.8, "Baseline: the authors' libCacheSim (commit 0861f82), the same build for every SIEVE "
+     "number here.", size=12, italic=False)
+
+# ============================================================================================ slide 3
+H = FIG["headroom"]
+assert len(H["0.001"]) == 42 and len(H["0.1"]) == 40
+s = content_slide(
+    "Before building: another online policy beats SIEVE on 40 of 42 small-cache cells; at 10% the median gap is 0.55%",
+    "Urcyle",
+    "Measured before any variant was written, against eleven other online policies on every reproduced trace. The gap is "
+    "SIEVE's miss ratio above the best policy, as a share of the best policy's. At the 0.1% cache another policy wins on "
+    "40 of 42 non-degenerate cells, with a median gap of 2.90% over all 42. At 10% SIEVE is best or tied on 14 of 40; where "
+    "it is beaten, the median gap is 2.25% and the largest is 24.57%, on Twitter cluster 34, where LHD wins. Against "
+    "Belady's offline optimum on the Meta CDN traces SIEVE is 13.7 to 15.2% above at 0.1%. That room is real but far "
+    "larger than one extra bit can close. Sources: headroom.csv, belady_prefix.csv.")
+column_chart(s, 0.5, 1.35, 7.4, 5.3, ["0.1% cache (42 cells)", "10% cache (40 cells)"],
+             [("median gap, all cells", (round(statistics.median(H["0.001"]), 2), round(statistics.median(H["0.1"]), 2))),
+              ("median gap where SIEVE is beaten",
+               (round(statistics.median([v for v in H["0.001"] if v > 0]), 2),
+                round(statistics.median([v for v in H["0.1"] if v > 0]), 2)))],
+             "SIEVE's miss ratio above the best of 11 other online policies (% of best)", [NAVY, ORANGE],
+             number_format="0.00")
+head(s, 8.3, 1.35, 4.5, "What the headroom says")
+stat(s, 8.3, 1.85, 4.53, "40 of 42", "small-cache cells where another online policy beats SIEVE (27 by more than 2%)")
+stat(s, 8.3, 3.15, 4.53, "26 of 40", "large-cache cells where SIEVE is beaten; largest gap 24.57% (Twitter 34, LHD)")
+stat(s, 8.3, 4.45, 4.53, "13.7-15.2%", "SIEVE above Belady at 0.1% on the 3 Meta CDN traces (20 M-request prefix)")
+note(s, 8.3, 5.8, 4.53, 0.9, "Gap = (m_SIEVE − m_best) / m_best; one degenerate cell excluded. Reproduction data, "
+     "not paper values.")
+
+# ============================================================================================ slide 4
+s = content_slide(
+    "Five candidates, each with an off switch, checked against an independent model after every request", "Urcyle",
+    "The fingerprint table is the main candidate. The exact FIFO ghost is round one's mechanism, kept as a comparison. The "
+    "adaptive table, the victim rule and the probationary segment were the other candidates we named. Every candidate has an "
+    "off setting that must reproduce plain SIEVE exactly. An independent Python model is compared with the C build after "
+    "every request: hit, queue order, hand, table and segment. Six deliberately broken copies of the model must each be "
+    "caught. The differential test caught two probation defects before any study cell used it. Our review found one gap "
+    "the gates missed: when probation is on, the ghost-hit flag is never applied, so the combined configuration never ran "
+    "the ghost.")
+head(s, 0.5, 1.35, 6.0, "The candidates")
+table(s, 0.5, 1.85, [1.75, 3.15, 1.05], [
+    ["parameter", "mechanism", "bits/slot"],
+    ["ghost-fp=g", "direct-mapped table of ⌊g·C⌋ 32-bit fingerprints; a hit re-admits visited", "33·g"],
+    ["ghost-ratio=g", "exact FIFO of the last g·C evicted ids (SIEVE-G)", "~64·g + hash"],
+    ["ghost-adapt=lo:hi", "fingerprint table whose usable size moves between lo and hi", "as ghost-fp"],
+    ["victim-k=k", "skip a victim the table remembers; take the next unvisited", "0"],
+    ["probation=a", "FIFO of ⌊a·C⌋ objects in front; a hit there promotes visited", "≈ 65·a"],
+], row_h=0.66, size=11)
+head(s, 6.5, 1.35, 6.3, "Correctness gates (run before any evaluation)")
+gate(s, 6.5, 1.85, 6.33, "G1", "Off settings = SIEVE", "g = 0, a = 0, k = 1 reproduce plain SIEVE exactly", "PASS", GREEN)
+gate(s, 6.5, 2.93, 6.33, "G2", "Per-request differential test",
+     "C build vs independent model: hit, queue, hand, table, segment", "PASS", GREEN)
+gate(s, 6.5, 4.01, 6.33, "G3", "Mutants are caught", "six deliberately broken model copies, each detected", "PASS", GREEN)
+gate(s, 6.5, 5.09, 6.33, "G4", "Combined probation + ghost",
+     "ghost flag ignored on the probation path: 18 cells identical to probation alone", "NOT MET", AMBER)
+note(s, 6.5, 6.15, 6.33, 0.7, "G2 caught two probation defects before any study cell: an object linked into both lists, "
+     "and a hand walk that followed a NULL tail. G4 was found in our 2026-12-06 review.")
+
+# ============================================================================================ slide 5
+D = FIG["dev"]
+sizes = ["0.25", "0.5", "1.0", "2.0", "4.0"]
+s = content_slide(
+    "On development traces the gain grows with the table on Meta CDN, but Wiki turns negative past 1.0", "Urcyle",
+    "Nine development traces. At the 10% cache the three Meta CDN traces gain more as the table grows, up to +2.38% at four "
+    "times the cache, which costs 132 bits per slot. The development Wiki trace is positive up to a table of 1.0 (+1.61, "
+    "+1.63, +0.88) and negative at 2 and 4. The adaptive table returned about half the gain of the static one; the victim "
+    "rule moved 21 victims in 19.4 million evictions; probation lost on every CDN cell and helped only where SIEVE loses to "
+    "FIFO. Amendment 8 froze ghost-fp=0.5. The protocol's validation split, which held a second Wiki trace, was never run, "
+    "and that omission was not recorded at the time.")
+column_chart(s, 0.5, 1.35, 7.6, 5.3, ["0.25", "0.5", "1", "2", "4"],
+             [(lab, tuple(D[f"{lab}|0.1"]["points"][g] for g in sizes))
+              for lab in ("CDN reag", "CDN rprn", "CDN rnha", "Wiki 2019t")],
+             "Development, 10% cache: % fewer misses than SIEVE, by table size",
+             [NAVY, RGBColor(0x4A, 0x6A, 0x96), MUTED, FP1], number_format="0.0", label_size=8)
+head(s, 8.4, 1.35, 4.4, "What development showed")
+text(s, 8.4, 1.8, 4.43, 2.85, [
+    [("Meta CDN: ", {"bold": True}), ("up to +2.38% at 10% with a 4.0 table, but that costs 132 bits per slot.", {})],
+    [("Wiki 2019t: ", {"bold": True}), ("+1.61 / +1.63 / +0.88% at 10% for 0.25 / 0.5 / 1.0; negative at 2 and 4.", {})],
+    [("Others: ", {"bold": True}), ("adaptive table about half the gain; victim rule inert; probation −0.4 to −3.1% on "
+                                     "CDN, +18.3% only on Twitter 50.", {})]], size=12)
+card(s, 8.4, 4.75, 4.43, 0.9, name="frozen card")
+text(s, 8.55, 4.82, 4.1, 0.3, "Frozen: ghost-fp=0.5 (amendment 8)", size=13, bold=True, color=MSO_THEME_COLOR.TEXT_2,
+     space_after=0)
+text(s, 8.55, 5.15, 4.1, 0.45, "16.5 bits per slot; the single finalist for the sealed test", size=11, space_after=0)
+card(s, 8.4, 5.8, 4.43, 0.9, name="validation card")
+text(s, 8.55, 5.87, 2.85, 0.3, "Validation split never run", size=13, bold=True, color=MSO_THEME_COLOR.TEXT_2,
+     space_after=0)
+text(s, 8.55, 6.2, 2.85, 0.45, "wiki_2016u + 7 clusters; the omission was not recorded", size=11, space_after=0)
+pill(s, 11.5, 6.05, "NOT MET", AMBER)
+
+# ============================================================================================ slide 6
+s = content_slide(
+    "Protocol: freeze on development data, then one sealed test under two rules written in advance", "Kevin",
+    "The protocol was committed before any candidate ran. Develop on nine traces, freeze one finalist, then run five sealed "
+    "traces once. The sealed traces were verified by SHA-256 and by a decompressed-stream hash, which caught one corrupt "
+    "download of the right length. Rule A is the claim 'improves SIEVE', with six conditions. Rule B is a narrow claim. The "
+    "0.25 and 1.0 tables were added as a reported sensitivity that cannot change the verdict. Our review found that the "
+    "rule script pooled the two sizes into one mean and skipped a Rule B condition, and that the pre-seal script read "
+    "Rule B more narrowly than its text. We follow the text.")
+head(s, 0.5, 1.35, 7.9, "Three steps, in this order")
+for i, (num, label, body, dark) in enumerate([
+        ("1", "Develop", "9 traces: 3 Meta CDN, Wiki 2019t and Twitter 10, 26, 45, 50, 53; tables 0.25 to 4.0 at "
+                         "both cache sizes", False),
+        ("2", "Freeze", "Amendment 8: ghost-fp=0.5 is the single finalist; the validation split was skipped "
+                        "unrecorded", False),
+        ("3", "Test once", "5 sealed traces: Twitter 29, 41, Wiki 2019u, Tencent Photo 1, 2; each verified by hash",
+         True)]):
+    bx = 0.5 + i * 2.75
+    rect(s, bx, 1.85, 2.45, 1.55, NAVY if dark else MSO_THEME_COLOR.BACKGROUND_2, adj=0.05, name=f"step {num}")
+    rect(s, bx + 0.18, 2.0, 0.46, 0.46, ORANGE, shape=MSO_SHAPE.OVAL)
+    text(s, bx + 0.18, 2.0, 0.46, 0.46, num, size=16, bold=True, color=WHITE, anchor="ctr", align=PP_ALIGN.CENTER,
+         space_after=0)
+    text(s, bx + 0.78, 2.0, 1.55, 0.46, label, size=16, bold=True,
+         color=WHITE if dark else MSO_THEME_COLOR.TEXT_2, anchor="ctr", space_after=0)
+    text(s, bx + 0.18, 2.58, 2.12, 0.78, body, size=11, color=WHITE if dark else MSO_THEME_COLOR.TEXT_1,
+         space_after=0)
+    if i < 2:
+        rect(s, bx + 2.5, 2.47, 0.2, 0.3, NAVY, shape=MSO_SHAPE.CHEVRON)
+head(s, 0.5, 3.65, 7.9, "Decision rules, fixed before any sealed run")
+for bx, w, name, sub, conds in (
+        (0.5, 4.2, "Rule A", "\"improves SIEVE\"", [
+            "median ≥ +2% at 0.1%", "median ≥ 0 at 10%", "mean > 0 at each size", "no cell below −2%",
+            "at most ¼ of cells lose", "≤ 8 bits per slot, or the true cost reported"]),
+        (4.9, 3.55, "Rule B", "narrow, 0.1% claim", [
+            "median ≥ +1% at 0.1%", "mean > 0 at 0.1%", "no cell below −3%",
+            "fewer losing cells than cells where SIEVE trails the best other policy"])):
+    card(s, bx, 4.1, w, 2.65, name=f"{name} card")
+    text(s, bx + 0.2, 4.22, w - 0.4, 0.35, [[(name + "  ", {"bold": True, "size": 15, "color": MSO_THEME_COLOR.TEXT_2}),
+                                            (sub, {"size": 12, "italic": True})]], space_after=0)
+    text(s, bx + 0.2, 4.68, w - 0.4, 2.0,
+         [[(f"({k + 1})\t", {"bold": True, "color": MSO_THEME_COLOR.ACCENT_1}), (c, {})] for k, c in enumerate(conds)],
+         size=12, space_after=5, hang=0.38)
+head(s, 8.75, 1.35, 4.1, "Experimental setup")
+rows = [("Simulator", "libCacheSim at the authors' commit 0861f82; cold start, one thread, object sizes ignored"),
+        ("Cache sizes", "0.1% and 10% of each trace's distinct objects"),
+        ("Metric", "(m_SIEVE − m_variant) / m_SIEVE; positive means fewer misses"),
+        ("Sensitivity", "tables 0.25 and 1.0 added by amendment 10; reported, cannot change the verdict"),
+        ("Cost", "33·g bits per slot: 8.25 at 0.25, 16.5 at 0.5, 33 at 1.0")]
+for i, (k, v) in enumerate(rows):
+    y = 1.85 + i * 0.98
+    if i:
+        line = rect(s, 8.75, y - 0.1, 4.08, 0.012, GRID, shape=MSO_SHAPE.RECTANGLE, name="divider")
+    text(s, 8.75, y, 4.08, 0.28, k, size=12, bold=True, color=MSO_THEME_COLOR.TEXT_2, space_after=0)
+    text(s, 8.75, y + 0.3, 4.08, 0.55, v, size=12, space_after=0)
+
+# ============================================================================================ slide 7
+SE = FIG["sealed"]
+traces = ["Twitter 29", "Twitter 41", "Wiki 2019u", "Tencent 1", "Tencent 2"]
+s = content_slide(
+    "Sealed test: the frozen finalist fails, because one Wiki trace loses 4.5% at the 10% cache", "Kevin",
+    "Five sealed traces, three table sizes plus plain SIEVE, both cache sizes: 40 runs, none missing. Three traces gain at every setting. "
+    "Twitter 41 gains 14.1% at 0.1%, which takes SIEVE from worse than FIFO to better. Wiki 2019u loses at 10% at every "
+    "size, more as the table grows: −2.17, −4.51, −8.09%. The frozen finalist, 0.5, fails Rule A on condition 3, because its "
+    "mean at 10% is −0.415%, and on condition 4, its worst cell. As worded, it fails Rule B on the same cell. The rule script "
+    "committed before the seal applied Rule B's worst-cell bound to 0.1% cells only; under that reading it would pass at "
+    "0.1%. We follow the protocol text and report the alternative. The 0.25 table misses Rule A only on its worst cell and "
+    "meets Rule B, but it was a sensitivity, so that is exploratory. The development Wiki trace had gained 1.6% at the same "
+    "setting, so this loss was not predicted.")
+for k, (frac, label, y) in enumerate((("0.001", "0.1% cache", 1.3), ("0.1", "10% cache", 4.0))):
+    column_chart(s, 0.5, y, 7.4, 2.65, traces,
+                 [(f"ghost-fp={g}" + (" (frozen)" if g == "0.5" else ""), tuple(SE[f"{t}|{frac}"][g] for t in traces))
+                  for g in ("0.25", "0.5", "1.0")],
+                 f"Sealed traces, {label}: % fewer misses than SIEVE", [FP1, FP2, FP3], number_format="0.0",
+                 legend=(k == 1), label_size=8)
+head(s, 8.2, 1.35, 4.6, "The verdict, applied as written")
+table(s, 8.2, 1.85, [1.65, 0.85, 1.05, 1.08], [
+    ["setting", "bits", "Rule A", "Rule B"],
+    ["0.5 (frozen)", "16.5", "FAIL (3, 4)", "FAIL (3)"],
+    ["0.25 (sens.)", "8.25", "FAIL (4)", "meets*"],
+    ["1.0 (sens.)", "33.0", "FAIL (3, 4)", "FAIL (3)"],
+], row_h=0.42, size=11, fills={(1, 2): RED, (1, 3): RED, (2, 2): RED, (2, 3): AMBER, (3, 2): RED, (3, 3): RED})
+text(s, 8.2, 3.7, 4.63, 2.0, [
+    [("Mean at 10%: ", {"bold": True}), ("+0.051% (0.25), −0.415% (0.5), −1.058% (1.0); condition 3 needs > 0 at "
+                                          "each size.", {})],
+    [("Worst cell: ", {"bold": True}), ("Wiki 2019u at 10%: −2.168 / −4.511 / −8.094%.", {})],
+    [("*Exploratory: ", {"bold": True}), ("0.25 was a reported sensitivity (amendment 10), and 8.25 bits is over the "
+                                           "budget.", {})]], size=12)
+card(s, 8.2, 5.75, 4.63, 0.95, name="ambiguity card")
+text(s, 8.35, 5.82, 4.35, 0.85, "The pre-seal script read Rule B's −3% bound as 0.1% cells only; under that reading 0.5 "
+     "would meet it at 0.1%. We follow the protocol text and report both.", size=11, space_after=0)
+
+# ============================================================================================ slide 8
+G = FIG["share_of_gap"]
+labels = list(G)
+s = content_slide(
+    "Where SIEVE's loss is early eviction of returning objects, the ghost closes most of the gap", "Kevin",
+    "For each sealed trace at the 0.1% cache: the share of SIEVE's gap to the best online policy that the ghost closes, "
+    "with every term on the same trace and capacity. On the two Tencent days, where LHD is about 4% below SIEVE, the ghost "
+    "closes 76 to 77% at 0.25 and 83% at 0.5. On Twitter 41 it closes 53%, which moves SIEVE from 0.280, worse than FIFO's "
+    "0.262, to 0.241. On Twitter 29 it closes 3 to 4%. Wiki's whole gap is under 1%. The gain tracks how much of the deficit "
+    "is early eviction of returning objects, not the size of the deficit. An earlier version of this table mixed "
+    "denominators and showed 39% for Twitter 41.")
+column_chart(s, 0.5, 1.35, 7.6, 5.3, [f"{lab} ({G[lab]['best_policy']})" for lab in labels],
+             [("ghost-fp=0.25", tuple(G[lab]["0.25"] for lab in labels)),
+              ("ghost-fp=0.5", tuple(G[lab]["0.5"] for lab in labels))],
+             "Sealed, 0.1% cache: % of SIEVE's gap to the best policy closed", [FP1, FP2],
+             number_format="0")
+head(s, 8.4, 1.35, 4.4, "Same trace, same capacity")
+stat(s, 8.4, 1.85, 4.43, "76-83%", "closed on both Tencent days, where LHD's miss ratio is 4.1-4.2% below SIEVE's")
+stat(s, 8.4, 3.15, 4.43, "53%", "Twitter 41: SIEVE goes from 0.280 (FIFO 0.262) to 0.241, better than FIFO")
+stat(s, 8.4, 4.45, 4.43, "3-4%", "Twitter 29, where TwoQ is 16% below SIEVE: little of that deficit is early eviction")
+note(s, 8.4, 5.8, 4.43, 0.9, "Share = (m_SIEVE − m_ghost) / (m_SIEVE − m_best). Corrected 2026-12-06: an earlier "
+     "version divided by the gap as a share of the best policy and showed 39% for Twitter 41.")
+
+
+# ============================================================================================ slide 9
+def short(t: str) -> str:
+    t = t.split("-1101")[0].split("-0304")[0].replace(".cs.fiu.edu", "")
+    return {"block_traces_1": "metaStorage"}.get(t, t.replace("fiu_", "FIU ").replace("msr_", "MSR "))
+
+
+order = sorted({r["trace"] for r in PANEL}, key=lambda t: (not t.startswith("fiu"), not t.startswith("msr"), t))
+val = {(r["trace"], r["fraction"]): float(r["ghost-fp=0.25"]) for r in PANEL}
+s = content_slide(
+    "On 21 traces named in advance and run at exact cache sizes, the 0.25 ghost never loses", "Kevin",
+    "After the verdict we pre-declared a panel of every MSR and FIU trace in the public collection plus one metaStorage "
+    "block trace, and named the 0.25 table before it ran. Our first pass sized the caches from the wrong count: SIEVE's "
+    "misses at capacity 1, which counts requests whose object differs from the previous one. That overstated the footprint "
+    "by up to 82 times. We counted distinct objects exactly and re-ran all 210 cells. At exact sizes, FIU gains a median "
+    "9.14% at 0.1% and every trace gains. MSR gains a median 1.33%; it meets the rule only by its letter, because msr_web_2 "
+    "gains 6 misses out of 5.2 million. At 10% the median is +1.14% and no trace is negative. The cloudphysics trace, also "
+    "re-run at its exact footprint, gains 6.91% at 0.1%.")
+column_chart(s, 0.5, 1.35, 7.6, 5.45, [short(t) for t in order][::-1],
+             [("0.1% cache", tuple(val[(t, "0.001")] for t in order[::-1])),
+              ("10% cache", tuple(val[(t, "0.1")] for t in order[::-1]))],
+             "Exact-size panel, ghost-fp=0.25: % fewer misses than SIEVE", [FP1, MUTED],
+             kind=XL_CHART_TYPE.BAR_CLUSTERED, labels=False)
+head(s, 8.4, 1.35, 4.4, "Pre-declared panel rule")
+stat(s, 8.4, 1.85, 4.43, f"+{FIU_MED:.2f}%", "FIU median at 0.1%; 8 of 8 traces gain: consistent")
+stat(s, 8.4, 3.15, 4.43, f"+{MSR_MED:.2f}%", "MSR median at 0.1%; consistent only by the letter (msr_web_2: 6 fewer "
+     "misses in 5.2 M)")
+stat(s, 8.4, 4.45, 4.43, f"+{TEN_MED:.2f}%", f"median at the true 10% cache; {NEG} of 21 traces negative at either size")
+note(s, 8.4, 5.8, 4.43, 0.9, "Our first pass sized caches from the wrong count (up to 82× too large); all 210 cells were "
+     f"re-run at exact sizes. Cloudphysics w01 at exact size: +{CLOUD_SMALL:.2f}% at 0.1%.")
+
+# ============================================================================================ slide 10
+pairs = []
+for r in PANEL:
+    d = float(r["ghost-fp=0.25"]) - float(r["ghost-ratio=0.25"])
+    if abs(d) > 0.5:
+        pairs.append((abs(d), r["trace"], r["fraction"], float(r["ghost-ratio=0.25"]), float(r["ghost-fp=0.25"])))
+pairs.sort(reverse=True)
+assert (len(pairs), sum(1 for p in pairs if p[4] > p[3])) == (16, 13)
+top = pairs[:8]
+s = content_slide(
+    "Fingerprints are not a cheaper copy of the exact ghost, and S3-FIFO still beats both on most cells", "Kevin",
+    "At the same table size the two ghosts agree on most cells, but 16 of 42 panel cells differ by more than half a point, "
+    "and fingerprints win 13 of them. The largest difference is FIU webmail at 10%: 37.7% with fingerprints against 11.5% "
+    "with exact ids. A direct-mapped table keeps entries for a random, long-tailed number of evictions, so it remembers some "
+    "victims much longer than a FIFO of the same size. Like for like the memory saving is about 2x, 33 bits against 64 or "
+    "more per entry, not the twenty-fold an earlier draft claimed. S3-FIFO at its defaults beats ghost-fp=0.5 on 15 of 18 "
+    "development cells, median −0.674% for ours; against TwoQ ours is ahead on 10 of 18 by a median +0.047%. S3-FIFO's "
+    "default fails badly on Twitter 26 at 0.1%.")
+column_chart(s, 0.5, 1.35, 7.6, 5.3, [f"{short(t)} {'0.1%' if f == '0.001' else '10%'}" for _, t, f, _, _ in top],
+             [("exact FIFO ghost (SIEVE-G)", tuple(p[3] for p in top)), ("fingerprint table", tuple(p[4] for p in top))],
+             "Table 0.25 × C: the 8 panel cells where the two ghosts differ most", [ORANGE, FP1],
+             number_format="0.0", label_size=9)
+head(s, 8.4, 1.35, 4.4, "Two retention policies, and the field")
+stat(s, 8.4, 1.85, 4.43, "13 of 16", "cells differing by > 0.5 pt favour fingerprints (largest 26.2 pt, FIU webmail 10%)")
+stat(s, 8.4, 3.15, 4.43, "~2×", "memory saving like for like: 33 bits vs 64+ per entry (not twenty-fold)")
+stat(s, 8.4, 4.45, 4.43, "15 of 18", "development cells where S3-FIFO at defaults beats ghost-fp=0.5 (median −0.674%)")
+note(s, 8.4, 5.8, 4.43, 0.9, "Against TwoQ ours is ahead on 10 of 18 (median +0.047%). S3-FIFO's default fails on Twitter "
+     "26 at 0.1% (0.1474 vs SIEVE 0.1013); with a 0.50 small queue it reaches 0.0934.")
+
+# ============================================================================================ slide 11
+s = content_slide(
+    "Discussion: a real repair for tiny caches, a failed finalist, and errors we found in our own work", "Kevin",
+    "What held: the ghost repairs SIEVE's tiny-cache failure where that failure is early eviction of returning objects, and "
+    "on 21 later traces it never lost. What did not: the finalist we froze failed, the Wiki loss was not foreseen, and three "
+    "of the other candidates were negative or inert. Our errors: the panel cache sizes, the share-of-gap table, the rule "
+    "script, a PDF build that dropped every minus sign, four references, and the inert probation-plus-ghost cells. Each was "
+    "found by recomputing a claim from saved records, and each is listed with its correction in "
+    "docs/review_20261206_errata.md.")
+cols = [("What held", GREEN, [
+            "Twitter 41: SIEVE goes from worse than FIFO to better (+14.1%).",
+            "Tencent: 76-83% of SIEVE's gap to LHD closed.",
+            f"21-trace panel: no losses; +{FIU_MED:.1f}% FIU, +{MSR_MED:.1f}% MSR at 0.1%, +{TEN_MED:.1f}% at 10%.",
+            f"Cloudphysics at exact size: +{CLOUD_SMALL:.1f}% at 0.1%."]),
+        ("What didn't", RED, [
+            "The frozen finalist fails Rule A (3, 4) and Rule B as worded.",
+            "Wiki 2019u loses at 10%; the development Wiki trace had gained.",
+            "Adaptive table, victim rule and probation: negative or inert.",
+            "S3-FIFO beats the ghost on 15 of 18 development cells."]),
+        ("Our errors, fixed", AMBER, [
+            "Panel caches sized from the wrong count: all 210 cells re-run.",
+            "Share of gap mixed denominators; the rule script pooled sizes.",
+            "The old PDF dropped every minus sign; four references were wrong.",
+            "Probation + ghost cells never ran the ghost; validation was skipped."])]
+for i, (label, dot, items) in enumerate(cols):
+    bx = 0.5 + i * 4.18
+    card(s, bx, 1.35, 3.97, 3.9, name=label)
+    rect(s, bx + 0.2, 1.52, 0.32, 0.32, dot, shape=MSO_SHAPE.OVAL)
+    text(s, bx + 0.62, 1.48, 3.2, 0.4, label, size=17, bold=True, color=MSO_THEME_COLOR.TEXT_2, anchor="ctr",
+         space_after=0)
+    text(s, bx + 0.2, 2.0, 3.6, 3.15, items, size=14, bullets=True, space_after=9)
+rect(s, 0.5, 5.45, 12.33, 1.3, NAVY, adj=0.08, name="conclusion card")
+text(s, 0.75, 5.53, 11.85, 1.15, [[("Conclusion: ", {"bold": True, "color": ORANGE}),
+     ("the pre-registered finalist failed. A 0.25 × C fingerprint ghost (8.25 bits per slot) lost one sealed cell "
+      "(−2.2%) and none of 21 later traces, so it is the setting to test next, not a proven improvement. It repairs SIEVE "
+      "where returning objects are evicted too early, and does not reach a well-tuned S3-FIFO.",
+      {"bold": False, "color": WHITE})]], size=14, anchor="ctr", space_after=0)
+
+# ============================================================================================ slide 12
+s = prs.slides.add_slide(DARK)
+set_title(s, "Thank you", 44)
+text(s, 0.9, 3.55, 11.0, 1.0, ["Every number in this talk comes from a saved log or CSV and is re-derived by "
+                               "scripts/verify_improvement_numbers.py.",
+                               "Corrections and their evidence: docs/review_20261206_errata.md"], size=18, color=SUB)
+text(s, 0.9, 4.75, 8.0, 0.45, "Kevin Arthur   and   Urcyle Umurangamirwa", size=22, bold=True,
+     color=MSO_THEME_COLOR.BACKGROUND_1, space_after=0)
+queue(s, 8.55, 5.45, 0.6, "ABCDEF", [ORANGE, NAVY, ORANGE, NAVY, NAVY, ORANGE], 4)
+s.notes_slide.notes_text_frame.text = "Thank you. We are happy to take questions."
+
+prs.save(str(OUT))
+print(f"wrote {OUT} ({len(prs.slides)} slides)")
