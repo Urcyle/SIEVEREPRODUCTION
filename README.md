@@ -1,22 +1,39 @@
-# SIEVE (NSDI'24): reproduction of Figures 3, 4, 5, 8 and 9
+# SIEVE (NSDI'24): reproduction, and two rounds of improving it with a ghost list
 
-Reproduction of the efficiency results of *SIEVE is Simpler than LRU: an Efficient Turn-Key
-Eviction Algorithm for Web Caches* (Zhang et al., NSDI'24), with the simulator of the authors'
-artifact. Each figure was replicated in its own repository; this repository collects them
-under `external/`, together with the one simulator they all use.
+This repository holds a CSCI 7645 project on *SIEVE is Simpler than LRU: an Efficient Turn-Key Eviction Algorithm for
+Web Caches* (Zhang et al., NSDI'24), run with the simulator of the authors' artifact, in three stages:
 
-| figure | folder | what | result |
+1. **Reproduction** of the paper's efficiency results (Figures 3, 4, 5, 8, 9), each figure in its own folder, and a
+   cross-check of those results.
+2. **Round one, SIEVE-G**: SIEVE plus a list of recently evicted ids, pre-registered and tested on held-out Twitter
+   clusters.
+3. **Round two**: a sized fingerprint ghost under a stricter sealed protocol, with a final paper and a talk.
+
+## Start here
+
+| what | where |
+|---|---|
+| Final paper (round two, includes the replication results) | [paper/SIEVE-improvements.pdf](paper/SIEVE-improvements.pdf) (source: [external/sieve-improvements/paper/](external/sieve-improvements/paper/)) |
+| Final talk and its timed speaker script | [presentation/SIEVE-Improvements.pptx](presentation/SIEVE-Improvements.pptx), [presentation/Speaker-Script.md](presentation/Speaker-Script.md) |
+| Round-two code, protocol, results and verifier | [external/sieve-improvements/](external/sieve-improvements/README.md) |
+| The SIEVE paper itself | [paper/nsdi24-sieve.pdf](paper/nsdi24-sieve.pdf) |
+
+## Map of the repository
+
+| stage | folder | what | result |
 |---|---|---|---|
-| 3c, 3f | [external/sieve-fig3](external/sieve-fig3/README.md) | miss ratio reduction from FIFO on the Twitter traces (24 of 54 clusters, scaled down) | rank correlation with the paper 0.96 (large cache) and 0.98 (small); SIEVE's mean within 0.003 |
-| 4a, 4b | [external/sieve-fig4](external/sieve-fig4/README.md) | per-trace reduction on Meta KV, Meta CDN, Tencent Photo, Wiki (whole traces) | SIEVE equal to the paper to 4 decimals on all 26 points; its rank the paper's on 25 |
-| 5 | [external/sieve-fig4/fig5](external/sieve-fig4/fig5/README.md) | best algorithm per dataset, from the Figure 3 and 4 results | 7 of the 8 public-dataset bars exact; Twitter close |
-| 8 | [external/fig8](external/fig8/README.md) | miss ratio and popular object ratio over cache size, Zipf α = 1 | miss ratios within 0.0014 (LRU, ARC, SIEVE); popular-ratio ordering the paper's at 7 of 8 sizes |
-| 9 | [external/fig9](external/fig9/README.md) | the same over the Zipf skew, and SIEVE's hand over time | miss ratios within 0.003; hand wraps 0 / 1–2 / 5–7 vs the paper's 0 / 2 / 7 |
-| improvement | [external/sieve-g](external/sieve-g/README.md) | **SIEVE-G**: SIEVE + a ghost list of evicted ids, for SIEVE's small-cache failures (Figure 3); pre-registered held-out test on Twitter clusters 25–54 | held-out verdict **PASS** at both cache sizes (0.1%: +1.9% mean vs SIEVE, worse on 2 of 29 clusters); Figure 4 traces: better on 24 of 26 points, one flagged loss (Wiki 2016u, +0.0059) |
+| 1 | [external/sieve-fig3](external/sieve-fig3/README.md) | Figure 3c/3f: miss ratio reduction from FIFO on the Twitter traces (24 of 54 clusters, scaled down) | rank correlation with the paper 0.96 (large cache) and 0.98 (small); SIEVE's mean within 0.003 |
+| 1 | [external/sieve-fig4](external/sieve-fig4/README.md) | Figures 4a/4b: per-trace reduction on Meta KV, Meta CDN, Tencent Photo, Wiki (whole traces) | SIEVE equal to the paper to 4 decimals on all 26 points; its rank the paper's on 25 |
+| 1 | [external/sieve-fig4/fig5](external/sieve-fig4/fig5/README.md) | Figure 5: best algorithm per dataset | 7 of the 8 public-dataset bars exact; Twitter close |
+| 1 | [external/fig8](external/fig8/README.md) | Figure 8: miss ratio and popular object ratio over cache size, Zipf α = 1 | miss ratios within 0.0014 (LRU, ARC, SIEVE) |
+| 1 | [external/fig9](external/fig9/README.md) | Figure 9: the same over the Zipf skew, and SIEVE's hand over time | miss ratios within 0.003; hand wraps 0 / 1–2 / 5–7 vs the paper's 0 / 2 / 7 |
+| 1 | [external/crosscheck-results](external/crosscheck-results/README.md) | an independent re-run of Figures 8–11 and a comparison of Figures 3–5, plus 20 more Twitter clusters from sampled files | Twitter policy ordering matches the paper (rank correlation 0.991 / 0.982 over 47 / 48 clusters) |
+| 2 | [external/sieve-g](external/sieve-g/README.md) | **SIEVE-G**: SIEVE + a ghost list of evicted ids; pre-registered held-out test on Twitter clusters 25–54 | held-out verdict **PASS** at both cache sizes (0.1%: +1.9% mean vs SIEVE) |
+| 3 | [external/sieve-improvements](external/sieve-improvements/README.md) | **Round two**: fingerprint ghost of ⌊g·C⌋ entries, frozen on development data and tested on sealed traces | frozen finalist **FAIL**; the smaller 0.25 table **FAIL** on a second sealed test (median +0.64% at 0.1%), though it lost at most 1.2% on 30 new cells and never on a 21-trace panel |
 
 Panels a, b, d and e of Figure 3 use proprietary traces (CDN1, CDN2) and are not reproduced.
 
-## Layout
+## Layout of the reproduction (stage 1) and shared pieces
 
 ```
 external/NSDI24-SIEVE/   the authors' artifact (simulator: libCacheSim), git submodule,

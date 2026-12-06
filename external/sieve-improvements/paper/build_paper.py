@@ -43,7 +43,7 @@ ESCAPES = {
     "≤": r"$\leq$", "±": r"$\pm$", "→": r"$\rightarrow$", "°": r"$^\circ$",
     "\u00a0": "~", "…": r"\ldots{}",
     # U+2212 has no glyph in the Times/Courier T1 fonts: without this every negative number loses its sign.
-    "−": r"\textminus{}", "α": r"$\alpha$",
+    "−": r"\textminus{}", "α": r"$\alpha$", "κ": r"$\kappa$",
 }
 
 
@@ -295,7 +295,7 @@ def convert(md: str) -> str:
         body.append(r"\end{verbatim}")
 
     return "\n".join([
-        r"\documentclass[conference]{IEEEtran}",
+        r"\documentclass[conference,10pt,letterpaper]{IEEEtran}",
         r"\usepackage{graphicx}",
         r"\usepackage{amsmath}",
         r"\usepackage{array}",

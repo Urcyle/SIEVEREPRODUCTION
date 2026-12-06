@@ -1,4 +1,4 @@
-# Ghosts Help SIEVE Remember: Cheap Re-admission of Recently Evicted Objects for Small Caches
+# When Do Ghosts Help SIEVE Remember? Re-admitting Recently Evicted Objects in Small Caches
 
 <!--
 Source-only note, not part of the PDF: the build is `python3 -B paper/build_paper.py`, which converts this
@@ -9,28 +9,19 @@ reads only saved records. Corrections made on 2026-12-06 are listed in `docs/rev
 ## Abstract
 
 SIEVE evicts with one FIFO queue, one moving hand and one visited bit per object. We reproduced its published
-results in the authors' simulator: on the six public Meta CDN and Wiki traces of its Figure 4 our SIEVE points lie
-within 0.002 of the paper's, the ordering of eleven policies on Twitter matches (rank correlation 0.99 and 0.98),
-and its synthetic and printed miss ratios are reproduced. We then asked whether one cheap addition can recover the miss ratio it
-leaves on the table. The addition we study is a *ghost*: a bounded memory of recently evicted object IDs, so that
-an object that returns soon after eviction is re-inserted already marked visited. An earlier pre-registered study
-(SIEVE-G, an exact-ID ghost of 0.25 times the cache) passed its own rule on 29 held-out Twitter clusters. This
-paper re-tests the idea with a direct-mapped table of 32-bit fingerprints, under a stricter protocol frozen before
-any evaluation.
-
-The confirmatory result is negative. The finalist frozen on development data, a table of 0.5 times the cache,
-fails the main pre-declared rule on five sealed traces, because one Wikipedia trace loses 4.5% at the 10% cache.
-It also fails the narrow rule as worded, although the rule script committed before the seal applies a narrower
-reading under which it would pass. The
-development Wiki trace had gained 1.6% at the same setting, so the failure was not foreseen. Among the sizes
-measured on the sealed traces only 0.25 would meet the narrow rule, and we report that as exploratory. A later
-panel of 21 traces from families the SIEVE paper never used, named in advance and re-run at exact cache sizes after
-we found a sizing error in our first pass, supports it: no losses, a median gain of +9.1% on university web caches
-and +1.3% on enterprise storage at a 0.1% cache (one storage trace gains only 6 misses), and +1.1% at a 10% cache. Where SIEVE trails the best online
-policy by a modest margin the ghost closes 76-83% of the gap. Elsewhere it closes 3-53%, and on one trace it widens
-the gap. The fingerprint table is not the same policy as an exact FIFO ghost: the two agree on most cells but differ
-by up to 26 points. We report the negatives and our own errors in full, because they are what a reader needs in
-order to trust the positive results.
+results in the authors' simulator: our SIEVE points on the six public Meta CDN and Wiki traces of its Figure 4 lie
+within 0.002 of the paper's, and the ordering of eleven policies on Twitter matches (rank correlation 0.99 and 0.98).
+We then asked whether a *ghost*, a bounded memory of recently evicted object IDs that re-inserts a returning object
+already marked visited, recovers the miss ratio SIEVE leaves on the table in small caches. Under a protocol frozen
+before any evaluation, the finalist chosen on development data (a fingerprint table of 0.5 times the cache) failed
+its sealed test, because one Wikipedia trace lost 4.5% at the 10% cache. Diagnostic counters show why: there, each
+wasted re-admission costs about one other hit, while on traces that gain it costs far less, or the re-admissions
+free a stuck hand. The smaller 0.25 table, which looked best after the seal, was tested again on 15 new traces in
+three families. It gained on 29 of 30 cells and lost at most 1.2%, but its median gain at a 0.1% cache was +0.64%,
+below both pre-declared rules, so it also fails. On a pre-declared panel of 21 traces from families the SIEVE paper
+never used, the same table never lost and gained a median +9.1% on university web caches. The ghost is a safe,
+cheap repair where SIEVE evicts returning objects too early; it is not a general improvement. We report negatives
+and our own errors in full.
 
 ## 1. Introduction
 
@@ -52,13 +43,12 @@ This paper makes five contributions:
   paper values and ours reported separately and every discrepancy explained (§4).
 * A measured map of where SIEVE loses, to which policy and by how much, against eleven online policies and
   against Belady's offline optimum (§5).
-* A pre-registered re-test of the ghost, with a per-request differential test against an independent model, off
-  controls, and mutants showing that the test can fail (§6). It yields a negative confirmatory verdict for the
-  frozen finalist, which we report as such (§8).
-* A 21-trace generalization panel from four families outside the SIEVE paper, pre-declared and re-run at exact
-  cache sizes (§9), and a head-to-head of the exact and fingerprint ghosts showing they are two different
-  retention policies (§10).
-* A comparison with S3-FIFO and TwoQ in the same simulator, including S3-FIFO's own parameter sweep (§11).
+* A pre-registered test of the ghost, with a per-request differential test against an independent model, off
+  controls, and mutants showing that the test can fail (§6). Its frozen finalist fails the sealed rules (§8), and
+  counters on every re-admitted object explain the losing trace.
+* A second sealed test of the post hoc favourite on 15 new traces, which also fails, and a 21-trace panel from four
+  families outside the SIEVE paper, with no losses (§9, §10).
+* A comparison with S3-FIFO and TwoQ in the same simulator, including S3-FIFO's own parameter sweep (§12).
 
 ## 2. Background and related work
 
@@ -76,13 +66,13 @@ insertion bit, never the victim choice or the queue order, so SIEVE's hit path i
 S3-FIFO's in that a returning object re-enters the same SIEVE queue rather than a separate main segment. The traces
 come from caches of the kind CacheLib serves [4] and from the Twitter study [3].
 
-**The earlier round.** SIEVE-G [15] is SIEVE plus a FIFO of the last 0.25 × C evicted IDs. It was frozen on six
+**SIEVE-G.** SIEVE-G [15] is SIEVE plus a FIFO of the last 0.25 × C evicted IDs. It was frozen on six
 development clusters, passed its pre-registered rule on 29 held-out Twitter clusters (mean reduction against SIEVE
 of +1.90% at a 0.1% cache and +0.45% at 10%), and costs about 22 bytes per cached object when the ghost is stored
 as full simulator objects (about 2 bytes per cached object as a plain ID set). Its 16-bit fingerprint variant
-failed at 10% because 65,536 values cannot represent a large table. This paper is the follow-up that round
-announced. It widens fingerprints to 32 bits, makes the table size a parameter with a cost budget declared in
-advance, and seals five traces for a single test.
+failed at 10% because 65,536 values cannot represent a large table. Arthur and Umurangamirwa [15] proposed the
+follow-up tested here: 32-bit fingerprints, a table size that is a parameter with a cost budget declared in advance,
+and five sealed traces for a single test.
 
 ## 3. Methodology
 
@@ -115,7 +105,7 @@ Table: Values reported in the SIEVE paper [1]. Values marked "read off" were mea
 
 | quantity in [1] | 10% cache | 0.1% cache |
 |---|---|---|
-| [1] Fig. 3: mean SIEVE miss ratio, 54 Twitter traces (read off) | 0.153-0.155 | 0.083 |
+| [1] Fig. 3: mean SIEVE reduction from FIFO, 54 Twitter traces (read off) | 0.153-0.155 | 0.083 |
 | [1] Fig. 4: SIEVE reduction from FIFO, 3 Meta CDN traces | 0.039-0.061 | 0.020-0.035 |
 | [1] Fig. 4: SIEVE reduction from FIFO, 3 Wiki traces | 0.303-0.447 | 0.118-0.207 |
 | [1] Fig. 11: printed miss ratios, LRU / FIFO / SIEVE, Zipf 0.8 | 0.51 / 0.55 / 0.43 | |
@@ -124,7 +114,7 @@ Table: Our reproduction, same quantities, from saved runs of the pinned artifact
 
 | quantity, our runs | 10% cache | 0.1% cache |
 |---|---|---|
-| [1] Fig. 3: mean SIEVE miss ratio, union of our Twitter runs (47 / 48 of 54 clusters) | 0.160 | 0.093 |
+| [1] Fig. 3: mean SIEVE reduction from FIFO, union of our Twitter runs (47 / 48 of 54 clusters) | 0.160 | 0.093 |
 | [1] Fig. 3: rank correlation of the 11 policy means with [1] | 0.991 | 0.982 |
 | [1] Fig. 4: SIEVE reduction from FIFO, same 3 Meta CDN traces | 0.037-0.060 | 0.019-0.035 |
 | [1] Fig. 4: SIEVE reduction from FIFO, same 3 Wiki traces | 0.302-0.446 | 0.117-0.206 |
@@ -141,10 +131,15 @@ paper dot, and 207 of 208 deterministic cells within 0.0005. On the synthetic Zi
 from the paper's by at most 0.0007 ([1, Fig. 8a], α = 1) and 0.0018 ([1, Fig. 9a], across skews), and every printed miss
 ratio in [1, Fig. 11] is reproduced at two decimals.
 
-**Discrepancies, and why.** Three policies differ by more than 0.003. CACHEUS (up to 0.038) learns online and its
-result depends on the artifact version and seed. TinyLFU (0.0104) is the snapshot build shipped with the artifact,
-not the paper's. LHD differs by up to 0.0046. Our Twitter means sit above the paper's (0.160 against 0.153 at 10%,
-0.093 against 0.083 at 0.1%). Our union covers 47 and 48 of the 54 clusters: 24 from the second run, which used scaled copies, 3 and 5 full traces of our own, and 20 and 19 clusters available only as 1-in-100 sampled copies. The ordering of the
+**Discrepancies, and why.** Three policies differ by more than 0.003. CACHEUS (up to 0.038) seeds its
+generator from the clock; over eight fixed seeds on `wiki_2019t` at 0.1% it spans 0.078-0.081, within 0.0012 of the
+paper's dot, so a seed draw explains that cell (the 0.038 cell, `wiki_2016u`, needs more memory than we had free). TinyLFU (0.0104) is the snapshot build shipped with the artifact,
+not the paper's. LHD differs by up to 0.0046. Our Twitter means of SIEVE's reduction from FIFO sit above the paper's (0.160 against 0.153 at 10%,
+0.093 against 0.083 at 0.1%). Our union covers 47 and 48 of the 54 clusters: 24 from the second run, which used scaled copies, 3 and 5 full traces of our own, and 20 and 19 clusters available to us only as sampled copies (8 at 1-in-100; 12 and 11 at 1-in-10). Sampling explains
+part of the 0.1% gap. We re-ran five clusters we hold in full from their sampled copies: at 10% SIEVE's reduction moves
+by at most 0.005, but at 0.1% the sampled cache is tiny (26 objects for cluster 50 at 1-in-100) and hides SIEVE's
+failure there (−0.012 and −0.080 against −0.182 on the full trace). If the mean bias we measured holds for the 19 sampled
+clusters, it lifts our 0.1% union mean by about 0.012, roughly the 0.010 gap; without cluster 50, by only 0.002. The ordering of the
 eleven policies, which is what the paper's claims rest on, is preserved (rank correlation 0.991 and 0.982). Fig. 1
 of [1] averages 1,559 traces, 82% of them proprietary, so its means cannot be reproduced on public traces; we do not
 compare them. This reproduced SIEVE is the baseline for every result that follows.
@@ -180,7 +175,7 @@ Table: The candidate mechanisms, each with an off setting that reproduces SIEVE 
 | `probation=a` | a FIFO of `floor(a·C)` objects in front of the queue; a hit inside it promotes the object visited | ≈ 65·a |
 
 The fingerprint table is not a ring. Because a new entry overwrites whatever occupies its bucket, an entry survives
-for a random number of evictions: often fewer than `g·C`, sometimes many more. That difference matters in §10.
+for a random number of evictions: often fewer than `g·C`, sometimes many more. That difference matters in §11.
 
 **Verification.** Every candidate has an off setting that must reproduce plain SIEVE exactly (`g=0`, `a=0`, `k=1`).
 An independent Python model, written from the protocol text, is compared with the C build after **every** request
@@ -191,10 +186,8 @@ than SIEVE where the model said +0.2%), and a hand walk that followed a NULL tai
 
 ## 7. Development results
 
-![Development traces: reduction against SIEVE as the fingerprint table grows, at both cache sizes. Twitter 50 is omitted for scale (+16.8% to +16.9% at 0.1%).](dev_ghost_size.pdf){wide}{#fig:devsize}
-
 On the three Meta CDN traces the gain rises with table size at both cache sizes, up to +2.38% at 10% with a
-table four times the cache (@fig:devsize). That setting costs 132 bits per slot, sixteen times the protocol's 8-bit
+table four times the cache (@fig:cost). That setting costs 132 bits per slot, sixteen times the protocol's 8-bit
 budget, so it is reported as a cost curve and not as a candidate. On the development Wiki trace the gain is
 positive at 10% up to a table of 1.0 (+1.61%, +1.63%, +0.88%) and turns negative only at 2.0 and 4.0. The adaptive
 table returned about half the gain of the static one it adapts; `victim-k` switched 21 victims in 19.4 million
@@ -247,7 +240,7 @@ the condition 3 failure.
 The confirmatory result is therefore negative. Amendment 10 added the 0.25 and
 1.0 cells as a reported sensitivity that "cannot change the verdict for the frozen finalist". Picking 0.25 because
 it is the size that would meet Rule B is a choice made on the test set, so we treat it as a hypothesis for new data
-(§9), not as a pass. Note also that 0.25 costs 8.25 bits, just over the 8-bit budget.
+(§9, §10), not as a pass. Note also that 0.25 costs 8.25 bits, just over the 8-bit budget.
 
 **What the grid shows.** Three traces gain at every size and both cache sizes: the two Tencent days (+3.1% to +3.6%
 at 0.1%, +1.1% to +1.4% at 10%) and both Twitter clusters. `twitter_cluster41` gains +14.1%, which takes SIEVE from
@@ -255,10 +248,37 @@ worse than FIFO (0.280 against 0.262) to better than it (0.241). `wiki_2019u` lo
 the table grows (−2.17%, −4.51%, −8.09%). The development Wiki trace had gained 1.6% at these settings, so this is a
 sign reversal between two Wikimedia traces, and the ghost's sign on that family cannot be predicted from a sibling.
 
-**Agreement with the earlier round.** On `twitter_cluster41_sample10` at 0.1%, SIEVE-G's saved record gives a
+**Why the Wiki trace loses (post hoc diagnosis).** We rebuilt the study binary with counters that follow every
+re-admitted object, and checked that each diagnostic run reproduces the study binary's miss count exactly. A
+re-admitted object is *redundant* if it is hit before the hand first reaches it (plain SIEVE would also have held it),
+*rescued* if it is hit after the hand has spent its extra lap on it (the ghost's gain), and *wasted* if it is evicted
+without a hit (its slot came from another object). κ is the number of other hits lost per wasted re-admission,
+(rescued − net hits gained) / wasted. @tab:diag gives the result. Our hypothesis, written before these runs, was that
+the losing cell has the lowest rescued-to-wasted ratio. It is **not supported**: the two Wiki traces re-admit
+similar shares of objects that pay off (0.59 against 0.65 rescued per wasted at 0.5), and Twitter 41, which gains
+14%, has the lowest ratio of all. What separates them is κ. On `wiki_2019u` at 10% each wasted lap costs about one
+other hit (κ ≈ 1.1), so the cost exceeds the rescues. On `wiki_2019t` it costs 0.16-0.30. On Twitter 41 κ is
+negative: almost every re-admitted object is hit before the hand returns, and the gain reaches objects the ghost never
+touched, because visited re-admissions move the hand away from the head, where it was evicting new objects at once.
+(There, the redundant/rescued split, which assumes the hand would have followed the same path, does not hold.)
+The ghost pays where SIEVE's failure is the stuck hand, and costs where SIEVE's retained set is already valuable.
+
+Table: Fate of re-admitted objects (post hoc diagnostic runs, each reproducing the study binary's miss count exactly). Shares are of all re-admissions. {#tab:diag}
+
+| trace, cache, table | rel | re-admits / miss | redundant | rescued | wasted | rescued / wasted | κ |
+|---|---|---|---|---|---|---|---|
+| `wiki_2019u`, 10%, 0.5 | −4.51% | 0.174 | 13.9% | 31.6% | 53.4% | 0.59 | 1.06 |
+| `wiki_2019u`, 10%, 0.25 | −2.17% | 0.101 | 11.9% | 35.8% | 50.8% | 0.71 | 1.12 |
+| `wiki_2019t`, 10%, 0.5 | +1.63% | 0.099 | 15.9% | 31.2% | 48.3% | 0.65 | 0.30 |
+| `wiki_2019t`, 10%, 0.25 | +1.61% | 0.058 | 15.1% | 35.6% | 46.7% | 0.76 | 0.16 |
+| `wiki_2019u`, 0.1%, 0.5 | −0.19% | 0.022 | 2.8% | 33.3% | 63.9% | 0.52 | 0.65 |
+| `wiki_2019t`, 0.1%, 0.5 | +0.21% | 0.030 | 5.3% | 28.3% | 66.3% | 0.43 | 0.32 |
+| `twitter_cluster41`, 0.1%, 0.5 | +14.11% | 0.077 | 96.2% | 0.4% | 3.4% | 0.13 | −63.5 |
+
+**Agreement with SIEVE-G.** On `twitter_cluster41_sample10` at 0.1%, the SIEVE-G record [15] gives a
 reduction of 14.07%, computed from miss ratios saved to four decimals at capacity 25,183. The fingerprint table gives
 14.11% at capacity 25,181. Two implementations of different retention policies agree at about 14.1%, within the
-rounding of the earlier record.
+rounding of that record.
 
 ![Share of SIEVE's gap to the best online policy that the ghost closes, sealed traces, 0.1% cache: (SIEVE − ghost)/(SIEVE − best), all on the same trace and capacity.](share_of_gap.pdf){#fig:share}
 
@@ -279,11 +299,10 @@ SIEVE paper. The panel's rule was committed before it ran and names `ghost-fp=0.
 trace gains at 0.1%, the family median is at least +0.5%, and no trace is below −1% at either size. It is
 *inconsistent* if any trace is negative at 0.1% or two traces fall below −1%; anything else is *mixed*.
 
-**A sizing error, and the re-run.** The first pass set each cache from SIEVE's miss count at capacity 1. That count
-is the number of requests whose object differs from the previous request, not the number of distinct objects; on
-`fiu_casa` it was 8,972,460 against a true 325,844. Every "0.1%" cache in that pass was really 0.2-8% of the
-footprint, and every "10%" cache was 17-820%. That is why 11 of 20 traces read exactly 0.000% "at 10%". We counted
-distinct objects exactly with a full pass over each file and re-ran all 210 cells. Only the re-run is used below.
+**A sizing error, and the re-run.** The first pass set each cache from SIEVE's miss count at capacity 1, which counts
+requests whose object differs from the previous one, not distinct objects (`fiu_casa`: 8,972,460 against a true
+325,844). Its "0.1%" caches were 0.2-8% of the footprint and its "10%" caches 17-820%. We counted distinct objects
+exactly and re-ran all 210 cells; only the re-run is used.
 
 Table: Pre-declared generalization panel at exact cache sizes, `ghost-fp=0.25` against SIEVE. *By the letter of the rule; see text.
 
@@ -294,24 +313,41 @@ Table: Pre-declared generalization panel at exact cache sizes, `ghost-fp=0.25` a
 | metaStorage | 1 | +0.58% | +0.58% | +0.02% | (one trace) |
 | all | 21 | +2.37% | +0.0001% | +0.0001% | no loss |
 
-Both families meet the rule. *MSR meets it only by the letter of the rule: `msr_web_2` has 6 fewer misses than
-SIEVE out of 5,155,178 (+0.0001%). Its miss ratio is 0.996 at 0.1%, so there is almost no reuse for any policy to
-exploit. An earlier version of this analysis rounded that gain to 0.000% before testing its sign and called MSR
-mixed. We report MSR as consistent with one trace at effectively zero. No trace is negative at either size. At the true 10% cache the median
-over the 21 traces is **+1.14%** and the worst cell is +0.007%, which contradicts the earlier summary that the effect
-vanishes at large caches. The metaStorage block trace gains +0.58% at 0.1% and +0.02% at 10%. A caveat: at a true
-0.1% several FIU caches hold only 45-196 objects, a regime in which single evictions move the ratio.
+Both families meet the rule. *MSR only by its letter: `msr_web_2` gains 6 misses out of 5,155,178, with a miss ratio
+of 0.996, so there is almost no reuse to exploit. No trace is negative at either size, and at the true 10% cache the
+median is **+1.14%** (worst +0.007%). At 0.1% several FIU caches hold only 45-196 objects, where single evictions
+move the ratio.
 
-**Other families.** `metakv_202210` (Meta KV, a family of [1, Fig. 4] that had no improvement cell before this round) gains
-+0.59% at 0.1% and +0.96% at 10%; its capacity comes from the reproduction record and is unaffected by the sizing
-error. The cloudphysics VM-storage trace `w01`, re-run at its exact footprint of 122,804,013 objects (the first
-pass used about 215.7 M), gains +6.91% at 0.1% and +0.04% at 10%. Its 10% cache is far from the compulsory floor
-(SIEVE 0.796 against 0.569), so a saturated cache does not explain the near-zero gain there. The earlier `metakv_202401` cells used an impossible footprint (the cold-start bound caps it near 55 M against
-the 535.7 M used) and are withdrawn until re-run.
+**Other families.** `metakv_202210` (Meta KV) gains +0.59% at 0.1% and +0.96% at 10%. The cloudphysics trace `w01`,
+re-run at its exact footprint, gains +6.91% at 0.1% and +0.04% at 10%. The earlier `metakv_202401` cells used an
+impossible footprint and are withdrawn.
 
-## 10. Exact IDs against fingerprints: two retention policies
+## 10. A second sealed test of the 0.25 table
 
-![S3-FIFO with its small-queue size varied, development traces: reduction against S3-FIFO at its default 0.10 (symmetric-log axis).](s3fifo_sweep.pdf){wide}{#fig:s3}
+**Design.** Because 0.25 was chosen after the first seal, we tested it once more under a protocol amendment
+committed before any download. Candidate, rules and binary were fixed: `ghost-fp=0.25` (8.25 bits per slot), Rules A
+and B as worded, every cell counted. The set is 15 traces that no variant had touched: `wiki_2016u` (the unrun
+validation trace), the six smallest unrun 1-in-10 Twitter samples (clusters 2, 14, 19, 20, 22, 24, chosen by file
+size) and eight CloudPhysics traces drawn with a fixed seed (w106, w80, w59, w39, w76, w86, w18, w74; none fell
+below the 100,000-object floor). Caches are exact fractions of the counted distinct objects; each file's SHA-256 was
+recorded before it was run. `wiki_2016u`'s SIEVE miss counts equal the replication's exactly (171,390,311 at 10%).
+
+![Second sealed set: reduction against SIEVE for `ghost-fp=0.25`, 15 traces, both cache sizes (symmetric-log axis). One loss: `wiki_2016u` at 0.1%.](sealed2.pdf){#fig:sealed2}
+
+**Verdict: neither rule passes.** The ghost gains on 29 of 30 cells (@fig:sealed2): median +0.64% at 0.1% and
++1.39% at 10%, mean +1.08% and +2.33%. The one loss is `wiki_2016u` at 0.1% (−1.21%), inside both rules' bounds.
+Rule A fails only its first condition (median at 0.1% must be ≥ +2.0%), and Rule B fails its first (≥ +1.0%). Since
+condition 1 decides Rule B, the Twitter comparison runs, needed only for condition 4, were stopped and recorded as
+not run. By family, the 0.1% median is +1.26% on CloudPhysics, +0.48% on Twitter and −1.21% on Wiki; at 10% it is
++1.74%, +0.17% and +1.77%. On every CloudPhysics cell where all comparison policies ran, SIEVE trails the best of them
+(TwoQ, LIRS, ARC or W-TinyLFU) by 0.5-22.6%, and the ghost recovers part of that gap. On `wiki_2016u` at 0.1% SIEVE
+beats all eleven policies, and there the ghost loses, the same pattern as the diagnosis in §8.
+
+The second test thus replaces "untested" with a measured answer. The 0.25 table is safe, losing at most 1.2% in 30
+new cells and nothing on the 21 panel traces, but on these sealed traces its typical small-cache gain is below one
+percent, less than either rule demands.
+
+## 11. Exact IDs against fingerprints: two retention policies
 
 ![Same table size, same cell: reduction from the exact FIFO ghost (x) and the fingerprint table (y). Points above the diagonal favour fingerprints.](fp_vs_exact.pdf){#fig:fpexact}
 
@@ -325,10 +361,10 @@ more than half a point, fingerprints win 13. The exact ghost wins 3 (`fiu_homes`
 10%).
 
 **Memory.** At equal size the fingerprint table needs 33 bits per entry, while a plain exact ID set needs 64 bits
-plus hash overhead, so the saving is about 2x. The "twenty-fold" figure in earlier drafts compared round one's
+plus hash overhead, so the saving is about 2x. The "twenty-fold" figure in earlier drafts compared SIEVE-G's
 table, stored as full 88-byte simulator objects at 0.25, with a 0.5 fingerprint table.
 
-## 11. Against published policies in the same simulator
+## 12. Against published policies in the same simulator
 
 S3-FIFO [6] ships in the pinned artifact, and its ghost also stores fingerprints. On 18 development cells at matched
 capacity, S3-FIFO at its defaults beats `ghost-fp=0.5` on 15 (median −0.674% for ours). Against TwoQ, ours is
@@ -337,12 +373,12 @@ on Twitter. We do not claim to beat it.
 
 Its default can fail badly at small caches, though. On `twitter_cluster26` at 0.1% (12,231 objects) S3-FIFO reads
 0.1474 and TwoQ 0.1578, against SIEVE's 0.1013. Raising S3-FIFO's small queue to 0.50 brings it to 0.0934, better
-than any of our mechanisms there. @fig:s3 shows the same knob costing 22.6% on `twitter_cluster53` and 15.1% on
+than any of our mechanisms there. The same knob costs 22.6% on `twitter_cluster53` and 15.1% on
 `wiki_2019t`. The best setting differs between two clusters of one family, so it cannot be fixed per family either.
 The ghost has an analogous cliff in its own table size (`wiki_2019u`). Both mechanisms are sensitive to one
 parameter.
 
-## 12. Sensitivity analysis
+## 13. Sensitivity analysis
 
 ![Gain against memory cost for the fingerprint table, g = 0.25 to 4 (33·g bits per slot). Solid: development median over the six traces measured at every size. Dashed: sealed mean over five traces.](cost_benefit.pdf){#fig:cost}
 
@@ -357,67 +393,72 @@ it is near zero on the Twitter clusters and negative on one Wiki trace (§8), wh
 cache it still gains more than 10% (§9).
 
 **Implementation.** Holding the size fixed and switching from exact IDs to fingerprints changes 16 of 42 panel cells
-by more than half a point (§10), so the retention policy matters as much as the size.
+by more than half a point (§11), so the retention policy matters as much as the size.
 
 **The other candidates' parameters.** The probationary segment loses at every fraction tried (0.1, 0.25, 0.5;
 @fig:devcand), and its worst cell grows with the fraction (−129.98% on `twitter_cluster26` at 0.5). Adaptive sizing
 returned less than the static table it adapts at both ranges tried.
 
 **The comparison policy's parameter.** S3-FIFO's best small-queue size differs between clusters of one family
-(@fig:s3), so a fair comparison cannot fix it per family either (§11).
+(§12), so a fair comparison cannot fix it per family.
 
-## 13. Discussion, limitations and future work
+## 14. Discussion, limitations and future work
 
 **What held.** On held-out data the ghost repairs SIEVE's tiny-cache failure where that failure is early eviction of
 returning objects. Examples: `twitter_cluster41` goes from worse than FIFO to better, the Tencent gap is three-quarters
 closed, and the 21-trace panel has no losses.
 
-**What did not.** The pre-registered finalist failed Rule A, and Rule B as worded. The Wiki sign reversal was not predicted. Adaptation, the
-victim rule and the probationary segment are negatives on traces where SIEVE already works.
+**What did not.** The pre-registered finalist failed Rule A, and Rule B as worded. The Wiki sign reversal was not
+predicted, and our pre-stated explanation for it was wrong (§8). The 0.25 table, re-tested on 15 new traces, failed
+both rules on the size of its gain, not on losses (§10). Adaptation, the victim rule and the probationary segment are
+negatives on traces where SIEVE already works.
 
 **Our own errors, and how they were caught.** The generalization caches were sized from the wrong count. The
 "share of gap" figures first mixed denominators and traces. The sealed rule script pooled the two cache sizes into
 one mean and skipped a Rule B condition. An earlier PDF build dropped every minus sign. A large-cache headroom table mis-stated its maximum. Four
 references were wrong. Each was found by recomputing a claim from saved records, and each is listed with its
-correction in `docs/review_20261206_errata.md`.
+correction in the errata file of the artifact.
 
-**Limitations.** Simulation only; object miss ratio with sizes ignored; no throughput or concurrency measurement; the
-sealed set is five traces in three families, so its verdict is a narrow test; the validation split was not run;
-synthetic workloads were not evaluated in this round.
+**Limitations.** Simulation only; object miss ratio with sizes ignored; no throughput or concurrency measurement;
+Twitter clusters in both sealed sets are 1-in-10 samples, which can hide SIEVE's tiny-cache failure (§4) and so understate the ghost's gain; the second set's Twitter comparison runs were not made;
+synthetic workloads were not evaluated.
 
 **Why we do not attempt a learner.** LHD and CACHEUS are the strongest small-cache competitors, but a learned policy
 fits parameters to a workload. Testing one fairly needs a training split this study does not have, and its cost is
 not a fixed number of bits per slot.
 
-**Future work.** First, a confirmatory test of `ghost-fp=0.25` on a newly sealed set that includes the families
-where it was exploratory (Wiki, FIU, MSR), with the validation split run this time. Second, a ghost whose
+**Future work.** First, a rule that predicts the ghost's sign before running it: κ and the share of redundant
+re-admissions are measurable online, so a ghost could switch itself off where a wasted lap is expensive. Second, a ghost whose
 retention is chosen deliberately: the fingerprint table's long-tailed retention beat exact recall on 13 of 16
 differing cells, which suggests that retention, not size, is the parameter to design. Third, combining the ghost
 with an admission filter in the spirit of TwoQ, which is where the remaining small-cache gap to the best online
 policy is concentrated. Fourth, measuring the hit-path cost in a concurrent cache, which this study did not do.
 
-## 14. Conclusion
+## 15. Conclusion
 
 A ghost list re-admits recently evicted objects as visited and leaves SIEVE's lock-free hit path intact. Under a
-protocol frozen in advance, the finalist we chose on development data failed its main sealed test because of one
-Wiki trace that development data did not foresee. That is the confirmatory result. The smallest table we measured,
-0.25 × C at 8.25 bits per slot, lost only that one cell (−2.2%), and on 21 later traces named in advance it never
-lost: +9.1% median on FIU and +1.3% on MSR at a 0.1% cache, and +1.1% at 10%. That makes 0.25 × C a well-supported
-setting to evaluate next, not a proven improvement. Where SIEVE's small-cache deficit comes from evicting objects that
-return soon, the ghost recovers most of it, but it does not reach the ceiling of a well-tuned S3-FIFO.
+protocol frozen in advance, the finalist chosen on development data failed its sealed test because of one Wiki
+trace, where each wasted re-admission cost about one other hit. The smaller 0.25 table, re-tested on 15 new traces,
+gained on 29 of 30 cells and never lost more than 1.2%, but its median small-cache gain of +0.64% fell short of both
+rules, so it fails too. Those are the confirmatory results. What remains is a cheap, safe repair (8.25 bits per slot)
+that pays well where SIEVE's small-cache deficit comes from evicting objects that return soon: +14% on one Twitter
+cluster, +9.1% median on university web caches. It does not make SIEVE better in general, and it does not reach a
+well-tuned S3-FIFO.
 
 ## Acknowledgments
 
 Generative AI assistants were used substantially in this work: to write and review analysis, test and plotting
 code, to draft and edit text, and to cross-check reported numbers against saved records. The authors reviewed
 all of it and are responsible for every claim. Every number in this paper is re-derived from saved simulator
-records by a script in the artifact.
+records by a script in the artifact, which, with the code, protocol and all run records, will be released on
+acceptance.
 
 ## References
 
 1. Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, K. V. Rashmi. *SIEVE is Simpler than LRU: an Efficient Turn-Key
    Eviction Algorithm for Web Caches.* NSDI 2024.
-2. libCacheSim, commit `0861f82` (the SIEVE authors' artifact; full hash in §3).
+2. Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, K. V. Rashmi. *Artifact of "SIEVE is Simpler than LRU"* (libCacheSim),
+   github.com/cacheMon/NSDI24-SIEVE, commit `0861f82`, 2024.
 3. J. Yang, Y. Yue, K. V. Rashmi. *A Large Scale Analysis of Hundreds of In-memory Cache Clusters at Twitter.*
    OSDI 2020.
 4. B. Berg, D. S. Berger, S. McAllister, I. Grosof, S. Gunasekar, J. Lu, M. Uhlar, J. Carrig, N. Beckmann,
@@ -437,9 +478,5 @@ records by a script in the artifact.
 13. L. A. Belady. *A Study of Replacement Algorithms for a Virtual-Storage Computer.* IBM Systems Journal 5(2), 1966.
 14. F. J. Corbató. *A Paging Experiment with the Multics System.* In *In Honor of Philip M. Morse*, MIT Press,
     1969 (MIT Project MAC report MAC-M-384, 1968).
-15. *SIEVE-G: a ghost list for SIEVE's tiny-cache failures.* Pre-registered course study on the pinned artifact,
-    2026; code, gates and held-out results in `external/sieve-g/` of the study repository. Cited in the third person.
-
-References 1 and 3-14 are published work, each cited where its result, mechanism or dataset is relied on, and each
-checked against the publisher's page. Reference 2 is the artifact the measurements run on, and 15 is the earlier
-round of this study.
+15. K. Arthur, U. Umurangamirwa. *SIEVE-G: A Ghost List for SIEVE's Tiny-Cache Failures.* Unpublished pre-registered
+    study, 2026.

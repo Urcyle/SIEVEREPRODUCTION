@@ -5,7 +5,7 @@ pre-registered rule on 29 held-out Twitter clusters. Round two asks a follow-up 
 size is a parameter hold up on sealed traces under a stricter protocol? The ghost here is a direct-mapped table of
 ⌊g·C⌋ 32-bit fingerprints, costing 33·g bits per cache slot.
 
-Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (181 checks, all
+Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (215 checks, all
 passing).
 
 ## Replication baseline
@@ -16,12 +16,14 @@ the ranking of eleven policies matches the paper's (rank correlation 0.991 at 10
 ratios in its Figure 11 are reproduced at two decimals. The paper's values and ours are drawn in separate figures
 (`paper_fig4_points`, `repro_fig4_points`) by `scripts/replication_for_paper.py`.
 
-## Results, corrected on 2026-12-06
+## Results (corrected and extended on 2026-12-06)
 
 | question | answer | where |
 |---|---|---|
 | Did the frozen finalist (`ghost-fp=0.5`) pass the sealed test? | **No.** It fails Rule A on condition 3 (mean at 10% is −0.415%) and condition 4 (Wiki 2019u at 10%: −4.511%). Read as written, it also fails Rule B. | `docs/sealed_verdict.md` |
-| What about the smaller table, `ghost-fp=0.25` (8.25 bits)? | It misses Rule A only on its worst cell (−2.168%) and meets Rule B. It was a reported sensitivity, so this result is **exploratory**. | `docs/sealed_verdict.md` |
+| What about the smaller table, `ghost-fp=0.25` (8.25 bits)? | On the first sealed set it misses Rule A only on its worst cell (−2.168%) and meets Rule B, but it was chosen after seeing that set. | `docs/sealed_verdict.md` |
+| Did 0.25 pass a second sealed test on new data? | **No.** On 15 traces no variant had touched (amendment 14, declared before download) it gains on 29 of 30 cells and loses at most 1.205%, but its median gain at 0.1% is +0.642%, below Rule A's +2.0% and Rule B's +1.0%. | `docs/improvement_report.md` §6 |
+| Why did Wiki 2019u lose? | Not for the reason we predicted. Its re-admissions pay off about as often as on the Wiki trace that gains (0.59 vs 0.65 rescued per wasted); what differs is that each wasted one costs about one other hit (κ = 1.06 vs 0.30). | `docs/closing_studies_protocol.md`, paper §8 |
 | Does it generalize? | On a pre-declared panel of 21 traces (8 FIU, 12 MSR, 1 metaStorage) at exact cache sizes it never loses. Median gains at 0.1%: FIU **+9.14%**, MSR **+1.33%**. Median over all 21 at 10%: **+1.14%**. | `docs/consistency_panel_protocol.md` |
 | Where does it help most? | Where SIEVE's deficit comes from evicting returning objects too early. On the two Tencent days it closes 76-83% of SIEVE's gap to LHD at 0.1%; on Twitter 41 it closes 53%. | `docs/small_cache_analysis.md` |
 | Is it a cheaper copy of the exact ghost? | No. 16 of 42 panel cells differ by more than half a point, and fingerprints win 13 of them. Like for like, the memory saving is about 2×. | `docs/consistency_panel_protocol.md` |
@@ -49,7 +51,7 @@ The folder keeps the study's relative layout, so the scripts run from here uncha
 The raw per-run records (`local_results/improvement/runs/*/complete.json`, `sim.log`) and the review re-run logs
 are published with local paths replaced by placeholders: `<KINGSTON>/` and `<KINGSTON1>/` for the trace drives,
 `<scratch>/` for a temporary trace copy, and repository-relative binary paths. Every count and spec field is
-otherwise unchanged, and the verifier re-derives all 181 checks from these copies. The traces themselves are not
+otherwise unchanged, and the verifier re-derives all 215 checks from these copies. The traces themselves are not
 in the repository; see the main README for where to download them.
 
 ## Rebuilding

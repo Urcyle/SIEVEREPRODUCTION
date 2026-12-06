@@ -1,7 +1,7 @@
 # Speaker script: SIEVE-Improvements.pptx (round two)
 
-The talk has 13 slides and a hard limit of 10 minutes, with no Q&A. The speaking time is 9:05, which leaves about
-55 seconds of margin. Urcyle presents slides 1 to 6 (4:15). Kevin presents slides 7 to 13 (4:50).
+The talk has 13 slides and a hard limit of 10 minutes, with no Q&A. The speaking time is 9:10, which leaves about
+50 seconds of margin. Urcyle presents slides 1 to 6 (4:15). Kevin presents slides 7 to 13 (4:55).
 
 The times are upper limits. At about 130 words a minute, each block below fits its time. Rehearse with a timer: if
 Urcyle reaches the handover after 4:30, drop the italic optional sentences on slides 9 to 12.
@@ -103,15 +103,18 @@ exploratory.
 
 *Sources: `figure_data.json` (`sealed`); `docs/sealed_verdict.md`; errata E2 and E3.*
 
-## Slide 9: Share of the gap closed (Kevin, 0:40)
+## Slide 9: Why Wiki 2019u loses (Kevin, 0:45)
 
-Where does it help? On the Tencent days, the ghost closes 76 to 83% of SIEVE's gap to LHD. On Twitter 41 it closes
-53%. On Twitter 29 it closes only 3%.
+Why did Wiki 2019u lose? We rebuilt the simulator with counters that follow every re-admitted object, and each run
+reproduces the study's miss count exactly. A re-admission is rescued if it is hit after the extra lap the ghost
+bought, and wasted if it is evicted without a hit.
 
-The gain tracks how much of SIEVE's loss comes from evicting returning objects too early. *An earlier version of
-this table mixed denominators; it is corrected here.*
+We guessed in advance that the losing trace wastes more. It does not: both Wiki traces waste about half. What
+differs is the cost of a wasted lap. On Wiki 2019u at 10% each one costs about one hit elsewhere; on 2019t, 0.3.
+*On Twitter 41 the gain comes from moving SIEVE's stuck hand, and on Tencent the ghost closes 76 to 83% of the gap to
+LHD.*
 
-*Sources: `figure_data.json` (`share_of_gap`); errata E4.*
+*Sources: `local_results/closing/summary.json` (`diag`); `docs/closing_studies_protocol.md`, study 1.*
 
 ## Slide 10: Generalization panel (Kevin, 0:50)
 
@@ -125,27 +128,29 @@ At exact sizes the 0.25 table never loses. The median gain is 9.1% on FIU and 1.
 
 *Sources: `consistency_corrected.csv`; errata E1.*
 
-## Slide 11: Fingerprints vs the exact ghost, and S3-FIFO (Kevin, 0:40)
+## Slide 11: Second sealed test (Kevin, 0:45)
 
-Fingerprints are not a cheaper copy of the exact ghost. 16 of 42 panel cells differ by more than half a point, and
-fingerprints win 13 of them, because a direct-mapped table keeps some victims much longer.
+Because 0.25 was chosen after we saw the sealed data, we tested it once more. Before downloading anything, we
+committed fifteen traces no variant had ever touched: the unused Wiki 2016 trace, six Twitter clusters and eight
+CloudPhysics traces.
 
-S3-FIFO at its defaults still beats our finalist on 15 of 18 development cells. We do not claim to beat it.
+It gains on 29 of 30 cells and loses at most 1.2%. But the median gain at the small cache is 0.64%, and Rule A
+needs 2%. So it fails both rules, on the size of its gain, not on losses. *The one loss is Wiki 2016u, where SIEVE
+already beats all eleven other policies.*
 
-*Sources: `consistency_corrected.csv`; `docs/improvement_report.md`.*
+*Sources: `local_results/closing/summary.json` (`sealed2`); `docs/improvement_protocol.md` amendment 14.*
 
-## Slide 12: Discussion and conclusion (Kevin, 0:55)
+## Slide 12: Discussion and conclusion (Kevin, 0:50)
 
-What held: the ghost repairs SIEVE's tiny-cache failure, and on 21 later traces it never lost.
+What held: the ghost repairs SIEVE's tiny-cache failure, and it almost never loses.
 
-What did not hold: the finalist we froze failed, and we did not foresee the Wiki loss.
+What did not hold: the finalist we froze failed, the second sealed test failed, and our guess about the Wiki loss
+was wrong. S3-FIFO still beats us.
 
-We also found and fixed errors in our own work, including the panel cache sizes, the share-of-gap table and the
-rule script. Each is listed with its evidence in the errata.
+We also found and fixed errors in our own work. Each is listed with its evidence in the errata.
 
-Limitations: simulation only, object miss ratio with sizes ignored, and five sealed traces.
-
-Conclusion: the 0.25 table is the setting to test next, on a new sealed set. It is not yet a proven improvement.
+Conclusion: the 0.25 table is a safe, cheap repair where SIEVE evicts returning objects too early. It is not a
+general improvement.
 
 ## Slide 13: Thank you (Kevin, 0:10)
 
