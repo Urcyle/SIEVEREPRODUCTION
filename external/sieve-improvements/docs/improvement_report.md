@@ -565,73 +565,75 @@ narrow claim and the family/scale characterization above. Nothing is tuned after
 
 ---
 
-### 3.1 Consistency across a family: 20 more traces
+### 3.1 Consistency across a family: 21 more traces
+
+*Rewritten 2026-12-06. The first version of this section reported the first-pass panel, whose caches were sized
+from the wrong count (errata E1); its values are recorded in `docs/review_20261206_errata.md` and in the appendix of
+`consistency_panel_protocol.md`.*
 
 The sealed test answers "is the gain real on held-out traces"; it cannot answer "does it hold across a family".
-A separate panel of **every MSR and FIU file** from the same public source answers that: 12 and 8 traces, two
-different domains, 200 cells across all four configurations. The rule was fixed before the run
-(`consistency_panel_protocol.md`): a family is consistent only if **every** trace is positive at the 0.1% cache,
-the family median is at least +0.5%, and nothing is worse than −1%.
+A separate panel of **every MSR and FIU file** from the same public source answers that: 12 and 8 traces in two
+domains, plus one metaStorage block trace. The rule was fixed before the run (`consistency_panel_protocol.md`): a
+family is consistent only if **every** trace is positive at the 0.1% cache, the family median is at least +0.5%,
+and nothing is worse than −1%. Caches are `int(fraction × distinct objects)`, with distinct objects counted by a
+full pass over each file; 210 cells, signs tested on exact miss counts.
 
-| family | traces | median (0.25×) | minimum | negatives | verdict |
+| family (`ghost-fp=0.25`) | traces | median 0.1% | minimum 0.1% | worst at either size | verdict |
 |---|---|---|---|---|---|
-| **FIU** | 8 | +1.066% | **+0.024%** | **0** | **consistent** |
-| **MSR** | 12 | +1.375% | −0.517% | **1** | **mixed** |
+| **FIU** | 8 | **+9.142%** | +2.372% | +0.011% | **consistent** |
+| **MSR** | 12 | +1.328% | +0.0001% (`msr_web_2`, 6 misses) | +0.0001% | consistent* |
+| metaStorage | 1 | +0.582% | +0.582% | +0.017% | (one trace) |
 
-**FIU is consistent for every configuration.** **MSR fails on exactly one trace**, `msr_src1_0`, negative for
-all four settings between −0.35% and −0.52%. Eleven of twelve MSR traces are positive, and the rule requires all
-twelve, so MSR is reported as mixed rather than rounded up.
+*MSR meets the rule only by its letter: `msr_web_2` (miss ratio 0.996, almost no reuse) gains 6 misses out of
+5,155,178, and should be read as unchanged. At the true 10% cache the median over all 21 traces is **+1.139%** and
+no trace is negative; four FIU traces and `msr_proj_0` gain more than 10%.
 
 Two further findings from the panel:
 
-* **The two implementations agree out-of-sample.** Median difference `ghost-fp` vs `ghost-ratio` is **0.000 pp**,
-  and they agree within 0.5 pp on 36 of 40 cells. The exception is `msr_web_2` at the 10% cache, where the
-  fingerprint ghost gains **+10.74%** and the exact-ID ghost **+3.24%** — one trace where round two's
-  implementation is materially better, which is worth recording because the opposite was the working assumption.
-* **The gain distribution is heavily skewed.** Most traces gain 0–3%, but `fiu_casa` gains **+22.7%** and
-  `msr_proj_4` gains **+15.5%** at the 10% cache. That is why the rule uses per-trace signs and a median rather
-  than a mean: an average here would be dominated by the tail.
+* **The two implementations are different retention policies.** At the same size, `ghost-fp=0.25` and
+  `ghost-ratio=0.25` differ by more than half a point on 16 of 42 cells, and fingerprints win 13 of them. The
+  largest difference is `fiu_webmail` at 10%: +37.67% against +11.49%. The direct-mapped table keeps entries for
+  a random, long-tailed number of evictions, so it remembers some victims much longer than a FIFO of the same size.
+* **The exact ghost is mixed on MSR.** `ghost-ratio=0.25` and `0.5` lose more than 1% on `msr_prn_1` at 10%
+  (−1.330% and −1.005%), so they fail the rule's −1% bound there; the fingerprint table at 0.25 does not.
 
 ### 3.2 How much of SIEVE's small-cache deficit the ghost actually closes
 
-The sealed verdict reports a pooled median gain of +3.148% at the 0.1% cache. That number is correct and it
-understates the result, because it averages over traces with very different amounts of room. Crossing the ghost's
-measured gain against SIEVE's own deficit on the same trace gives the useful version:
+*Rewritten 2026-12-06 (errata E4): the first version divided by the gap expressed as a share of the best policy's
+miss ratio, which mixed denominators and showed 39% for `twitter_cluster41`.*
 
-| trace (0.1% cache) | SIEVE worse than the best of 12 by | `ghost-fp=0.5` gain | share of the gap closed |
+For each sealed trace at the 0.1% cache, the share of SIEVE's gap to the best online policy that the ghost closes
+is `(m_SIEVE − m_ghost) / (m_SIEVE − m_best)`, with every term measured on the same trace and capacity:
+
+| trace (0.1% cache) | best online policy | `ghost-fp=0.25` | `ghost-fp=0.5` |
 |---|---|---|---|
-| **tencent_photo1** | 4.17% | **+3.46%** | **83%** |
-| **tencent_photo2** | 4.10% | **+3.42%** | **83%** |
-| twitter_cluster41 | 35.88% | +14.11% | 39% |
-| twitter_cluster29 | 18.70% | +0.56% | 3% |
-| wiki_2019u | 0.83% | −0.19% | −23% |
+| **tencent_photo1** | LHD | **76%** | **83%** |
+| **tencent_photo2** | LHD | **77%** | **83%** |
+| **twitter_cluster41** | LHD | **53%** | **53%** |
+| twitter_cluster29 | TwoQ | 3% | 4% |
+| wiki_2019u | TinyLFU | 23% | −23% |
 
-**Where the deficit is modest the ghost closes 83% of it, on both traces that have one.** That is the strongest
-positive statement the measurements support, and it is much stronger than the pooled median suggests.
-
-**It is also a range, not an average.** cluster41 and cluster29 have similar-shaped deficits (35.9% and 18.7%)
-and the ghost closes 39% of one and 3% of the other. Nothing measured in this study predicts which, and the
-honest claim is therefore conditional rather than uniform: *the ghost recovers most of SIEVE's small-cache
-deficit when that deficit is modest, and its effect is unpredictable when the deficit is severe.*
+On `twitter_cluster41` SIEVE goes from 0.280, worse than FIFO's 0.262, to 0.241. Wiki's whole gap is under 1%, so
+its shares are noise. The gain tracks how much of SIEVE's deficit is early eviction of returning objects, not the
+size of the deficit: TwoQ is 16% below SIEVE on `twitter_cluster29`, and the ghost closes only 3-4% of that.
 
 ### 3.3 Why there is no large-cache candidate
 
-The same headroom table shows why the mechanism was not extended upward, and the measurement contradicts the
-premise a reader would bring to it (`large_cache_analysis.md`):
+*Rewritten 2026-12-06 (errata E9): the first version of this table mis-computed the 10% row.*
 
-| cache size | cells | median SIEVE deficit | worst | losing by >2% |
-|---|---|---|---|---|
-| **0.1%** | 43 | **+2.89%** | **+99.51%** | **27 of 43** |
-| 10% | 40 | +0.55% | +24.57% | 14 of 40 |
+From `headroom.csv` (`sieve_relative_to_best`, gaps relative to the best policy's miss ratio; one degenerate cell
+excluded at 0.1%):
 
-**At the 10% cache SIEVE is best or tied-best of twelve online policies on 14 of 40 cells, and the best competitor
-beats it by a median of 0.99% where it is not.** The largest gap anywhere is 2.26%. There is no one-percent-sized
-prize at large caches, so a candidate aimed there would be measuring noise — and the two policies that already
-occupy that space are CLOCK and TwoQ, both in the baseline. That is why no `freq2`-style counter was built.
+| cache size | cells | median gap, all cells | SIEVE beaten | median gap where beaten | largest | beaten by >2% |
+|---|---|---|---|---|---|---|
+| **0.1%** | 42 | **+2.90%** | **40 of 42** | +2.91% | +99.51% | 27 of 42 |
+| 10% | 40 | +0.55% | 26 of 40 | +2.25% | +24.57% | 14 of 40 |
 
-At the 0.1% cache the situation is the reverse: SIEVE is worse than the best online policy on **41 of 43 cells**,
-and the room is real. It is simply concentrated where TwoQ (admission) and LHD (learning) win, which are
-different mechanism families from re-admission.
+At the 10% cache SIEVE is best or tied on 14 of 40 cells, but where it is beaten the median gap is 2.25% and the
+largest is 24.57% (`twitter_cluster34`, LHD). The room at large caches is real on specific traces and is
+concentrated where learned or admission policies win, which are different mechanism families from re-admission;
+`large_cache_analysis.md` argues the recommendation from these corrected numbers. At the 0.1% cache another
+online policy beats SIEVE on 40 of 42 cells.
 
 ## 4. Costs, measured in the same runs
 
@@ -646,10 +648,12 @@ the object links. Simulator wall time is labelled as such and is **not** a throu
 ## 5. What cannot be claimed yet
 
 * **No Rule A claim.** The sealed grid is complete and Rule A fails for all three settings; section 3 states
-  why and `sealed_verdict.md` records the full grid. Rule B passes for `ghost-fp=0.25` only.
-* No generalization claim as a population statement. Six beyond-paper families are measured (24 cells,
-  16 positive, 6 zero, 2 negative, worst -0.180%), which supports "not specific to the paper's families" and
-  does not estimate an effect size for caches in general.
+  why and `sealed_verdict.md` records the full grid. As worded, Rule B is met only by `ghost-fp=0.25`, a reported
+  sensitivity, so that result is exploratory; the frozen finalist fails it (corrected 2026-12-06, errata E2-E3).
+* No generalization claim as a population statement. The 21-trace panel (FIU, MSR, metaStorage) at exact
+  cache sizes has no losing cell for `ghost-fp=0.25`, and cloudphysics `w01` gains at both sizes. That supports
+  "not specific to the paper's families" and does not estimate an effect size for caches in general. (The
+  first-pass beyond-paper counts that stood here used wrong cache sizes; errata E1.)
 * No throughput claim. Everything here is object miss ratio from the simulator with sizes ignored.
 * The development set is small (9 traces, 2 sizes) and its families are uneven; the family conclusion in
   §2 rests on three CDN traces and one Wiki trace, and is stated as such.

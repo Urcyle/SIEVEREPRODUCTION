@@ -160,8 +160,8 @@ two traces, and it is the only beyond-paper family that is **positive at both ca
 |---|---|---|---|---|---|
 | metakv_202210 | Meta KV | 0.1% | 334,394,795 | **+0.585%** | **+0.770%** |
 | metakv_202210 | Meta KV | 10% | 79,757,500 | **+0.959%** | **+1.275%** |
-| metakv_202401 | Meta KV | 0.1% | 166,716,191 | **+1.391%** | **+1.831%** |
-| metakv_202401 | Meta KV | 10% | 55,257,502 | 0.000% | 0.000% |
+| metakv_202401 | Meta KV | 0.1% | 166,716,191 | withdrawn (impossible footprint; see banner) | withdrawn |
+| metakv_202401 | Meta KV | 10% | 55,257,502 | withdrawn | withdrawn |
 
 **This matters for two reasons.** First, Meta KV is one of the five families in the SIEVE paper's own Figure 4,
 and the improvement study had **zero** cells on it before today — a gap that would have been visible to any

@@ -24,7 +24,11 @@ named below read the saved records and emit the tables and plots.
 | Figure: pooled distribution per candidate | `local_results/improvement/fig_dev_box.*` | same |
 | Figure: cost against SIEVE | `local_results/improvement/fig_cost.*` | same |
 | The hand-traceable toy example | `docs/IMPROVEMENTS_WALKTHROUGH.md` §1 | `scripts/improvement_walkthrough.py` from the verified model |
-| Rule A / Rule B verdict | `local_results/improvement/verdict.json` | `scripts/improve_analysis.py` |
+| Rule A / Rule B verdict (corrected 2026-12-06: per-size means, all Rule B conditions) | sealed cells in `local_results/improvement/runs/`, `headroom.csv`, `local_results/tencent_full/tencent_full.csv` | `scripts/sealed_verdict.py` (the earlier `verdict.json` from `scripts/improve_analysis.py` is superseded; errata E3) |
+| Corrected 21-trace panel at exact cache sizes | `local_results/improvement/review_20261206/consistency_corrected.csv`, `true_unique_objects.csv` | `local_results/improvement/review_20261206/analyze_rerun.py` |
+| Cloudphysics `w01` at its exact footprint | `local_results/improvement/review_20261206/cloudphysics_w01/summary.csv` | `.../cloudphysics_w01/summarise.py` |
+| Paper and deck figures (round two) | `local_results/improvement/figures_v2/*.pdf`, `figure_data.json` | `scripts/improvement_figures_v2.py` |
+| Every number in the paper and reports, re-derived | (all of the above) | `scripts/verify_improvement_numbers.py` |
 | Off-control equality, per-request model agreement | `tests/test_sieve_improve.py`, `tests/test_sieve_improve_mutants.py` | `python3 -B -m unittest` |
 | The two `pf` defects and their measured impact | `docs/improvement_protocol.md` amendment 6 | written from the failing and passing runs |
 
