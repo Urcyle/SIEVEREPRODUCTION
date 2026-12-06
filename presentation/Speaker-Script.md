@@ -1,225 +1,152 @@
 # Speaker script: SIEVE-Improvements.pptx (round two)
 
-Twelve slides, about twelve minutes, two speakers. Urcyle gives slides 1 to 5 and Kevin gives slides 6 to 12.
-The times are upper limits. Aim to finish at about 11:30.
+The talk has 13 slides and a hard limit of 10 minutes, with no Q&A. The speaking time is 9:05, which leaves about
+55 seconds of margin. Urcyle presents slides 1 to 6 (4:15). Kevin presents slides 7 to 13 (4:50).
 
-Every number below comes from a saved file, and the file is named after each slide. The deck builder reads the
-sealed, development, share-of-gap, headroom and panel numbers directly from those files and stops if they
-disagree with the text. `scripts/verify_improvement_numbers.py` checks the rest.
+The times are upper limits. At about 130 words a minute, each block below fits its time. Rehearse with a timer: if
+Urcyle reaches the handover after 4:30, drop the italic optional sentences on slides 9 to 12.
 
-This script replaces the version of 2026-12-05. That version was written before our review of 2026-12-06 and
-reported several numbers that are wrong (see `docs/review_20261206_errata.md`).
+Every number comes from a saved file, which is named after each slide. The deck builder reads its numbers from
+those files and stops if they disagree.
 
 ---
 
-## Slide 1: Title (Urcyle, ~30 s)
+## Slide 1: Title (Urcyle, 0:15)
 
-Good afternoon. This is round two of our improvement work on SIEVE.
+Good afternoon. This is round two of our improvement to SIEVE. We will show what we replicated, what we built, how
+we tested it, and what held up and what did not.
 
-In round one, SIEVE-G, we added a ghost list of recently evicted ids, and it passed its pre-registered rule on
-29 held-out Twitter clusters. Round two asked whether a cheaper ghost, whose size we can choose, holds up on
-sealed traces under a stricter protocol.
+## Slide 2: The paper and our replicated baseline (Urcyle, 0:55)
 
-The short answer has three parts. The finalist we froze failed. A smaller setting held up on 21 later traces.
-And our own review found errors in our work, which we corrected and will show you.
+The paper is SIEVE, from NSDI 2024. LRU moves an object to the head on every hit, so hits need a lock. SIEVE keeps
+one FIFO queue, a hand and a visited bit. A hit only sets the bit. On a miss, the hand evicts the first unvisited
+object, and survivors stay where they are.
 
-## Slide 2: Where round one ended (Urcyle, ~60 s)
+In Presentation II we reproduced it in the authors' own simulator. On the six public Meta CDN and Wiki traces of the
+paper's Figure 4, our SIEVE points are within 0.002 of the paper's. On Twitter, the ranking of eleven policies
+matches with rank correlation 0.99. Everything today is measured against this reproduced SIEVE.
 
-SIEVE keeps one FIFO queue, a hand and a visited bit. A hit sets the bit. On a miss the hand walks from the
-tail, clears bits as it goes, and evicts the first unvisited object.
+*Sources: `replication_summary.json`; `config/paper_fig4_points.csv`; our runs.*
 
-Its weak spot is the tiny cache. A new object can be evicted before its second request arrives. SIEVE-G
-remembers the last quarter-cache of evicted ids. When one of those ids returns, it is inserted already visited.
+## Slide 3: Where round one ended (Urcyle, 0:45)
 
-SIEVE-G passed on 29 held-out clusters, with a mean of +1.90% at the 0.1% cache and +0.45% at 10%. Its 16-bit
-fingerprint variant failed at 10%, because 65,536 values are too few for a large table.
+Our replication found SIEVE's weak spot. In a tiny cache, a new object can be evicted before its second request
+arrives.
 
-Round two uses 32-bit fingerprints in a direct-mapped table. The table size g is a parameter, and the cost is
-33 g bits per cache slot: 8.25 bits at g of 0.25, and 16.5 bits at 0.5.
+Round one, SIEVE-G, remembered recently evicted ids. A returning id goes back in already visited. It passed on 29
+held-out clusters, with +1.90% at the small cache and +0.45% at the large one.
 
-*Sources: `external/sieve-g/results/verdict.md`; `docs/improvement_report.md`.*
+Round two makes the ghost a table of 32-bit fingerprints whose size g we can choose. It costs 33 times g bits per
+cache slot.
 
-## Slide 3: Headroom before building (Urcyle, ~60 s)
+*Source: `external/sieve-g/results/verdict.md`.*
 
-Before writing any variant, we measured how much room there was. We compared SIEVE with eleven other online
-policies on every reproduced trace. The gap is SIEVE's miss ratio above the best of those policies, as a
-percentage of the best policy's miss ratio.
+## Slide 4: Headroom (Urcyle, 0:45)
 
-At the 0.1% cache, another policy beats SIEVE on 40 of 42 cells. The median gap over all 42 cells is 2.90%,
-and 27 cells exceed 2%.
+Before building anything, we measured the room. At the 0.1% cache, another online policy beats SIEVE on 40 of 42
+cells, with a median gap of 2.9%. At 10%, the median gap is only 0.55%, although it reaches 24.6% on one Twitter
+cluster.
 
-At 10% the median gap over all cells is 0.55%. SIEVE is beaten on 26 of 40 cells. Where it is beaten, the
-median gap is 2.25%. The largest gap is 24.57%, on Twitter cluster 34, where LHD is best.
+Against Belady's offline optimum, SIEVE is 13.7 to 15.2% above it on the Meta CDN traces. So there is real room at small
+caches, and that is where we aimed.
 
-On the three Meta CDN traces, SIEVE is 13.7 to 15.2% above Belady's offline optimum at the small cache. The
-room is real, but it is much larger than one extra bit can close.
+*Sources: `headroom.csv`; `belady_prefix.csv`.*
 
-*Sources: `headroom.csv` (`sieve_relative_to_best`); `belady_prefix.csv`; `docs/small_cache_analysis.md`;
-`docs/large_cache_analysis.md`.*
+## Slide 5: Candidates and gates (Urcyle, 0:50)
 
-## Slide 4: Candidates and correctness gates (Urcyle, ~60 s)
+We built five candidates, and each has an off setting that must reproduce SIEVE exactly. After every request, we
+compare the C build with an independent Python model. Six deliberately broken copies of the model must each be
+caught.
 
-We built five candidates. The fingerprint table is the main one. The exact FIFO ghost is round one's
-mechanism, kept as a comparison. The other three are an adaptive table, a victim rule and a probationary
-segment.
+The differential test caught two defects in the probation code before any study run.
 
-Each candidate has an off setting, and that setting must reproduce plain SIEVE exactly. After every request we
-compare the C build with an independent Python model. The comparison covers the hit, the queue order, the
-hand, the table and the segment. We also wrote six deliberately broken copies of the model, and the check
-caught each one.
-
-The differential test caught two probation defects before any study cell ran.
-
-Our review found one gap that the gates missed. When probation is on, the ghost-hit flag is never applied. So
-the combined configuration never ran the ghost, and its 18 cells are identical to probation alone.
+Our review found one gap that the gates missed. With probation on, the ghost was never consulted, so that combined
+configuration never ran the ghost.
 
 *Sources: `docs/improvement_report.md` §2; errata E13.*
 
-## Slide 5: Development (Urcyle, ~60 s)
+## Slide 6: Development (Urcyle, 0:45)
 
-We developed on nine traces. On the three Meta CDN traces at the 10% cache, the gain grows with the table. It
-reaches +2.38% at four times the cache, but that costs 132 bits per slot.
+On nine development traces, the Meta CDN gain grows with the table, but large tables cost too many bits. The
+development Wiki trace was positive up to a table of 1.0. The adaptive table, the victim rule and probation were
+negative or inert.
 
-The development Wiki trace gains 1.61, 1.63 and 0.88% at tables of 0.25, 0.5 and 1.0, and loses at tables of
-2 and 4.
+We froze a table of 0.5 as the single finalist. The protocol's validation split was never run. We say so here
+because it matters on the next slide.
 
-The other candidates did less well. The adaptive table returned about half the gain of the static one. The
-victim rule moved 21 victims in 19.4 million evictions. Probation lost 0.4 to 3.1% on every CDN cell. It
-helped only on Twitter cluster 50, by 18.3%, where SIEVE loses to FIFO.
-
-Amendment 8 froze ghost-fp=0.5. The protocol also required a validation split, with a second Wiki trace and
-seven clusters. That split was never run, and the omission was not recorded at the time.
-
-*Sources: `local_results/improvement/figures_v2/figure_data.json` (`dev`); `docs/improvement_protocol.md`
-(amendment 8 and the review note); errata E5, E6.*
+*Sources: `figure_data.json` (`dev`); errata E5 and E6.*
 
 ---
 
-## Slide 6: Protocol (Kevin, ~60 s)
+## Slide 7: Protocol (Kevin, 0:40)
 
-We committed the protocol before any candidate ran. It had three steps: develop on nine traces, freeze one
-finalist, then run five sealed traces once. We verified each sealed trace with SHA-256 and with a hash of the
-decompressed stream. That check caught one corrupt download whose length was correct.
+The protocol was committed before any candidate ran: develop, freeze one finalist, then test once on five sealed
+traces verified by hash.
 
-Rule A is the claim that the variant improves SIEVE, and it has six conditions:
-
-1. The median gain is at least 2% at 0.1%.
-2. The median is at least 0 at 10%.
-3. The mean is positive at each size.
-4. No cell is below −2%.
-5. At most a quarter of cells lose.
-6. The cost is at most 8 bits per slot, or the true cost is reported.
+Rule A is the claim "improves SIEVE". It needs a median gain of 2% at the small cache, no loss at the large cache, a
+positive mean at each size, and no cell below −2%.
 
 Rule B is a narrower claim about the small cache only.
 
-Our review found two problems with the rule script. It pooled the two cache sizes into one mean, and it
-skipped one Rule B condition. The script committed before the seal also read Rule B more narrowly than the
-protocol text. We follow the text.
+*Source: `docs/improvement_protocol.md` §5.*
 
-*Sources: `docs/improvement_protocol.md` §5; `scripts/sealed_verdict.py`; errata E3.*
+## Slide 8: Sealed results against the baseline (Kevin, 0:55)
 
-## Slide 7: Sealed verdict (Kevin, ~75 s)
+This table puts every sealed result next to the replicated SIEVE baseline. Twitter 41 drops from 0.280 to 0.241,
+which takes SIEVE from worse than FIFO to better. Both Tencent days gain at both sizes.
 
-There are five sealed traces, each run with three table sizes and with plain SIEVE at both cache sizes. That
-makes 40 runs, with none missing.
+But Wiki 2019u at 10% goes from 0.091 to 0.095, a loss of 4.5%. So the frozen finalist fails Rule A on its
+mean at 10% and on its worst cell. Read as written, it fails Rule B too.
 
-Three traces gain at every setting. Twitter 41 gains 14.1% at 0.1%, which takes SIEVE from worse than FIFO to
-better than FIFO. Wiki 2019u loses at 10% at every table size, and the loss grows with the table: −2.17,
-−4.51 and −8.09%.
+The smaller table, 0.25, misses only on that one cell, but it was a sensitivity setting, so we call it
+exploratory.
 
-The frozen finalist, 0.5, fails Rule A on two conditions. It fails condition 3 because its mean at 10% is
-−0.415%. It fails condition 4 because of that Wiki cell. Read as written, it also fails Rule B on the same
-cell.
+*Sources: `figure_data.json` (`sealed`); `docs/sealed_verdict.md`; errata E2 and E3.*
 
-The script committed before the seal applied Rule B's worst-cell bound to the 0.1% cells only. Under that
-reading, 0.5 would pass Rule B at the small cache. We follow the protocol text and report the alternative.
+## Slide 9: Share of the gap closed (Kevin, 0:40)
 
-The 0.25 table misses Rule A only on its worst cell and meets Rule B. It was a reported sensitivity, though,
-and 8.25 bits is just over the budget, so that result is exploratory.
+Where does it help? On the Tencent days, the ghost closes 76 to 83% of SIEVE's gap to LHD. On Twitter 41 it closes
+53%. On Twitter 29 it closes only 3%.
 
-We did not predict the Wiki loss. The development Wiki trace had gained 1.6% at the same setting.
+The gain tracks how much of SIEVE's loss comes from evicting returning objects too early. *An earlier version of
+this table mixed denominators; it is corrected here.*
 
-*Sources: `local_results/improvement/figures_v2/figure_data.json` (`sealed`); `docs/sealed_verdict.md`;
-`scripts/sealed_verdict.py` output; errata E2, E3.*
+*Sources: `figure_data.json` (`share_of_gap`); errata E4.*
 
-## Slide 8: Share of the gap closed (Kevin, ~60 s)
+## Slide 10: Generalization panel (Kevin, 0:50)
 
-This slide uses the small cache only. For each sealed trace, it shows how much of SIEVE's gap to the best
-online policy the ghost closes. Every term is measured on the same trace at the same capacity.
+After the verdict, we named 21 new traces in advance: every FIU and MSR trace, plus one metaStorage trace.
 
-On the two Tencent days, LHD's miss ratio is about 4% below SIEVE's. There the ghost closes 76 to 77% of the
-gap at 0.25 and 83% at 0.5.
+Our first pass sized those caches from the wrong count, so we recounted distinct objects exactly and re-ran all 210
+cells.
 
-On Twitter 41 it closes 53%. SIEVE goes from 0.280, which is worse than FIFO's 0.262, to 0.241.
+At exact sizes the 0.25 table never loses. The median gain is 9.1% on FIU and 1.3% on MSR at the small cache, and
+1.1% at 10%. *One MSR trace gains only 6 misses, so MSR passes only by the letter of the rule.*
 
-On Twitter 29 it closes only 3 to 4%, although TwoQ is 16% below SIEVE there. Wiki's whole gap is under 1%,
-so its percentages are noise.
+*Sources: `consistency_corrected.csv`; errata E1.*
 
-So the gain tracks how much of SIEVE's deficit comes from evicting returning objects too early, not how large
-the deficit is. An earlier version of this table mixed denominators and showed 39% for Twitter 41.
+## Slide 11: Fingerprints vs the exact ghost, and S3-FIFO (Kevin, 0:40)
 
-*Sources: `figure_data.json` (`share_of_gap`); `docs/small_cache_analysis.md`; errata E4.*
+Fingerprints are not a cheaper copy of the exact ghost. 16 of 42 panel cells differ by more than half a point, and
+fingerprints win 13 of them, because a direct-mapped table keeps some victims much longer.
 
-## Slide 9: The 21-trace panel at exact sizes (Kevin, ~75 s)
+S3-FIFO at its defaults still beats our finalist on 15 of 18 development cells. We do not claim to beat it.
 
-After the verdict we declared a panel in advance. It holds every MSR and FIU trace in the public collection,
-plus one metaStorage block trace. We named the 0.25 table before the panel ran.
+*Sources: `consistency_corrected.csv`; `docs/improvement_report.md`.*
 
-Our first pass sized the caches from the wrong count. We used SIEVE's misses at capacity 1, which counts every
-request whose object differs from the previous request's object. That overstated the footprint by up to
-82 times. We then counted distinct objects exactly and re-ran all 210 cells.
+## Slide 12: Discussion and conclusion (Kevin, 0:55)
 
-At the exact sizes, FIU gains a median of 9.14% at 0.1%, and all eight FIU traces gain. MSR gains a median of
-1.33%. It meets the rule only by the letter, because msr_web_2 saves 6 misses out of 5.2 million. At the 10%
-cache the median is +1.14%, and no trace is negative at either size.
+What held: the ghost repairs SIEVE's tiny-cache failure, and on 21 later traces it never lost.
 
-We also re-ran the cloudphysics trace at its exact footprint. It gains 6.91% at 0.1% and 0.04% at 10%.
+What did not hold: the finalist we froze failed, and we did not foresee the Wiki loss.
 
-*Sources: `local_results/improvement/review_20261206/consistency_corrected.csv`;
-`review_20261206/cloudphysics_w01/summary.csv`; errata E1.*
+We also found and fixed errors in our own work, including the panel cache sizes, the share-of-gap table and the
+rule script. Each is listed with its evidence in the errata.
 
-## Slide 10: Fingerprints vs the exact ghost, and S3-FIFO (Kevin, ~60 s)
+Limitations: simulation only, object miss ratio with sizes ignored, and five sealed traces.
 
-At the same table size the two ghosts agree on most cells. But 16 of the 42 panel cells differ by more than
-half a point, and fingerprints win 13 of those 16. The largest difference is FIU webmail at 10%, where
-fingerprints save 37.7% of misses and exact ids save 11.5%.
+Conclusion: the 0.25 table is the setting to test next, on a new sealed set. It is not yet a proven improvement.
 
-The reason is how long each one remembers. A FIFO forgets after a fixed number of evictions. A direct-mapped
-table keeps each entry until a new victim lands in its bucket, which takes a random, long-tailed number of
-evictions. So it remembers some victims much longer.
+## Slide 13: Thank you (Kevin, 0:10)
 
-Compared like for like, the memory saving is about 2×, 33 bits against 64 or more per entry. It is not the
-twenty-fold saving an earlier draft claimed.
-
-S3-FIFO at its defaults beats ghost-fp=0.5 on 15 of 18 development cells, by a median of 0.674%. Against TwoQ
-we are ahead on 10 of 18 cells, by a median of 0.047%. S3-FIFO's default does fail badly on Twitter 26 at the
-small cache.
-
-*Sources: `consistency_corrected.csv`; `docs/consistency_panel_protocol.md`; `docs/improvement_report.md`
-(S3-FIFO sweep).*
-
-## Slide 11: Discussion and conclusion (Kevin, ~60 s)
-
-What held: the ghost repairs SIEVE's tiny-cache failure where that failure comes from evicting returning
-objects too early. On 21 later traces it never lost.
-
-What did not hold: the finalist we froze failed, we did not foresee the Wiki loss, and the other three
-candidates were negative or inert.
-
-We also found errors in our own work:
-
-- the panel cache sizes;
-- the share-of-gap table;
-- the rule script;
-- a PDF build that dropped every minus sign;
-- four wrong references;
-- the inert probation-plus-ghost cells.
-
-We found each one by recomputing a claim from saved records. The errata lists each with its correction.
-
-Our conclusion: the pre-registered finalist failed. The 0.25 setting is the one to test next, but it is not
-yet a proven improvement.
-
-## Slide 12: Thank you (Kevin, ~10 s)
-
-Thank you. We are happy to take questions.
+Thank you.

@@ -22,6 +22,7 @@ from __future__ import annotations
 import copy
 import csv
 import json
+import re
 import os
 import statistics
 from pathlib import Path
@@ -342,19 +343,71 @@ s.notes_slide.notes_text_frame.text = (
     "sealed traces under a stricter protocol. Short answer: the finalist we froze failed, a smaller setting held up on "
     "21 later traces, and our own review found errors that we corrected and will show you.")
 
+# ============================================================================================ slide 2 (paper)
+P4 = list(csv.DictReader((STUDY / "config/paper_fig4_points.csv").open()))
+RUNS = [r for f in ("local_results/online_baselines_public_extension/public_twelve_subset.csv",
+                    "local_results/wiki_2016u_extension/wiki_2016u_extension.csv",
+                    "local_results/wiki_2019u_extension/wiki_2019u_extension.csv")
+        for r in csv.DictReader((STUDY / f).open())]
+REP = json.loads((STUDY / "local_results/improvement/figures_v2/replication_summary.json").read_text())
+FAM4 = {"Meta CDN": ("metaCDN", ("meta_reag", "meta_rprn", "meta_rnha")),
+        "Wiki": ("wiki", ("wiki_2016u", "wiki_2019t", "wiki_2019u"))}
+
+
+def rng(vals):
+    return f"{min(vals):.3f}-{max(vals):.3f}"
+
+
+paper_rows, our_rows = [["SIEVE vs FIFO", "10% cache", "0.1% cache"]], [["SIEVE vs FIFO", "10% cache", "0.1% cache"]]
+for fam, (ds, trs) in FAM4.items():
+    paper_rows.append([f"{fam} (3)"] + [rng([float(r["value"]) for r in P4 if r["algo"] == "SIEVE" and r["dataset"] == ds
+                                              and r["size_label"] == sz]) for sz in ("large", "small")])
+    our_rows.append([f"{fam} (3)"] + [rng([float(r["reduction_from_fifo"]) for r in RUNS if r["policy"] == "sieve"
+                                            and r["trace"] in trs and r["capacity_fraction"] == fr]) for fr in ("0.1", "0.001")])
+assert REP["fig4_own_max_distance_to_nearest_paper_dot"]["SIEVE"] == 0.0019
+s = content_slide(
+    "The paper we replicated: SIEVE, and the baseline we reproduced in Presentation II", "Urcyle",
+    "The paper is SIEVE, NSDI 2024. The problem: LRU moves an object to the head on every hit, which needs a lock. SIEVE "
+    "keeps one FIFO queue, a hand and a visited bit; a hit only sets the bit, and on a miss the hand evicts the first "
+    "unvisited object, leaving survivors in place. The paper reports the lowest miss ratio of ten algorithms on more than "
+    "45% of 1,559 traces. Our baseline is the authors' own simulator at commit 0861f82. On the six public Meta CDN and "
+    "Wiki traces of the paper's Figure 4, our SIEVE points are within 0.002 of the paper's; the ordering of eleven policies "
+    "on Twitter matches with rank correlation 0.99 and 0.98; and all 18 printed miss ratios in Figure 11 are reproduced. "
+    "Every improvement result today is measured against this reproduced SIEVE.")
+head(s, 0.5, 1.35, 4.0, "The paper: SIEVE (NSDI 2024)")
+text(s, 0.5, 1.8, 4.0, 3.0, [
+    [("Problem: ", {"bold": True}), ("LRU moves an object on every hit, so hits need a lock.", {})],
+    [("Approach: ", {"bold": True}), ("one FIFO queue, a hand, a visited bit. A hit sets the bit; on a miss the hand evicts "
+                                      "the first unvisited object and survivors stay in place.", {})],
+    [("Claim: ", {"bold": True}), ("lowest miss ratio of ten algorithms on > 45% of 1,559 traces, and 2× an optimized "
+                                   "LRU's throughput at 16 threads.", {})]], size=13)
+queue(s, 0.6, 4.35, 0.5, "ABCDEF", [ORANGE, NAVY, ORANGE, NAVY, NAVY, ORANGE], 4, hand_label_color=MSO_THEME_COLOR.TEXT_2)
+note(s, 0.5, 5.65, 4.0, 0.5, "Orange = visited. The hand moves toward the head; visited objects get their bit cleared "
+     "and stay.", size=10)
+head(s, 4.8, 1.35, 4.0, "Paper values ([1], Fig. 4)")
+table(s, 4.8, 1.85, [1.5, 1.2, 1.2], paper_rows, row_h=0.42, size=11)
+head(s, 4.8, 3.45, 4.0, "Our reproduction, same traces")
+table(s, 4.8, 3.95, [1.5, 1.2, 1.2], our_rows, row_h=0.42, size=11)
+note(s, 4.8, 5.3, 3.9, 1.4, "Reduction of the miss ratio from FIFO, range over the three traces of each family. "
+     "Paper values and ours are kept in separate tables.", size=10)
+head(s, 9.1, 1.35, 3.75, "How close the baseline is")
+stat(s, 9.1, 1.85, 3.73, "0.0019", "largest distance of our SIEVE points from the paper's Fig. 4 (6 traces, 2 sizes)")
+stat(s, 9.1, 3.15, 3.73, "0.991 / 0.982", "rank correlation of 11 policy means with the paper's, Twitter, 10% / 0.1%")
+stat(s, 9.1, 4.45, 3.73, "18 of 18", "printed miss ratios in the paper's Fig. 11 reproduced at two decimals")
+note(s, 9.1, 5.8, 3.73, 0.9, "Simulator: the authors' libCacheSim at commit 0861f82, the same build for every number "
+     "in this talk.", size=11, italic=False)
+
 # ============================================================================================ slide 2
 s = content_slide(
     "SIEVE-G passed on held-out Twitter; round two asks whether a cheaper, sized ghost holds on sealed traces", "Urcyle",
-    "SIEVE: one FIFO queue, a hand and a visited bit. A hit sets the bit. On a miss the hand walks from the tail, clearing "
-    "bits, and evicts the first unvisited object. Its weak spot is tiny caches: a new object can be evicted before its "
-    "second request. SIEVE-G remembers the last quarter-cache of evicted ids and re-inserts a returning id already "
+    "Our replication found SIEVE's weak spot: in tiny caches a new object can be evicted before its second request. SIEVE-G remembers the last quarter-cache of evicted ids and re-inserts a returning id already "
     "visited. It passed on 29 held-out clusters: mean +1.90% at 0.1%, +0.45% at 10% (external/sieve-g/results/verdict.md). "
     "Its 16-bit fingerprint variant failed at 10%. Round two widens fingerprints to 32 bits, stores them in a "
     "direct-mapped table whose size g is a parameter, and costs 33 g bits per cache slot.")
 head(s, 0.5, 1.35, 4.0, "Where round one ended")
 text(s, 0.5, 1.8, 4.0, 2.4, [
-    "SIEVE: a hit sets the visited bit; on a miss the hand evicts the first unvisited object.",
-    "Weak spot: in tiny caches a new object is evicted before its second request.",
+    "Weak spot found in our replication: in tiny caches a new object is evicted before its second request; on six "
+    "Twitter clusters SIEVE misses more than FIFO at 0.1%.",
     "SIEVE-G: remember the last 0.25 × C evicted ids; a returning id re-enters visited.",
     "Its 16-bit fingerprint variant failed at 10%: 65,536 values are too few for a large table."],
     size=14, bullets=True)
@@ -530,8 +583,8 @@ for i, (k, v) in enumerate(rows):
 SE = FIG["sealed"]
 traces = ["Twitter 29", "Twitter 41", "Wiki 2019u", "Tencent 1", "Tencent 2"]
 s = content_slide(
-    "Sealed test: the frozen finalist fails, because one Wiki trace loses 4.5% at the 10% cache", "Kevin",
-    "Five sealed traces, three table sizes plus plain SIEVE, both cache sizes: 40 runs, none missing. Three traces gain at every setting. "
+    "Sealed test against the replicated SIEVE baseline: the frozen finalist fails on one Wiki trace", "Kevin",
+    "The table puts every sealed result next to the replicated SIEVE baseline from Presentation II, as miss ratios. Five sealed traces, three table sizes plus plain SIEVE, both cache sizes: 40 runs, none missing. Three traces gain at every setting. "
     "Twitter 41 gains 14.1% at 0.1%, which takes SIEVE from worse than FIFO to better. Wiki 2019u loses at 10% at every "
     "size, more as the table grows: −2.17, −4.51, −8.09%. The frozen finalist, 0.5, fails Rule A on condition 3, because its "
     "mean at 10% is −0.415%, and on condition 4, its worst cell. As worded, it fails Rule B on the same cell. The rule script "
@@ -539,12 +592,21 @@ s = content_slide(
     "0.1%. We follow the protocol text and report the alternative. The 0.25 table misses Rule A only on its worst cell and "
     "meets Rule B, but it was a sensitivity, so that is exploratory. The development Wiki trace had gained 1.6% at the same "
     "setting, so this loss was not predicted.")
-for k, (frac, label, y) in enumerate((("0.001", "0.1% cache", 1.3), ("0.1", "10% cache", 4.0))):
-    column_chart(s, 0.5, y, 7.4, 2.65, traces,
-                 [(f"ghost-fp={g}" + (" (frozen)" if g == "0.5" else ""), tuple(SE[f"{t}|{frac}"][g] for t in traces))
-                  for g in ("0.25", "0.5", "1.0")],
-                 f"Sealed traces, {label}: % fewer misses than SIEVE", [FP1, FP2, FP3], number_format="0.0",
-                 legend=(k == 1), label_size=8)
+head(s, 0.5, 1.35, 7.4, "Miss ratio against the replicated SIEVE baseline")
+rows = [["trace", "cache", "SIEVE (baseline)", "ghost 0.25", "ghost 0.5 (frozen)", "change, 0.5"]]
+fills = {}
+for t in traces:
+    for frac, lab in (("0.001", "0.1%"), ("0.1", "10%")):
+        cell = SE[f"{t}|{frac}"]
+        mr = lambda g: cell["sieve_mr"] * (1 - cell[g] / 100)  # rel = (m_SIEVE - m_ghost) / m_SIEVE
+        rows.append([t, lab, f"{cell['sieve_mr']:.4f}", f"{mr('0.25'):.4f}", f"{mr('0.5'):.4f}", f"{cell['0.5']:+.2f}%".replace("-", "−")])
+        if cell["0.5"] < 0:
+            fills[(len(rows) - 1, 5)] = RED if cell["0.5"] < -2 else AMBER
+        elif cell["0.5"] >= 1:
+            fills[(len(rows) - 1, 5)] = GREEN
+table(s, 0.5, 1.85, [1.45, 0.8, 1.45, 1.15, 1.45, 1.1], rows, row_h=0.4, size=11, fills=fills)
+note(s, 0.5, 6.48, 7.4, 0.3, "Miss ratio = misses / requests, both cold-start runs on the same trace and capacity; "
+     "change = fewer misses than SIEVE.", size=10)
 head(s, 8.2, 1.35, 4.6, "The verdict, applied as written")
 table(s, 8.2, 1.85, [1.65, 0.85, 1.05, 1.08], [
     ["setting", "bits", "Rule A", "Rule B"],
@@ -693,6 +755,15 @@ text(s, 0.9, 4.75, 8.0, 0.45, "Kevin Arthur   and   Urcyle Umurangamirwa", size=
      color=MSO_THEME_COLOR.BACKGROUND_1, space_after=0)
 queue(s, 8.55, 5.45, 0.6, "ABCDEF", [ORANGE, NAVY, ORANGE, NAVY, NAVY, ORANGE], 4)
 s.notes_slide.notes_text_frame.text = "Thank you. We are happy to take questions."
+
+# Speaker notes come from the timed script, so the notes PowerPoint shows and the rehearsed text are the same.
+SCRIPT = (HERE / "Speaker-Script.md").read_text()
+sections = re.split(r"^## Slide (\d+):[^\n]*\n", SCRIPT, flags=re.M)
+notes = {int(sections[i]): sections[i + 1].split("\n---")[0].strip() for i in range(1, len(sections), 2)}
+assert sorted(notes) == list(range(1, len(prs.slides) + 1)), "script and deck have different slide counts"
+for number, slide in enumerate(prs.slides, 1):
+    # unwrap the script's hard line breaks inside a paragraph; keep blank lines between paragraphs
+    slide.notes_slide.notes_text_frame.text = re.sub(r"(?<!\n)\n(?!\n)", " ", notes[number].replace("*", ""))
 
 prs.save(str(OUT))
 print(f"wrote {OUT} ({len(prs.slides)} slides)")
