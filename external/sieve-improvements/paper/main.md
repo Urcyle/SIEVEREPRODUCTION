@@ -1,4 +1,4 @@
-# When Does a Ghost List Help SIEVE? Replication and a Pre-registered Test of Re-admission
+# Ghosts Help SIEVE Remember: Cheap Re-admission of Recently Evicted Objects for Small Caches
 
 <!--
 Source-only note, not part of the PDF: the build is `python3 -B paper/build_paper.py`, which converts this

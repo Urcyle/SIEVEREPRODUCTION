@@ -328,9 +328,9 @@ def note(slide, x, y, w, h, body, size=11, italic=True):
 s = prs.slides.add_slide(DARK)
 text(s, 0.9, 1.0, 9.0, 0.4, "CSCI 7645   |   IMPROVEMENT, ROUND TWO", size=14, bold=True,
      color=MSO_THEME_COLOR.ACCENT_1, space_after=0)
-set_title(s, "A ghost list for SIEVE, round two: a failed finalist and a corrected panel", 40)
-text(s, 0.9, 3.55, 11.0, 0.8, "A sized fingerprint ghost, frozen on development data and tested once on sealed "
-     "traces, with the corrections from our own review", size=20, color=SUB, space_after=0)
+set_title(s, "Ghosts help SIEVE remember:\vcheap re\u2011admission of evicted objects", 38)
+text(s, 0.9, 3.55, 11.0, 0.8, "Round two: a sized fingerprint ghost, frozen on development data, tested once on "
+     "sealed traces against our replicated baseline", size=20, color=SUB, space_after=0)
 text(s, 0.9, 4.75, 8.0, 0.45, "Kevin Arthur   and   Urcyle Umurangamirwa", size=22, bold=True,
      color=MSO_THEME_COLOR.BACKGROUND_1, space_after=0)
 text(s, 0.9, 5.35, 7.4, 0.7, ["Paper: Zhang, Yang, Yue, Vigfusson and Rashmi, \"SIEVE is Simpler than LRU\", NSDI 2024",
