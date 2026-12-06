@@ -362,6 +362,7 @@ def main() -> None:
         # The share-of-deficit table, which is the study's strongest positive claim.
     corrected_checks(head if head_path.is_file() else [])
     replication_and_sensitivity_checks()
+    closing_checks()
 
     print()
     print(f"{len(TRUE)} passed, {len(FALSE)} failed")
@@ -544,6 +545,81 @@ def _requests(key: tuple[str, str]) -> int:
         if (spec["trace"], spec["fraction"]) == key:
             return record["counters"]["n_req"]
     raise SystemExit(f"no record for {key}")
+
+
+def closing_checks() -> None:
+    """Second sealed test (amendment 14) and the Wiki diagnosis, recomputed from the raw run records in
+    local_results/closing/runs, not from closing_analysis.py's summary."""
+    runs = ROOT / "local_results/closing/runs"
+    if not runs.is_dir():
+        print("SKIP  closing checks: no run records")
+        return
+    recs = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(runs / "*.json"))) if not f.endswith(".failed.json")]
+    s2: dict = {}
+    for r in recs:
+        if r["job"]["study"] == "sealed2":
+            s2.setdefault((r["job"]["trace"], r["job"]["fraction"]), {})[r["job"]["params"] or "base"] = r["counters"]["n_miss"]
+    relv = {k: 100 * (v["base"] - v["ghost-fp=0.25"]) / v["base"] for k, v in s2.items()}
+    small = [x for k, x in relv.items() if k[1] == "0.001"]
+    large = [x for k, x in relv.items() if k[1] == "0.1"]
+    check("sealed set 2: 30 cells over 15 traces", (30, 15), (len(relv), len({k[0] for k in relv})))
+    check("sealed set 2 median 0.1% (+0.64%)", 0.64, round(statistics.median(small), 2))
+    check("sealed set 2 median 10% (+1.39%)", 1.39, round(statistics.median(large), 2))
+    check("sealed set 2 mean 0.1% (+1.08%)", 1.08, round(statistics.fmean(small), 2))
+    check("sealed set 2 mean 10% (+2.33%)", 2.33, round(statistics.fmean(large), 2))
+    check("sealed set 2 worst cell (−1.21%, wiki_2016u 0.1%)", (-1.21, ("wiki_2016u", "0.001")),
+          (round(min(relv.values()), 2), min(relv, key=relv.get)))
+    check("sealed set 2 gains on 29 of 30", 29, sum(x > 0 for x in relv.values()))
+    fam = lambda pre, fr: round(statistics.median(x for k, x in relv.items() if k[0].startswith(pre) and k[1] == fr), 2)
+    check("sealed set 2 family medians 0.1% (CP +1.26, Twitter +0.48)", (1.26, 0.48), (fam("cloudphysics", "0.001"), fam("twitter", "0.001")))
+    check("sealed set 2 family medians 10% (CP +1.74, Twitter +0.17, Wiki +1.77)", (1.74, 0.17, 1.77),
+          (fam("cloudphysics", "0.1"), fam("twitter", "0.1"), fam("wiki", "0.1")))
+    rep = {r["capacity_fraction"]: int(r["misses"]) for r in csv.DictReader(
+        (ROOT / "local_results/wiki_2016u_extension/wiki_2016u_extension.csv").open()) if r["policy"] == "sieve"}
+    check("wiki_2016u SIEVE misses equal the replication's", (rep.get("0.001"), rep.get("0.1")),
+          (s2[("wiki_2016u", "0.001")]["base"], s2[("wiki_2016u", "0.1")]["base"]))
+    check("wiki_2016u SIEVE misses at 10% (171,390,311)", 171390311, s2[("wiki_2016u", "0.1")]["base"])
+    # diagnosis: kappa and rescued/wasted for the cells the paper names
+    base = {("wiki_2019u", "0.1"): 241747456, ("wiki_2019t", "0.1"): 38736427}
+    kap = {}
+    for r in recs:
+        j = r["job"]
+        if j["study"] == "diag" and (j["trace"], j["fraction"]) in base:
+            d, m = r["diag"], r["counters"]["n_miss"]
+            g = base[(j["trace"], j["fraction"])] - m
+            kap[(j["trace"], j["params"])] = (round((d["rescued"] - g) / d["wasted"], 2), round(d["rescued"] / d["wasted"], 2))
+            check(f"diagnostic run {j['id']} reproduces the study binary", j["extra"]["expect_n_miss"], m)
+    check("κ wiki_2019u 10% at 0.5 / 0.25 (1.06, 1.12)", (1.06, 1.12),
+          (kap[("wiki_2019u", "ghost-fp=0.5")][0], kap[("wiki_2019u", "ghost-fp=0.25")][0]))
+    check("κ wiki_2019t 10% at 0.5 / 0.25 (0.30, 0.16)", (0.30, 0.16),
+          (kap[("wiki_2019t", "ghost-fp=0.5")][0], kap[("wiki_2019t", "ghost-fp=0.25")][0]))
+    check("rescued/wasted at 0.5: wiki_2019u 0.59, wiki_2019t 0.65", (0.59, 0.65),
+          (kap[("wiki_2019u", "ghost-fp=0.5")][1], kap[("wiki_2019t", "ghost-fp=0.5")][1]))
+    # study 2 (sampling): cluster 50 at 0.1%, from the sampled runs and the replication's full-trace record
+    sm = {}
+    for r in recs:
+        j = r["job"]
+        if j["study"] == "sampling":
+            sm[(j["extra"]["cluster"], j["extra"]["rate"], j["fraction"], j["extra"]["label"])] = r["counters"]["n_miss"]
+    met = lambda f, a: (f - a) / max(f, a)  # the paper's metric
+    red = lambda c, rate, fr: met(sm[(c, rate, fr, "fifo")], sm[(c, rate, fr, "sieve")])
+    full50 = {r["policy"]: int(r["misses"]) for r in csv.DictReader(
+        (ROOT / "local_results/online_baselines_public_extension/public_twelve_subset.csv").open())
+        if (r.get("trace") or r.get("workload")) == "twitter_cluster50" and r["capacity_fraction"] == "0.001"}
+    check("sampling: study 2 has 240 runs", 240, len(sm))
+    check("cluster 50 at 0.1%: SIEVE reduction from FIFO, 1-in-100 / 1-in-10 / full (−0.012, −0.080, −0.182)",
+          (-0.012, -0.080, -0.182), (round(red(50, "sample100", "0.001"), 3), round(red(50, "sample10", "0.001"), 3),
+                                     round(met(full50["fifo"], full50["sieve"]), 3)))
+    caps = {(j["extra"]["cluster"], j["extra"]["rate"], j["fraction"]): j["capacity"] for j in (r["job"] for r in recs)
+            if j["study"] == "sampling"}
+    check("cluster 50 sampled caches at 0.1% (26 and 265 objects)", (26, 265),
+          (caps[(50, "sample100", "0.001")], caps[(50, "sample10", "0.001")]))
+    cs = [(round((169248528 - r["counters"]["n_miss"]) / 169248528, 4)) for r in recs
+          if r["job"]["study"] == "cacheus_seeds" and r["job"]["trace"] == "wiki_2019t" and r["job"]["fraction"] == "0.001"]
+    check("CACHEUS wiki_2019t 0.1%: eight seeds span 0.078-0.081", (8, 0.078, 0.081), (len(cs), round(min(cs), 3), round(max(cs), 3)))
+    flat = " ".join(PAPER.read_text().split())
+    for token in ("+0.64%", "+1.39%", "+1.08%", "+2.33%", "−1.21%", "29 of 30", "171,390,311", "κ ≈ 1.1", "0.59 against 0.65", "−0.012 and −0.080 against −0.182", "0.078-0.081", "26 objects"):
+        check(f"paper states {token}", True, token in flat)
 
 
 if __name__ == "__main__":

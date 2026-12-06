@@ -544,3 +544,70 @@ The reasoning and the recomputed numbers are in `docs/review_20261206_errata.md`
   alternative reading of Rule B is reported beside the verdict (errata E3).
 * **Rule A condition 6 is a disclosure condition.** "≤ 8 bits per cache slot, or the claim is reported with its
   true cost". No setting measured on the sealed traces is within 8 bits: 0.25 costs 8.25.
+
+### Amendment 14 (2026-12-06, written and committed before any trace below was downloaded or run): a second sealed test, of `ghost-fp=0.25`
+
+**Why.** The frozen finalist (`ghost-fp=0.5`) failed Rule A, and Rule B as worded, on the first sealed set
+(§8 of the paper, `docs/sealed_verdict.md`). That verdict stands and is not revisited. `ghost-fp=0.25` met Rule B on
+the first sealed set, but it was chosen after seeing that set, so it is a hypothesis, not a result. This amendment
+tests it once, on traces that no variant of SIEVE has ever been run on, in either round of this study.
+
+**Candidate (one, fixed now).** `ghost-fp=0.25`: a direct-mapped table of floor(0.25·C) 32-bit fingerprints,
+8.25 extra bits per cache slot, with the study binary `build/sieve-improve/bin/cachesim` (SHA-256 `a3af37bb5d37…`)
+that produced every sealed and panel cell. Baseline: the same binary with no parameter (plain SIEVE). Nothing else is
+run under the verdict.
+
+**Sealed set 2 (fixed now by the rules below, before any download).**
+
+* **Wiki: `wiki_2016u`.** It was the validation trace in §3 and was never run (review note of 2026-12-06), so no
+  variant has touched it. It is the one public Wiki trace left, and Wiki is the family where the first sealed test
+  failed. Identity must match the replication's record (`local_results/wiki_2016u_extension/wiki_2016u_identity.json`:
+  24,283,806,419 bytes, SHA-256 `25d50ca53c22dfca…`, 37,197,832 distinct objects).
+* **Twitter: the six smallest `sample10` files among the clusters no variant has run on.** Round one used clusters
+  1, 8, 12, 13, 23 and 49 for development and 25-54 as held-out; round two's development set is in §3. The clusters
+  never run under any variant are 2, 4, 5, 6, 9, 11, 14, 15, 16, 17, 18, 19, 20, 22 and 24. Ordered by the mirror's
+  byte size (HTTP Content-Length, read 2026-12-06), the six smallest are **20, 22, 24, 2, 19, 14** (1.40-1.93 GB).
+  Size is used because it is the only criterion that is unrelated to any result and that fits the time available.
+  The replication ran baseline policies (never a variant) on scaled copies of some of these clusters; that is
+  recorded here and does not make them spent for a ghost test.
+* **CloudPhysics: eight traces drawn at random from `w02`-`w106`** (`w01` was spent by the beyond-the-paper probe).
+  The draw is `random.Random(20261206).shuffle` of the sorted list; its order begins `w106, w80, w59, w39, w76, w86,
+  w18, w74, w48, w77, w45, w22, ...`. The first eight in that order whose 0.1% cache holds at least 100 objects
+  (at least 100,000 distinct objects) are used; a trace below the floor is skipped and the skip is recorded.
+
+That is 15 traces in three families, 30 cells, three times the first sealed set.
+
+**Measurement.** Capacity = floor(exact distinct objects × fraction), fractions 0.001 and 0.1, sizes ignored, cold
+start, one thread. Distinct objects are counted exactly from each file before any simulation. Each file's SHA-256 is
+recorded at download, before it is simulated. `rel` = (SIEVE misses − candidate misses) / SIEVE misses, from exact
+miss counts. Every cell is run once; a cell is re-run only if the process fails, and the failure is recorded.
+
+**Rules: §5, unchanged and as worded.** Rule A, all six conditions (condition 3 at each size separately; condition 4
+over every cell; condition 6 is met by reporting the cost, 8.25 bits). Rule B, all four conditions, with the −3.0%
+bound over every cell. For Rule B condition 4, "cells where SIEVE loses to the best other policy" is counted against
+FIFO, LRU, CLOCK, ARC, TwoQ, LIRS, LHD, CACHEUS (seed 42), Hyperbolic (seed 42), B-LRU and W-TinyLFU, run with
+`build/seeded-baselines` (the pinned artifact plus `exact-counters.patch` and `controlled-seed.patch`). W-TinyLFU here
+is the pinned artifact's own, not the snapshot build the replication used; this is stated, not hidden. These
+comparison runs are ordered after the 30 verdict cells. If any is missing when the verdict is computed, Rule B is
+reported as incomplete for that condition, not as passed.
+
+**Claim if Rule A passes:** "`ghost-fp=0.25` reduces misses against SIEVE by a median of X% at a 0.1% cache and does
+not lose at 10%, on 15 traces in three families that no variant had been run on", with the per-trace table. If only
+Rule B passes, the narrow claim with its conditions. If neither passes, that is the result, and it is reported in
+the paper's abstract and conclusion.
+
+**What this does not change.** The first sealed verdict, the frozen finalist, and every earlier number.
+
+**Amendment 14a (2026-12-06, 10:30 MST, after the downloads and before any sealed-set-2 result was read).**
+(1) For `wiki_2016u`, Rule B condition 4 uses the comparison runs the replication already made at the same
+capacities (37,197 and 3,719,783; `local_results/wiki_2016u_extension/wiki_2016u_extension.csv`), whose W-TinyLFU is
+the snapshot build. Re-running eleven policies on 2.8 billion requests would take about 20 hours. (2) All downloaded
+files and their SHA-256 are listed in `local_results/closing/identity/`; `wiki_2016u` matched its recorded hash and
+byte length. (3) Exact distinct-object counts are computed with the panel's counters
+(`local_results/improvement/review_20261206/count_unique.py` and `count_big.py`).
+
+**Amendment 14b (2026-12-06, 12:05 MST, after all 30 verdict cells had run): what was not run, and why.** Rule B fails
+on its condition 1 (median at 0.1% is +0.642%, below +1.0%), so its condition 4 cannot change the verdict. The
+Twitter comparison runs, which existed only for condition 4 and are the slowest part of the plan, were therefore
+stopped and not run. The CloudPhysics comparison runs, which are seconds each, were completed and are reported
+descriptively. Nothing about the verdict cells, the candidate or the rules changed.

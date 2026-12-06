@@ -4,6 +4,8 @@
   dev_candidates.{pdf,png}  every candidate against SIEVE on the development traces, one dot per trace
   cost_benefit.{pdf,png}    gain against memory cost (33·g bits per slot) for the fingerprint table:
                             development medians on the traces measured at every size, and sealed means
+  sealed2.{pdf,png}         second sealed test (amendment 14): ghost-fp=0.25 against SIEVE on 15 traces, both sizes,
+                            from local_results/closing/summary.json (scripts/closing_analysis.py)
 
 Inputs: local_results/improvement/cells.csv (development cells, exact miss counts) and
 local_results/improvement/figures_v2/figure_data.json (sealed cells). Output: local_results/improvement/figures_v2/.
@@ -126,9 +128,35 @@ def fig_cost(rel: dict) -> dict:
     return summary
 
 
+def fig_sealed2() -> dict:
+    s2 = json.loads((ROOT / "local_results/closing/summary.json").read_text())["sealed2"]
+    cells = {(c["trace"], c["fraction"]): c["rel_pct"] for c in s2["cells"]}
+    traces = sorted({t for t, _ in cells}, key=lambda t: (not t.startswith("wiki"), not t.startswith("tw"), t))
+    short = lambda t: t.replace("cloudphysics_", "CP ").replace("twitter_cluster", "Twitter ").replace("_sample10", "") \
+        .replace("wiki_2016u", "Wiki 2016u")
+    colour = lambda t: PURPLE if t.startswith("wiki") else (GRAY if t.startswith("tw") else NAVY)
+    fig, axes = plt.subplots(1, 2, figsize=(3.45, 3.3), sharey=True)
+    y = list(range(len(traces)))[::-1]
+    for ax, (fraction, label) in zip(axes, SIZES.items()):
+        vals = [cells[(t, fraction)] for t in traces]
+        ax.barh(y, vals, color=[colour(t) for t in traces], height=0.7)
+        ax.axvline(0, color="#6B7280", lw=0.7)
+        ax.set_xscale("symlog", linthresh=1.0)
+        ax.set_title(label, fontsize=8, color=INK, pad=2)
+        ax.grid(axis="x", color=GRID, lw=0.6)
+        ax.tick_params(axis="x", labelsize=6.5)
+    axes[0].set_yticks(y, [short(t) for t in traces], fontsize=6.6)
+    fig.supxlabel("% fewer misses than SIEVE (symmetric-log axis)", fontsize=7)
+    fig.tight_layout(w_pad=0.4)
+    save(fig, "sealed2")
+    return {"cells": len(cells)}
+
+
 def main() -> None:
     rel = reductions()
     out = {"dev_candidates": fig_candidates(rel), "cost_benefit": fig_cost(rel)}
+    if (ROOT / "local_results/closing/summary.json").exists():
+        out["sealed2"] = fig_sealed2()
     (OUT / "extra_figure_data.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
 

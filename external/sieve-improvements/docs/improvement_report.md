@@ -1,16 +1,17 @@
 # SIEVE improvement study: what the measurements say
 
-Status: **the study is measured and reported.** Development, head-to-head, published-baseline and sensitivity
-measurements are complete; the sealed evaluation ran on one identity-verified trace because three of the five
-frozen traces could not be downloaded. §3 states exactly what that licenses. Every number traces to a saved
-file named beside it, and `scripts/verify_improvement_numbers.py` re-derives 54 of them mechanically.
+Status (2026-12-06): **the study is measured and reported.** All five sealed traces ran; the frozen finalist failed
+(§3). A second sealed test of the exploratory `ghost-fp=0.25`, on 15 traces no variant had touched, was declared in
+amendment 14 before its data was downloaded; its result is in §6, with a diagnosis of the Wiki loss and two
+replication checks. Every number traces to a saved file named beside it, and `scripts/verify_improvement_numbers.py`
+re-derives the paper's and this report's headline numbers from the raw records.
 
 ## 0. Where this study sits in our own project
 
 This is **round two of our own improvement work**, not a new direction and not someone else's idea carried
 forward. The record, so a reader is not misled:
 
-* **Presentation II (week 8)** reported our first improvement, **SIEVE-G**: SIEVE plus a bounded FIFO of
+* **Presentation II** reported our first improvement, **SIEVE-G**: SIEVE plus a bounded FIFO of
   recently evicted object IDs, where a returning ID is re-inserted already marked visited. It was
   pre-registered with four correctness gates and a held-out test on 29 Twitter clusters, and it **passed its
   own rule** at both cache sizes (mean +1.90% at 0.1%, +0.45% at 10%, 19 better / 8 equal / 2 worse at 0.1%,
@@ -31,7 +32,7 @@ forward. The record, so a reader is not misled:
 So SIEVE-G and this study are related as hypothesis and re-test. Where they disagree, §2 says which
 measurement is which and why the implementations differ; neither result is discarded.
 
-Frozen protocol: [improvement_protocol.md](improvement_protocol.md), with eleven dated amendments. The rules
+Frozen protocol: [improvement_protocol.md](improvement_protocol.md), with dated amendments (1 and 5-14; 2-4 were never written, see its review note). The rules
 were fixed before any run; the amendments record implementation facts, two `pf` defects found by the
 differential test, a corrupt download, a reduced sealed set declared before it ran, and an I/O artifact — each
 written before the run it affects.
@@ -65,7 +66,7 @@ written before the run it affects.
 
 ## Summary: what this study establishes
 
-Eleven claims, each with the count that supports or refutes it. Nothing here is stronger than the evidence.
+Fifteen claims, each with the count that supports or refutes it. Nothing here is stronger than the evidence.
 
 | claim | verdict | evidence |
 |---|---|---|
@@ -82,11 +83,14 @@ Eleven claims, each with the count that supports or refutes it. Nothing here is 
 | The ghost closes SIEVE's small-cache gap | **Supported on Tencent** | 76-83% on both Tencent traces, 53% on cluster41, 3-4% on cluster29 |
 | Our ghost beats S3-FIFO | **Refuted** | S3-FIFO better on 15 of 18 cells, median −0.674%, and it wins every family median |
 | Our ghost beats TwoQ | **A tie, not a win** | 10 of 18 cells, median +0.047% |
+| `ghost-fp=0.25` passes a second sealed test (amendment 14) | **Refuted** | 15 new traces, 30 cells: median +0.642% at 0.1% (Rule A needs +2.0%, Rule B +1.0%); 29 of 30 gain, worst −1.205% (§6) |
+| The Wiki loss is low rescued-per-wasted (pre-stated) | **Not supported** | rescued/wasted 0.59 on `wiki_2019u` vs 0.65 on `wiki_2019t`; the difference is κ, 1.06 vs 0.30 (§6.2) |
 
-**The headline is a failed finalist, plus an exploratory setting that later held up on new data.** The
-configuration the protocol froze fails Rule A, and Rule B as worded. A 0.25x fingerprint ghost (8.25 bits per
-slot) reduced misses by a median of **+3.148%** at the 0.1% cache on the five sealed traces, with one loss in ten
-cells (**−2.168%**, Wiki at 10%). On 21 later traces named in advance and run at exact sizes it never lost.
+**The headline is two failed sealed tests and a safe but small mechanism.** The configuration the protocol froze
+fails Rule A, and Rule B as worded. A 0.25x fingerprint ghost (8.25 bits per slot) reduced misses by a median of
+**+3.148%** at the 0.1% cache on the five sealed traces, with one loss in ten cells (**−2.168%**, Wiki at 10%). On
+21 later traces named in advance it never lost. Tested again on 15 new traces (§6), it gained on 29 of 30 cells and
+lost at most 1.205%, but its median gain at 0.1% was **+0.642%**, so it fails both rules on the size of its gain.
 
 **The number that matters most is not the median but the share of the deficit it closes.** At the 0.1% cache
 SIEVE is worse than the best of twelve online policies on 40 of 42 non-degenerate cells: median 2.90% behind,
@@ -151,7 +155,7 @@ Source: `local_results/improvement/cells.csv` (one row per completed cell) and `
 size). Regenerated by `python3 -B scripts/improve_figures.py`. Development traces only; the sealed test set
 is not in these tables.
 
-![ghost size](fig_dev_ghost.png)
+![ghost size](../local_results/improvement/fig_dev_ghost.png)
 
 **The central development finding: on CDN-like traces the ghost's gain rises monotonically with ghost size,
 and it is larger at the 10% cache than at 0.1%.** That is the opposite of the earlier Twitter-only result
@@ -637,7 +641,7 @@ online policy beats SIEVE on 40 of 42 cells.
 
 ## 4. Costs, measured in the same runs
 
-![cost](fig_cost.png)
+![cost](../local_results/improvement/fig_cost.png)
 
 Source: `cells.csv` columns `wall_seconds` and `peak_rss_mib`, ratios against the plain-SIEVE cell of the
 same trace and size. The fingerprint table is the only added allocation; `pf` adds no allocation, it reuses
@@ -657,3 +661,58 @@ the object links. Simulator wall time is labelled as such and is **not** a throu
 * No throughput claim. Everything here is object miss ratio from the simulator with sizes ignored.
 * The development set is small (9 traces, 2 sizes) and its families are uneven; the family conclusion in
   §2 rests on three CDN traces and one Wiki trace, and is stated as such.
+
+---
+
+## 6. The second sealed test, the diagnosis, and two replication checks (2026-12-06)
+
+Protocols: [improvement_protocol.md](improvement_protocol.md) amendments 14, 14a, 14b (second sealed test) and
+[closing_studies_protocol.md](closing_studies_protocol.md) (diagnosis, sampling, CACHEUS seeds), each committed
+before its runs. Records: `local_results/closing/runs/`, summarised by `scripts/closing_analysis.py` into
+`local_results/closing/summary.json`. Full tables: [closing_studies_results.md](closing_studies_results.md).
+
+### 6.1 Second sealed test of `ghost-fp=0.25`: fails both rules
+
+15 traces no variant had touched (`wiki_2016u`; Twitter `sample10` clusters 20, 22, 24, 2, 19, 14; CloudPhysics
+w106, w80, w59, w39, w76, w86, w18, w74), 30 cells, every one run once, none failed.
+
+| | median 0.1% | median 10% | mean 0.1% | mean 10% | worst | losses |
+|---|---|---|---|---|---|---|
+| all 15 traces | +0.642% | +1.391% | +1.081% | +2.334% | −1.205% (`wiki_2016u`, 0.1%) | 1/30 |
+| CloudPhysics (8) | +1.261% | +1.742% | | | | 0 |
+| Twitter (6) | +0.481% | +0.165% | | | | 0 |
+| Wiki (1) | −1.205% | +1.770% | | | | 1 |
+
+Rule A fails condition 1 only (median at 0.1% below +2.0%). Rule B fails condition 1 (below +1.0%); because that
+decides it, the Twitter comparison runs needed only for condition 4 were stopped (amendment 14b). `wiki_2016u`'s SIEVE
+misses equal the replication's exactly (1,288,878,260 at 0.1%, 171,390,311 at 10%). On `wiki_2016u` at 0.1% SIEVE
+beats all eleven comparison policies, and that is where the ghost loses. On every fully measured CloudPhysics cell
+SIEVE trails the best comparison policy by 0.5-22.6%, and the ghost recovers part of that gap on each.
+
+### 6.2 Why `wiki_2019u` loses: the pre-stated hypothesis is not supported
+
+Every diagnostic run reproduced the study binary's miss count exactly. Rescued per wasted re-admission is 0.59 on
+`wiki_2019u` (10%, 0.5) against 0.65 on `wiki_2019t`, and lowest of all (0.13) on Twitter 41, which gains 14%. So
+the ratio does not separate losers from winners, and the hypothesis fails. What separates them is κ, the other hits
+lost per wasted re-admission: 1.06 (0.5) and 1.12 (0.25) on `wiki_2019u`, 0.30 and 0.16 on `wiki_2019t`, −63.5 on
+Twitter 41, where 96% of re-admissions are hit before the hand returns and the gain comes from moving a stuck hand.
+
+
+### 6.3 Do the sampled Twitter clusters bias the replication's means?
+
+All 240 runs (five clusters held in full, each from its 1-in-100 and 1-in-10 copy, FIFO plus eleven policies, both
+cache sizes). At the 10% cache sampling barely moves SIEVE's reduction from FIFO (mean difference +0.0008 at 1-in-100,
++0.0010 at 1-in-10), so it does not explain our 10% union mean sitting 0.007 above the paper's. At the 0.1% cache it
+can: on cluster 50 the full trace shows SIEVE's tiny-cache failure (−0.182 against FIFO, in the paper's metric), and the sampled copies, whose
+caches hold 265 and 26 objects, mostly hide it (−0.080 and −0.012). If the measured mean bias holds for the 19 sampled
+clusters in the union, our 0.1% mean is lifted by about 0.012, roughly the 0.010 gap; without cluster 50, by 0.002.
+So the 0.1% gap is plausibly a sampling effect, with one cluster carrying most of the evidence. This also means the
+second sealed test's Twitter cells (1-in-10 copies) may understate the ghost's gain. Per-cluster table:
+[closing_studies_results.md](closing_studies_results.md).
+
+### 6.4 Is the CACHEUS discrepancy a seed draw?
+
+On `wiki_2019t` at 0.1%, eight seeds give 0.0780-0.0813; the paper's dot (0.0825) is 0.0012 outside that range, so
+by the pre-stated rule a seed draw explains it. The 0.038 cell (`wiki_2016u`, 0.1%) was not run: each run needs about
+2.9 GB plus the 4 GiB headroom, and free memory never reached that today (protocol note of 12:30 MST). The
+`wiki_2019t` 10% cell is in [closing_studies_results.md](closing_studies_results.md).
