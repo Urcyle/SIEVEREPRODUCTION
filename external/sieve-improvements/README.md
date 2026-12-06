@@ -1,0 +1,55 @@
+# SIEVE improvement, round two: a sized fingerprint ghost
+
+Round one ([`external/sieve-g/`](../sieve-g/)) added a ghost list of recently evicted ids to SIEVE. It passed its
+pre-registered rule on 29 held-out Twitter clusters. Round two asks a follow-up question: does a cheaper ghost whose
+size is a parameter hold up on sealed traces under a stricter protocol? The ghost here is a direct-mapped table of
+⌊g·C⌋ 32-bit fingerprints, costing 33·g bits per cache slot.
+
+Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (154 checks, all
+passing).
+
+## Results, corrected on 2026-12-06
+
+| question | answer | where |
+|---|---|---|
+| Did the frozen finalist (`ghost-fp=0.5`) pass the sealed test? | **No.** It fails Rule A on condition 3 (mean at 10% is −0.415%) and condition 4 (Wiki 2019u at 10%: −4.511%). Read as written, it also fails Rule B. | `docs/sealed_verdict.md` |
+| What about the smaller table, `ghost-fp=0.25` (8.25 bits)? | It misses Rule A only on its worst cell (−2.168%) and meets Rule B. It was a reported sensitivity, so this result is **exploratory**. | `docs/sealed_verdict.md` |
+| Does it generalize? | On a pre-declared panel of 21 traces (8 FIU, 12 MSR, 1 metaStorage) at exact cache sizes it never loses. Median gains at 0.1%: FIU **+9.14%**, MSR **+1.33%**. Median over all 21 at 10%: **+1.14%**. | `docs/consistency_panel_protocol.md` |
+| Where does it help most? | Where SIEVE's deficit comes from evicting returning objects too early. On the two Tencent days it closes 76-83% of SIEVE's gap to LHD at 0.1%; on Twitter 41 it closes 53%. | `docs/small_cache_analysis.md` |
+| Is it a cheaper copy of the exact ghost? | No. 16 of 42 panel cells differ by more than half a point, and fingerprints win 13 of them. Like for like, the memory saving is about 2×. | `docs/consistency_panel_protocol.md` |
+| Does it beat the field? | S3-FIFO at its defaults beats `ghost-fp=0.5` on 15 of 18 development cells. | `docs/improvement_report.md` |
+
+A review on 2026-12-06 found and corrected errors in an earlier version of these results. They include wrong
+panel cache sizes, a share-of-gap table with mixed denominators, a rule script that pooled the two cache sizes, a
+PDF build that dropped every minus sign, and inert probation-plus-ghost cells. Each error is listed with its
+evidence and correction in [`docs/review_20261206_errata.md`](docs/review_20261206_errata.md).
+
+## Layout
+
+The folder keeps the study's relative layout, so the scripts run from here unchanged.
+
+| path | contents |
+|---|---|
+| `paper/` | the write-up (`main.pdf`), its Markdown source, the IEEEtran converter and the figures |
+| `presentation/` | the deck, the speaker script, and the deck builder; the builder reads its numbers from `local_results/` |
+| `docs/` | protocol (frozen before any candidate ran, then dated amendments), sealed verdict, analyses, errata |
+| `scripts/` | experiment runner, rule script, analyses, figure builders, number verifier |
+| `patches/`, `scripts/improve_patch.py`, `scripts/build_sieve_improve.sh` | the candidate mechanisms as source changes to libCacheSim at the authors' commit `0861f82` |
+| `tests/` | the per-request differential test against an independent model, and its mutants |
+| `local_results/improvement/` | per-cell results (`cells.csv`), headroom, Belady prefix, S3-FIFO sweep, sealed hashes, the corrected panel (`review_20261206/`), figure data and figures |
+
+The raw per-run records (`local_results/improvement/runs/*/complete.json`, `sim.log`) and the review re-run logs
+are published with local paths replaced by placeholders: `<KINGSTON>/` and `<KINGSTON1>/` for the trace drives,
+`<scratch>/` for a temporary trace copy, and repository-relative binary paths. Every count and spec field is
+otherwise unchanged, and the verifier re-derives all 154 checks from these copies. The traces themselves are not
+in the repository; see the main README for where to download them.
+
+## Rebuilding
+
+```bash
+python3 -B scripts/verify_improvement_numbers.py      # re-derive every number in the paper and reports
+python3 -B scripts/sealed_verdict.py                  # apply Rules A and B to the sealed cells
+python3 -B scripts/improvement_figures_v2.py          # figures from saved results
+python3 -B paper/build_paper.py                       # paper/main.pdf (needs tectonic)
+python3 presentation/build_deck.py                    # presentation/SIEVE-Improvements.pptx (needs python-pptx)
+```
