@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "samp_sample100_c10_0.1_arc",
+  "study": "sampling",
+  "trace": "twitter_cluster10_sample100",
+  "path": "<KINGSTON>/traces/twitter_sample100_calib/cluster10.oracleGeneral.sample100.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "arc",
+  "params": null,
+  "admission": null,
+  "seed": 42,
+  "capacity": 69523,
+  "est_gib": 0.48,
+  "fraction": "0.1",
+  "extra": {
+   "label": "arc",
+   "cluster": 10,
+   "rate": "sample100",
+   "unique_objects": 695235
+  },
+  "trace_sha256": "40aa0e37a5512c10d3c94e276193772fa23a07d53a26433d8d703f186ffe001c"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON>/traces/twitter_sample100_calib/cluster10.oracleGeneral.sample100.zst",
+  "oracleGeneral",
+  "arc",
+  "69523",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T19:01:32.970001+00:00",
+ "wall_seconds": 0.3,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 185824,
+ "status": "complete",
+ "counters": {
+  "policy": "ARC",
+  "cache_size": 69523,
+  "n_req": 1390771,
+  "n_miss": 695237
+ }
+}

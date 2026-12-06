@@ -1,0 +1,46 @@
+{
+ "job": {
+  "id": "s2cmp_cloudphysics_w74_0.001_lru",
+  "study": "sealed2_cmp",
+  "trace": "cloudphysics_w74",
+  "path": "<KINGSTON1>/traces/cloudphysics/w74.oracleGeneral.bin.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "lru",
+  "params": null,
+  "admission": null,
+  "seed": 42,
+  "capacity": 296,
+  "est_gib": 0.2,
+  "fraction": "0.001",
+  "extra": {
+   "label": "lru",
+   "unique_objects": 296768
+  },
+  "trace_sha256": "9a826139e58988c8135fd722c4d49718d47bf63684143faac413967a6e814b85"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON1>/traces/cloudphysics/w74.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "lru",
+  "296",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T18:59:57.331925+00:00",
+ "wall_seconds": 1.3,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 273956,
+ "status": "complete",
+ "counters": {
+  "policy": "LRU",
+  "cache_size": 296,
+  "n_req": 6343762,
+  "n_miss": 1933216
+ }
+}

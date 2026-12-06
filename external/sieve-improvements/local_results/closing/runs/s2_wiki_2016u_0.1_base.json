@@ -1,0 +1,45 @@
+{
+ "job": {
+  "id": "s2_wiki_2016u_0.1_base",
+  "study": "sealed2",
+  "trace": "wiki_2016u",
+  "path": "<KINGSTON>/traces/wiki/wiki_2016u.oracleGeneral.zst",
+  "trace_sha256": "25d50ca53c22dfca70691d3abbaa5df57c9a86aa88dfc9223ca701dd418c3c38",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 3719783,
+  "params": null,
+  "seed": null,
+  "admission": null,
+  "est_gib": 0.55,
+  "fraction": "0.1",
+  "extra": {
+   "unique_objects": 37197832
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON>/traces/wiki/wiki_2016u.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "3719783",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T17:19:50.337620+00:00",
+ "wall_seconds": 1603.1,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 442648,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 3719783,
+  "n_req": 2803498585,
+  "n_miss": 171390311
+ }
+}

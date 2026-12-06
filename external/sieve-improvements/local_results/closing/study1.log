@@ -1,0 +1,10 @@
+9 of 9 jobs to run
+done diag_wiki_2019u_0.1_ghost-fp0.5 miss=252653550 wall=1731s
+done diag_wiki_2019u_0.1_ghost-fp0.25 miss=246989136 wall=1825s
+done diag_wiki_2019t_0.1_ghost-fp0.5 miss=38106881 wall=207s
+done diag_wiki_2019t_0.1_ghost-fp0.25 miss=38113590 wall=198s
+done diag_wiki_2019t_0.001_ghost-fp0.5 miss=149087276 wall=160s
+done diag_wiki_2019t_0.001_ghost-fp0.25 miss=149008216 wall=122s
+done diag_twitter_cluster41_sample10_0.001_ghost-fp0.5 miss=77085014 wall=91s
+done diag_twitter_cluster41_sample10_0.1_ghost-fp0.5 miss=27737169 wall=86s
+done diag_wiki_2019u_0.001_ghost-fp0.5 miss=1718206023 wall=1456s

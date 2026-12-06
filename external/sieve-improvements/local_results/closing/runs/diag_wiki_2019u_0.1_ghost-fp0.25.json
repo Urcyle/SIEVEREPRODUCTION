@@ -1,0 +1,54 @@
+{
+ "job": {
+  "id": "diag_wiki_2019u_0.1_ghost-fp0.25",
+  "study": "diag",
+  "trace": "wiki_2019u",
+  "path": "data/wiki/wiki_2019u.oracleGeneral.zst",
+  "binary": "build/sieve-improve-diag/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 4970700,
+  "params": "ghost-fp=0.25",
+  "seed": null,
+  "admission": null,
+  "est_gib": 0.62,
+  "fraction": "0.1",
+  "extra": {
+   "expect_n_miss": 246989136
+  },
+  "trace_sha256": "271294871178c0ee999989d08e4a4ecfbf205c304096518a6e5ce3f9ab9123c2"
+ },
+ "command": [
+  "build/sieve-improve-diag/bin/cachesim",
+  "data/wiki/wiki_2019u.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "4970700",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "ghost-fp=0.25"
+ ],
+ "started_utc": "2026-12-06T10:02:46.961897+00:00",
+ "wall_seconds": 1825.5,
+ "returncode": 0,
+ "binary_sha256": "c4ed6f5b46b15fc71134f660115df89258596c0ee640dac72cd21648f8860693",
+ "peak_rss_kib": 543564,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 4970700,
+  "n_req": 2655612611,
+  "n_miss": 246989136
+ },
+ "diag": {
+  "readmit": 24980656,
+  "redundant": 2984393,
+  "rescued": 8955153,
+  "wasted": 12684600,
+  "evictions": 242018436
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "job": {
+  "id": "s2_twitter_cluster19_sample10_0.1_fp0.25",
+  "study": "sealed2",
+  "trace": "twitter_cluster19_sample10",
+  "path": "<KINGSTON>/traces/twitter_sample10/cluster19.oracleGeneral.sample10.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 3284750,
+  "params": "ghost-fp=0.25",
+  "est_gib": 0.49,
+  "fraction": "0.1",
+  "extra": {
+   "unique_objects": 32847507
+  },
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "00cddc91173414b110bc208cc4c41af32b0f26dc3e2f3ac26e68e6700914ef9c"
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON>/traces/twitter_sample10/cluster19.oracleGeneral.sample10.zst",
+  "oracleGeneral",
+  "sieve",
+  "3284750",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "ghost-fp=0.25"
+ ],
+ "started_utc": "2026-12-06T18:43:43.456877+00:00",
+ "wall_seconds": 102.5,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 412088,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 3284750,
+  "n_req": 200696850,
+  "n_miss": 45950031
+ }
+}

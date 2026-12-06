@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "s2cmp_cloudphysics_w106_0.001_twoq",
+  "study": "sealed2_cmp",
+  "trace": "cloudphysics_w106",
+  "path": "<KINGSTON1>/traces/cloudphysics/w106.oracleGeneral.bin.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "2q",
+  "params": "Ain-size-ratio=0.25,Aout-size-ratio=0.5",
+  "admission": null,
+  "seed": 42,
+  "capacity": 337,
+  "est_gib": 0.2,
+  "fraction": "0.001",
+  "extra": {
+   "label": "twoq",
+   "unique_objects": 337644
+  },
+  "trace_sha256": "89396c69be664b9c2ab3ee0937ec6cb0f6006198eae2e0dcbf0d8c80dad9cd2e"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON1>/traces/cloudphysics/w106.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "2q",
+  "337",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "Ain-size-ratio=0.25,Aout-size-ratio=0.5"
+ ],
+ "started_utc": "2026-12-06T18:48:28.005774+00:00",
+ "wall_seconds": 1.3,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 611104,
+ "status": "complete",
+ "counters": {
+  "policy": "TwoQ",
+  "cache_size": 337,
+  "n_req": 3275919,
+  "n_miss": 1272697
+ }
+}

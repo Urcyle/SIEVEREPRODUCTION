@@ -1,0 +1,46 @@
+{
+ "job": {
+  "id": "s2cmp_cloudphysics_w86_0.1_arc",
+  "study": "sealed2_cmp",
+  "trace": "cloudphysics_w86",
+  "path": "<KINGSTON1>/traces/cloudphysics/w86.oracleGeneral.bin.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "arc",
+  "params": null,
+  "admission": null,
+  "seed": 42,
+  "capacity": 430557,
+  "est_gib": 0.25,
+  "fraction": "0.1",
+  "extra": {
+   "label": "arc",
+   "unique_objects": 4305575
+  },
+  "trace_sha256": "a040811f45429105839f82029788dad25ad75a3822965d0d2ae1938e25e83276"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON1>/traces/cloudphysics/w86.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "arc",
+  "430557",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T18:55:05.575010+00:00",
+ "wall_seconds": 1.6,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 294288,
+ "status": "complete",
+ "counters": {
+  "policy": "ARC",
+  "cache_size": 430557,
+  "n_req": 4749563,
+  "n_miss": 4377994
+ }
+}

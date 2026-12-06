@@ -1,0 +1,50 @@
+{
+ "job": {
+  "id": "samp_sample10_c45_0.001_hyperbolic",
+  "study": "sampling",
+  "trace": "twitter_cluster45_sample10",
+  "path": "<KINGSTON>/traces/twitter_sample10/cluster45.oracleGeneral.sample10.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "hyperbolic",
+  "params": "n-sample=64",
+  "admission": null,
+  "seed": 42,
+  "capacity": 6548,
+  "est_gib": 0.45,
+  "fraction": "0.001",
+  "extra": {
+   "label": "hyperbolic",
+   "cluster": 45,
+   "rate": "sample10",
+   "unique_objects": 6548645
+  },
+  "trace_sha256": "a67da92fcfa749e9381814ced1ac78e93f74f58b9a50dc079a70020642d6420d"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON>/traces/twitter_sample10/cluster45.oracleGeneral.sample10.zst",
+  "oracleGeneral",
+  "hyperbolic",
+  "6548",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "n-sample=64"
+ ],
+ "started_utc": "2026-12-06T19:11:19.699971+00:00",
+ "wall_seconds": 27.8,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 20784,
+ "status": "complete",
+ "counters": {
+  "policy": "Hyperbolic",
+  "cache_size": 6548,
+  "n_req": 22288116,
+  "n_miss": 11401470
+ }
+}

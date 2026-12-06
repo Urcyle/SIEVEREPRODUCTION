@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "s2cmp_cloudphysics_w18_0.001_tinylfu",
+  "study": "sealed2_cmp",
+  "trace": "cloudphysics_w18",
+  "path": "<KINGSTON1>/traces/cloudphysics/w18.oracleGeneral.bin.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "wtinylfu",
+  "params": "main-cache=SLRU,window-size=0.01",
+  "admission": null,
+  "seed": 42,
+  "capacity": 3675,
+  "est_gib": 0.2,
+  "fraction": "0.001",
+  "extra": {
+   "label": "tinylfu",
+   "unique_objects": 3675624
+  },
+  "trace_sha256": "a533dda01aa543d3ce11491423eb71baaee796b9ebe25b8fda0a533c9393444b"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON1>/traces/cloudphysics/w18.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "wtinylfu",
+  "3675",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "main-cache=SLRU,window-size=0.01"
+ ],
+ "started_utc": "2026-12-06T18:57:07.389462+00:00",
+ "wall_seconds": 17.7,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 535280,
+ "status": "complete",
+ "counters": {
+  "policy": "WTinyLFU-w0.01-SLRU",
+  "cache_size": 3675,
+  "n_req": 22466283,
+  "n_miss": 17844754
+ }
+}

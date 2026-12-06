@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "samp_sample100_c26_0.001_clock",
+  "study": "sampling",
+  "trace": "twitter_cluster26_sample100",
+  "path": "<KINGSTON>/traces/twitter_sample100_calib/cluster26.oracleGeneral.sample100.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "clock",
+  "params": null,
+  "admission": null,
+  "seed": 42,
+  "capacity": 122,
+  "est_gib": 0.45,
+  "fraction": "0.001",
+  "extra": {
+   "label": "clock",
+   "cluster": 26,
+   "rate": "sample100",
+   "unique_objects": 122054
+  },
+  "trace_sha256": "6058cf23be58f5d7e32f6754eb228cec7d561895e1444227b6ceb79b3488067f"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON>/traces/twitter_sample100_calib/cluster26.oracleGeneral.sample100.zst",
+  "oracleGeneral",
+  "clock",
+  "122",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T19:01:50.221998+00:00",
+ "wall_seconds": 0.3,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 180288,
+ "status": "complete",
+ "counters": {
+  "policy": "Clock",
+  "cache_size": 122,
+  "n_req": 1600456,
+  "n_miss": 154161
+ }
+}

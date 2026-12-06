@@ -1,0 +1,13 @@
+20 of 20 jobs to run
+done s2_wiki_2016u_0.1_base miss=171390311 wall=1603s
+done s2_wiki_2016u_0.1_fp0.25 miss=168355946 wall=1649s
+done s2_wiki_2016u_0.001_fp0.25 miss=1304411738 wall=1050s
+done cacheus_wiki_2019t_0.001_seed1 miss=155575101 wall=400s
+done s2_wiki_2016u_0.001_base miss=1288878260 wall=1055s
+done cacheus_wiki_2019t_0.001_seed2 miss=155487244 wall=421s
+done cacheus_wiki_2019t_0.001_seed3 miss=156030048 wall=443s
+done cacheus_wiki_2019t_0.001_seed4 miss=156026979 wall=443s
+done cacheus_wiki_2019t_0.001_seed5 miss=156026085 wall=656s
+done cacheus_wiki_2019t_0.001_seed6 miss=156040474 wall=654s
+done cacheus_wiki_2019t_0.001_seed7 miss=156037318 wall=609s
+done cacheus_wiki_2019t_0.001_seed8 miss=156037307 wall=610s

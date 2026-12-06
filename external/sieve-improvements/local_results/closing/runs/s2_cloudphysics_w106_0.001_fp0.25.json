@@ -1,0 +1,47 @@
+{
+ "job": {
+  "id": "s2_cloudphysics_w106_0.001_fp0.25",
+  "study": "sealed2",
+  "trace": "cloudphysics_w106",
+  "path": "<KINGSTON1>/traces/cloudphysics/w106.oracleGeneral.bin.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 337,
+  "params": "ghost-fp=0.25",
+  "est_gib": 0.15,
+  "fraction": "0.001",
+  "extra": {
+   "unique_objects": 337644
+  },
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "89396c69be664b9c2ab3ee0937ec6cb0f6006198eae2e0dcbf0d8c80dad9cd2e"
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/cloudphysics/w106.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "sieve",
+  "337",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "ghost-fp=0.25"
+ ],
+ "started_utc": "2026-12-06T17:29:34.658677+00:00",
+ "wall_seconds": 0.7,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 219300,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 337,
+  "n_req": 3275919,
+  "n_miss": 1288825
+ }
+}

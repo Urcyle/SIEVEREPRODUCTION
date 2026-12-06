@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "samp_sample10_c53_0.001_fifo",
+  "study": "sampling",
+  "trace": "twitter_cluster53_sample10",
+  "path": "<KINGSTON>/traces/twitter_sample10/cluster53.oracleGeneral.sample10.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "fifo",
+  "params": null,
+  "admission": null,
+  "seed": 42,
+  "capacity": 726,
+  "est_gib": 0.45,
+  "fraction": "0.001",
+  "extra": {
+   "label": "fifo",
+   "cluster": 53,
+   "rate": "sample10",
+   "unique_objects": 726445
+  },
+  "trace_sha256": "007dbe2daea3dde4d6c6a8d77d2b9aaffa03dc4fbd3e20a32f423479f5a16445"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "<KINGSTON>/traces/twitter_sample10/cluster53.oracleGeneral.sample10.zst",
+  "oracleGeneral",
+  "fifo",
+  "726",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T19:21:30.641998+00:00",
+ "wall_seconds": 10.7,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 151504,
+ "status": "complete",
+ "counters": {
+  "policy": "FIFO",
+  "cache_size": 726,
+  "n_req": 26142189,
+  "n_miss": 12750682
+ }
+}

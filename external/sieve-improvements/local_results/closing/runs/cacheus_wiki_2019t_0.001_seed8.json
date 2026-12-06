@@ -1,0 +1,43 @@
+{
+ "job": {
+  "id": "cacheus_wiki_2019t_0.001_seed8",
+  "study": "cacheus_seeds",
+  "trace": "wiki_2019t",
+  "path": "data/wiki/wiki_2019t.oracleGeneral.zst",
+  "binary": "build/seeded-baselines/bin/cachesim",
+  "policy": "cacheus",
+  "capacity": 18394,
+  "params": null,
+  "seed": 8,
+  "admission": null,
+  "est_gib": 0.9,
+  "fraction": "0.001",
+  "extra": {},
+  "trace_sha256": "d48f67da9e2376dc768c6a8fff7ad272f333bcaba708fd93e2b664289b254f9b"
+ },
+ "command": [
+  "build/seeded-baselines/bin/cachesim",
+  "data/wiki/wiki_2019t.oracleGeneral.zst",
+  "oracleGeneral",
+  "cacheus",
+  "18394",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-06T19:15:50.492524+00:00",
+ "wall_seconds": 609.7,
+ "returncode": 0,
+ "binary_sha256": "5172b8c5370582352a484b19e37f9daf294f3d14e82cbc8b4550c9a9445eb724",
+ "peak_rss_kib": 796756,
+ "status": "complete",
+ "counters": {
+  "policy": "Cacheus",
+  "cache_size": 18394,
+  "n_req": 207646002,
+  "n_miss": 156037307
+ }
+}
