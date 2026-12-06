@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON1>/traces/consistency/fiu_madmax-110108-112108.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "918",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 918,
+    "n_miss": 784179,
+    "n_miss_byte": 784179,
+    "n_req": 918010,
+    "n_req_byte": 918010,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.8542161850088779,
+  "run_id": "b6f07583b039382e",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 918,
+    "consistency": true,
+    "eviction_params": null,
+    "family": "FIU",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "fiu_madmax-110108-112108"
+  },
+  "started_utc": "2026-12-06T06:30:18+00:00",
+  "status": "complete",
+  "trace_sha256": "9da30ef8179b53ee05ab89ad62764e11dea4fb4a1640b475b2d9cb69f7cde88d",
+  "wall_seconds": 0.3
+}

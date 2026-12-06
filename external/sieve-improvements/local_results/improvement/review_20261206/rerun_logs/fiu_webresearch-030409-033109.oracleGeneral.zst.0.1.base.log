@@ -1,0 +1,29 @@
+[32m[INFO]  12-06-2026 00:46:26 cli_parser.c:545  (tid=140314005697856): trace path: <scratch>/traces/fiu_webresearch-030409-033109.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath fiu_webresearch-030409-033109.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-06-2026 00:46:26    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 24.00 hour: 114793 requests, miss ratio 0.6369, interval miss ratio 0.6369
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 48.00 hour: 242406 requests, miss ratio 0.6467, interval miss ratio 0.6556
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 72.00 hour: 364681 requests, miss ratio 0.6457, interval miss ratio 0.6437
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 96.00 hour: 513337 requests, miss ratio 0.6550, interval miss ratio 0.6779
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 120.00 hour: 637364 requests, miss ratio 0.6506, interval miss ratio 0.6320
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 144.01 hour: 754281 requests, miss ratio 0.6475, interval miss ratio 0.6306
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 168.01 hour: 883788 requests, miss ratio 0.6479, interval miss ratio 0.6504
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 192.01 hour: 1000743 requests, miss ratio 0.6453, interval miss ratio 0.6253
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 216.01 hour: 1117652 requests, miss ratio 0.6432, interval miss ratio 0.6259
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 240.01 hour: 1235387 requests, miss ratio 0.6423, interval miss ratio 0.6337
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 264.01 hour: 1390705 requests, miss ratio 0.6456, interval miss ratio 0.6720
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 288.02 hour: 1516461 requests, miss ratio 0.6456, interval miss ratio 0.6452
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 312.02 hour: 1632077 requests, miss ratio 0.6445, interval miss ratio 0.6296
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 336.02 hour: 1746528 requests, miss ratio 0.6434, interval miss ratio 0.6278
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 360.02 hour: 1861638 requests, miss ratio 0.6423, interval miss ratio 0.6266
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 384.03 hour: 1975993 requests, miss ratio 0.6415, interval miss ratio 0.6277
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 408.03 hour: 2089258 requests, miss ratio 0.6407, interval miss ratio 0.6259
+[0m[32m[INFO]  12-06-2026 00:46:27    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 432.03 hour: 2237407 requests, miss ratio 0.6426, interval miss ratio 0.6693
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 456.03 hour: 2364351 requests, miss ratio 0.6426, interval miss ratio 0.6433
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 491.46 hour: 2414032 requests, miss ratio 0.6416, interval miss ratio 0.5958
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 515.46 hour: 2528916 requests, miss ratio 0.6409, interval miss ratio 0.6250
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 539.46 hour: 2644475 requests, miss ratio 0.6401, interval miss ratio 0.6237
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 563.47 hour: 2760309 requests, miss ratio 0.6395, interval miss ratio 0.6250
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 587.47 hour: 2874713 requests, miss ratio 0.6388, interval miss ratio 0.6229
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 611.47 hour: 3037399 requests, miss ratio 0.6407, interval miss ratio 0.6737
+[0m[32m[INFO]  12-06-2026 00:46:28    sim.c:54   (tid=140314005697856): fiu_webresearch-030409-033109.oracleGeneral.zst Sieve 635.47 hour: 3155044 requests, miss ratio 0.6401, interval miss ratio 0.6253
+[0m<scratch>/traces/fiu_webresearch-030409-033109.oracleGeneral.zst Sieve cache size     4KiB,          3274061 req, miss ratio 0.6398, throughput 2.17 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=4538 n_req=3274061 n_miss=2094600 n_req_byte=3274061 n_miss_byte=2094600

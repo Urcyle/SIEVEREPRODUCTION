@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 11:06:04 cli_parser.c:545  (tid=140550059058496): trace path: data/metaCDN/meta_reag.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_reag.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: fifo-size-ratio=0.50, ignore object size
+[0m[32m[INFO]  12-04-2026 11:06:09    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 24.00 hour: 5518404 requests, miss ratio 0.4388, interval miss ratio 0.4388
+[0m[32m[INFO]  12-04-2026 11:06:13    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 48.00 hour: 11176128 requests, miss ratio 0.4294, interval miss ratio 0.4202
+[0m[32m[INFO]  12-04-2026 11:06:17    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 72.00 hour: 16602126 requests, miss ratio 0.4322, interval miss ratio 0.4380
+[0m[32m[INFO]  12-04-2026 11:06:21    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 96.00 hour: 22193191 requests, miss ratio 0.4343, interval miss ratio 0.4405
+[0m[32m[INFO]  12-04-2026 11:06:24    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 120.00 hour: 28036259 requests, miss ratio 0.4319, interval miss ratio 0.4228
+[0m[32m[INFO]  12-04-2026 11:06:27    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 144.00 hour: 33615787 requests, miss ratio 0.4281, interval miss ratio 0.4091
+[0m[32m[INFO]  12-04-2026 11:06:30    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 168.00 hour: 39441428 requests, miss ratio 0.4249, interval miss ratio 0.4067
+[0m[32m[INFO]  12-04-2026 11:06:34    sim.c:54   (tid=140550059058496): meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 192.00 hour: 45619651 requests, miss ratio 0.4201, interval miss ratio 0.3894
+[0mdata/metaCDN/meta_reag.oracleGeneral.zst S3FIFO-0.5000-2 cache size    12KiB,         45623306 req, miss ratio 0.4201, throughput 1.52 MQPS
+SIEVE_COUNTERS policy=S3FIFO-0.5000-2 cache_size=12262 n_req=45623306 n_miss=19167792 n_req_byte=45623306 n_miss_byte=19167792

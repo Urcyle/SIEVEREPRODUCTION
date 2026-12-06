@@ -1,0 +1,42 @@
+{
+  "baseline_run_id": "7e032196d257101f",
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "data/metaCDN/meta_reag.oracleGeneral.zst",
+    "oracleGeneral",
+    "2q",
+    "12262",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 12262,
+    "n_miss": 19275287,
+    "n_miss_byte": 19275287,
+    "n_req": 45623306,
+    "n_req_byte": 45623306,
+    "policy": "TwoQ"
+  },
+  "estimate_bytes": 1610612736,
+  "miss_ratio": 0.4224877302841666,
+  "peak_rss_bytes": 557432832,
+  "run_id": "879cb0df1a148f5d",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 12262,
+    "eviction_params": "policy:2q",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "meta_reag"
+  },
+  "started_utc": "2026-12-04T12:22:18+00:00",
+  "status": "complete",
+  "trace_bytes": 350319552,
+  "trace_sha256": "ff1d6b211ccf66a4115b3d532a82eb2710d6d94582da993a2ba24c7552f19039",
+  "wall_seconds": 36.1
+}

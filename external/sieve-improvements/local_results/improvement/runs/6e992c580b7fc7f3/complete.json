@@ -1,0 +1,42 @@
+{
+  "baseline_run_id": "214d0899c38f42aa",
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "data/twitter/cluster10.oracleGeneral.zst",
+    "oracleGeneral",
+    "2q",
+    "6956128",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 6956128,
+    "n_miss": 69561281,
+    "n_miss_byte": 69561281,
+    "n_req": 139150615,
+    "n_req_byte": 139150615,
+    "policy": "TwoQ"
+  },
+  "estimate_bytes": 2527813632,
+  "miss_ratio": 0.49989919915194053,
+  "peak_rss_bytes": 1527394304,
+  "run_id": "6e992c580b7fc7f3",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 6956128,
+    "eviction_params": "policy:2q",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "twitter_cluster10"
+  },
+  "started_utc": "2026-12-04T12:57:12+00:00",
+  "status": "complete",
+  "trace_bytes": 861235477,
+  "trace_sha256": "df0ab351e41ba1c1cc1ab213ad76482694883cfd8d2ed9194c6ab004856c821e",
+  "wall_seconds": 109.1
+}

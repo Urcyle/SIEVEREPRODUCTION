@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON>/traces/beyond/block_traces_1.oracleGeneral.bin.zst",
+    "oracleGeneral",
+    "sieve",
+    "10287",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1",
+    "--eviction-params",
+    "ghost-fp=0.5"
+  ],
+  "counters": {
+    "cache_size": 10287,
+    "n_miss": 6853152,
+    "n_miss_byte": 6853152,
+    "n_req": 13245186,
+    "n_req_byte": 13245186,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.5174070035709578,
+  "run_id": "0b404070d5cdd65a",
+  "spec": {
+    "beyond_paper": true,
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 10287,
+    "eviction_params": "ghost-fp=0.5",
+    "family": "metaStorage",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "block_traces_1"
+  },
+  "started_utc": "2026-12-05T05:54:02+00:00",
+  "status": "complete",
+  "trace_sha256": "141cad3527c92151f3acfec8a061447fd879f679321e47bec17a9ca34406d06d",
+  "wall_seconds": 6.5
+}

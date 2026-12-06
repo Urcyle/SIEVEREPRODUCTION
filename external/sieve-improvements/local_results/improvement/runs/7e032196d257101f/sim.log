@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 02:43:00 cli_parser.c:545  (tid=139702433969472): trace path: data/metaCDN/meta_reag.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_reag.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-04-2026 02:43:02    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 24.00 hour: 5518404 requests, miss ratio 0.4457, interval miss ratio 0.4457
+[0m[32m[INFO]  12-04-2026 02:43:03    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 48.00 hour: 11176128 requests, miss ratio 0.4362, interval miss ratio 0.4269
+[0m[32m[INFO]  12-04-2026 02:43:06    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 72.00 hour: 16602126 requests, miss ratio 0.4390, interval miss ratio 0.4448
+[0m[32m[INFO]  12-04-2026 02:43:08    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 96.00 hour: 22193191 requests, miss ratio 0.4413, interval miss ratio 0.4481
+[0m[32m[INFO]  12-04-2026 02:43:10    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 120.00 hour: 28036259 requests, miss ratio 0.4389, interval miss ratio 0.4300
+[0m[32m[INFO]  12-04-2026 02:43:11    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 144.00 hour: 33615787 requests, miss ratio 0.4350, interval miss ratio 0.4152
+[0m[32m[INFO]  12-04-2026 02:43:13    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 168.00 hour: 39441428 requests, miss ratio 0.4318, interval miss ratio 0.4134
+[0m[32m[INFO]  12-04-2026 02:43:14    sim.c:49   (tid=139702433969472): meta_reag.oracleGeneral.zst Sieve 192.00 hour: 45619651 requests, miss ratio 0.4269, interval miss ratio 0.3955
+[0mdata/metaCDN/meta_reag.oracleGeneral.zst Sieve cache size    12KiB,         45623306 req, miss ratio 0.4269, throughput 3.22 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=12262 n_req=45623306 n_miss=19476259 n_req_byte=45623306 n_miss_byte=19476259

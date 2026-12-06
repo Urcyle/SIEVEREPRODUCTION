@@ -1,0 +1,11 @@
+[32m[INFO]  12-06-2026 00:44:34 cli_parser.c:545  (tid=140279028647232): trace path: <scratch>/traces/fiu_casa-110108-112108.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath fiu_casa-110108-112108.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-06-2026 00:44:34    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 24.01 hour: 972715 requests, miss ratio 0.4875, interval miss ratio 0.4875
+[0m[32m[INFO]  12-06-2026 00:44:35    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 48.01 hour: 2033712 requests, miss ratio 0.4964, interval miss ratio 0.5046
+[0m[32m[INFO]  12-06-2026 00:44:36    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 72.01 hour: 3166015 requests, miss ratio 0.5048, interval miss ratio 0.5197
+[0m[32m[INFO]  12-06-2026 00:44:37    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 96.01 hour: 4424110 requests, miss ratio 0.5188, interval miss ratio 0.5540
+[0m[32m[INFO]  12-06-2026 00:44:37    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 120.01 hour: 5547943 requests, miss ratio 0.5205, interval miss ratio 0.5274
+[0m[32m[INFO]  12-06-2026 00:44:38    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 144.01 hour: 6819192 requests, miss ratio 0.5300, interval miss ratio 0.5716
+[0m[32m[INFO]  12-06-2026 00:44:38    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 168.01 hour: 7960222 requests, miss ratio 0.5239, interval miss ratio 0.4872
+[0m[32m[INFO]  12-06-2026 00:44:38    sim.c:54   (tid=140279028647232): fiu_casa-110108-112108.oracleGeneral.zst Sieve 192.01 hour: 7974406 requests, miss ratio 0.5238, interval miss ratio 0.4495
+[0m<scratch>/traces/fiu_casa-110108-112108.oracleGeneral.zst Sieve cache size      325,          8973201 req, miss ratio 0.5237, throughput 1.73 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=325 n_req=8973201 n_miss=4698964 n_req_byte=8973201 n_miss_byte=4698964

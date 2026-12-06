@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 05:25:36 cli_parser.c:545  (tid=140090264827200): trace path: data/metaCDN/meta_rprn.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rprn.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, 2q, ignore object size
+[0m[32m[INFO]  12-04-2026 05:25:43    sim.c:54   (tid=140090264827200): meta_rprn.oracleGeneral.zst TwoQ 24.00 hour: 10156236 requests, miss ratio 0.4762, interval miss ratio 0.4762
+[0m[32m[INFO]  12-04-2026 05:25:54    sim.c:54   (tid=140090264827200): meta_rprn.oracleGeneral.zst TwoQ 48.00 hour: 20712032 requests, miss ratio 0.4665, interval miss ratio 0.4572
+[0m[32m[INFO]  12-04-2026 05:26:05    sim.c:54   (tid=140090264827200): meta_rprn.oracleGeneral.zst TwoQ 72.00 hour: 31391933 requests, miss ratio 0.4578, interval miss ratio 0.4407
+[0m[32m[INFO]  12-04-2026 05:26:16    sim.c:54   (tid=140090264827200): meta_rprn.oracleGeneral.zst TwoQ 96.00 hour: 42163512 requests, miss ratio 0.4533, interval miss ratio 0.4401
+[0m[32m[INFO]  12-04-2026 05:26:30    sim.c:54   (tid=140090264827200): meta_rprn.oracleGeneral.zst TwoQ 120.00 hour: 53379236 requests, miss ratio 0.4478, interval miss ratio 0.4275
+[0m[32m[INFO]  12-04-2026 05:26:44    sim.c:54   (tid=140090264827200): meta_rprn.oracleGeneral.zst TwoQ 144.00 hour: 64886990 requests, miss ratio 0.4395, interval miss ratio 0.4009
+[0m[32m[INFO]  12-04-2026 05:26:58    sim.c:54   (tid=139650164987200): meta_rprn.oracleGeneral.zst TwoQ 168.00 hour: 76352803 requests, miss ratio 0.4337, interval miss ratio 0.4006
+[0m[32m[INFO]  12-04-2026 05:27:13    sim.c:54   (tid=139650164987200): meta_rprn.oracleGeneral.zst TwoQ 192.00 hour: 88464372 requests, miss ratio 0.4280, interval miss ratio 0.3926
+[0mdata/metaCDN/meta_rprn.oracleGeneral.zst TwoQ cache size     3MiB,         88470732 req, miss ratio 0.4280, throughput 0.89 MQPS
+SIEVE_COUNTERS policy=TwoQ cache_size=2903028 n_req=88470732 n_miss=37869441 n_req_byte=88470732 n_miss_byte=37869441

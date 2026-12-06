@@ -1,0 +1,10 @@
+data/twitter/cluster10.oracleGeneral.zst TwoQ cache size    68KiB,        139150615 req, miss ratio 0.4999, throughput 1.57 MQPS
+
+data/twitter/cluster10.oracleGeneral.zst TwoQ cache size    68KiB,        139150615 req, miss ratio 0.4999, throughput 1.50 MQPS
+
+data/twitter/cluster10.oracleGeneral.zst TwoQ cache size    68KiB,        139150615 req, miss ratio 0.4999, throughput 1.55 MQPS
+
+data/twitter/cluster10.oracleGeneral.zst TwoQ cache size    68KiB,        139150615 req, miss ratio 0.4999, throughput 1.53 MQPS
+
+data/twitter/cluster10.oracleGeneral.zst TwoQ cache size    68KiB,        139150615 req, miss ratio 0.4999, throughput 1.54 MQPS
+

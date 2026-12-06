@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON1>/traces/consistency/fiu_webmail.cs.fiu.edu-110108-113008.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "7791",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1",
+    "--eviction-params",
+    "ghost-fp=0.5"
+  ],
+  "counters": {
+    "cache_size": 7791,
+    "n_miss": 4109319,
+    "n_miss_byte": 4109319,
+    "n_req": 7795815,
+    "n_req_byte": 7795815,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.5271185886273597,
+  "run_id": "3795e2436bb290ea",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 7791,
+    "consistency": true,
+    "eviction_params": "ghost-fp=0.5",
+    "family": "FIU",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "fiu_webmail.cs.fiu.edu-110108-113008"
+  },
+  "started_utc": "2026-12-06T06:30:45+00:00",
+  "status": "complete",
+  "trace_sha256": "6c7c95eb29ae8f0be1824152d8132771d7444b51bd3d6eb83fd1ea0c05c9802c",
+  "wall_seconds": 1.9
+}

@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 03:08:39 cli_parser.c:545  (tid=140459108054336): trace path: data/metaCDN/meta_rnha.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rnha.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=0.5,ghost-adapt=0.25:1.0, ignore object size
+[0m[32m[INFO]  12-04-2026 03:08:44    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 24.00 hour: 12602359 requests, miss ratio 0.6285, interval miss ratio 0.6285
+[0m[32m[INFO]  12-04-2026 03:08:52    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 48.00 hour: 24389871 requests, miss ratio 0.6430, interval miss ratio 0.6586
+[0m[32m[INFO]  12-04-2026 03:08:59    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 72.00 hour: 36912731 requests, miss ratio 0.6391, interval miss ratio 0.6315
+[0m[32m[INFO]  12-04-2026 03:09:05    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 96.00 hour: 48747823 requests, miss ratio 0.6484, interval miss ratio 0.6775
+[0m[32m[INFO]  12-04-2026 03:09:14    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 120.00 hour: 60473141 requests, miss ratio 0.6586, interval miss ratio 0.7007
+[0m[32m[INFO]  12-04-2026 03:09:24    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 144.00 hour: 73006566 requests, miss ratio 0.6535, interval miss ratio 0.6289
+[0m[32m[INFO]  12-04-2026 03:09:35    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 168.00 hour: 84028217 requests, miss ratio 0.6579, interval miss ratio 0.6872
+[0m[32m[INFO]  12-04-2026 03:09:49    sim.c:54   (tid=140459108054336): meta_rnha.oracleGeneral.zst Sieve 192.00 hour: 96679702 requests, miss ratio 0.6597, interval miss ratio 0.6718
+[0mdata/metaCDN/meta_rnha.oracleGeneral.zst Sieve cache size    34KiB,         96680668 req, miss ratio 0.6597, throughput 1.37 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=35040 n_req=96680668 n_miss=63780505 n_req_byte=96680668 n_miss_byte=63780505

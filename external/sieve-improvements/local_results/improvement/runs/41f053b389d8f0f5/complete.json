@@ -1,0 +1,42 @@
+{
+  "baseline_run_id": "41f053b389d8f0f5",
+  "binary_sha256": "f76a777a7802b48b9a2f6ed2516bafb07e4ac73ea121e15558a3793523f2e4c0",
+  "command": [
+    "build/counter-sim/bin/cachesim",
+    "data/metaCDN/meta_rprn.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "29030",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 29030,
+    "n_miss": 51520848,
+    "n_miss_byte": 51520848,
+    "n_req": 88470732,
+    "n_req_byte": 88470732,
+    "policy": "Sieve"
+  },
+  "estimate_bytes": 539483612,
+  "miss_ratio": 0.5823490643210684,
+  "peak_rss_bytes": 155639808,
+  "run_id": "41f053b389d8f0f5",
+  "spec": {
+    "binary": "build/counter-sim/bin/cachesim",
+    "capacity": 29030,
+    "eviction_params": "",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "meta_rprn"
+  },
+  "started_utc": "2026-12-04T09:48:58+00:00",
+  "status": "complete",
+  "trace_bytes": 863872763,
+  "trace_sha256": "75f6a82a66c860c8379db7b8f7eb84d84690c8af670dbc08e6b1065b01a34c2f",
+  "wall_seconds": 34.6
+}

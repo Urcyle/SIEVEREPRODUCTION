@@ -1,0 +1,9 @@
+[32m[INFO]  12-04-2026 11:49:12 cli_parser.c:545  (tid=139719624340800): trace path: data/twitter/cluster50.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath cluster50.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: fifo-size-ratio=0.50, ignore object size
+[0m[32m[INFO]  12-04-2026 11:49:24    sim.c:54   (tid=139719624340800): cluster50.oracleGeneral.zst S3FIFO-0.5000-2 24.00 hour: 18609851 requests, miss ratio 0.7181, interval miss ratio 0.7181
+[0m[32m[INFO]  12-04-2026 11:49:35    sim.c:54   (tid=139719624340800): cluster50.oracleGeneral.zst S3FIFO-0.5000-2 48.00 hour: 38201704 requests, miss ratio 0.7167, interval miss ratio 0.7154
+[0m[32m[INFO]  12-04-2026 11:49:47    sim.c:54   (tid=139719624340800): cluster50.oracleGeneral.zst S3FIFO-0.5000-2 72.00 hour: 58527049 requests, miss ratio 0.7156, interval miss ratio 0.7134
+[0m[32m[INFO]  12-04-2026 11:50:01    sim.c:54   (tid=139719624340800): cluster50.oracleGeneral.zst S3FIFO-0.5000-2 96.00 hour: 80311981 requests, miss ratio 0.7103, interval miss ratio 0.6961
+[0m[32m[INFO]  12-04-2026 11:50:11    sim.c:54   (tid=139719624340800): cluster50.oracleGeneral.zst S3FIFO-0.5000-2 120.00 hour: 99815711 requests, miss ratio 0.7108, interval miss ratio 0.7129
+[0m[32m[INFO]  12-04-2026 11:50:24    sim.c:54   (tid=139719624340800): cluster50.oracleGeneral.zst S3FIFO-0.5000-2 144.00 hour: 122902045 requests, miss ratio 0.7066, interval miss ratio 0.6887
+[0mdata/twitter/cluster50.oracleGeneral.zst S3FIFO-0.5000-2 cache size     3KiB,        139655585 req, miss ratio 0.7066, throughput 1.73 MQPS
+SIEVE_COUNTERS policy=S3FIFO-0.5000-2 cache_size=2658 n_req=139655585 n_miss=98684886 n_req_byte=139655585 n_miss_byte=98684886

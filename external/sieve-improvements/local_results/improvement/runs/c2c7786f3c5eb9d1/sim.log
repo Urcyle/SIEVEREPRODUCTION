@@ -1,0 +1,24 @@
+[32m[INFO]  12-04-2026 11:26:24 cli_parser.c:545  (tid=140459839833408): trace path: data/wiki/wiki_2019t.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath wiki_2019t.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, eviction-params: fifo-size-ratio=0.50, ignore object size
+[0m[32m[INFO]  12-04-2026 11:26:29    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 24.00 hour: 9826558 requests, miss ratio 0.2957, interval miss ratio 0.2957
+[0m[32m[INFO]  12-04-2026 11:26:35    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 48.00 hour: 19998085 requests, miss ratio 0.2542, interval miss ratio 0.2141
+[0m[32m[INFO]  12-04-2026 11:26:41    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 72.00 hour: 30976910 requests, miss ratio 0.2385, interval miss ratio 0.2098
+[0m[32m[INFO]  12-04-2026 11:26:48    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 96.00 hour: 41914049 requests, miss ratio 0.2352, interval miss ratio 0.2258
+[0m[32m[INFO]  12-04-2026 11:26:55    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 120.00 hour: 52458542 requests, miss ratio 0.2380, interval miss ratio 0.2493
+[0m[32m[INFO]  12-04-2026 11:27:01    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 144.00 hour: 62947175 requests, miss ratio 0.2396, interval miss ratio 0.2480
+[0m[32m[INFO]  12-04-2026 11:27:07    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 168.00 hour: 73057919 requests, miss ratio 0.2375, interval miss ratio 0.2241
+[0m[32m[INFO]  12-04-2026 11:27:15    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 192.00 hour: 84381865 requests, miss ratio 0.2425, interval miss ratio 0.2748
+[0m[32m[INFO]  12-04-2026 11:27:21    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 216.00 hour: 94609052 requests, miss ratio 0.2399, interval miss ratio 0.2184
+[0m[32m[INFO]  12-04-2026 11:27:28    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 240.00 hour: 105320300 requests, miss ratio 0.2348, interval miss ratio 0.1898
+[0m[32m[INFO]  12-04-2026 11:27:36    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 264.00 hour: 118784550 requests, miss ratio 0.2262, interval miss ratio 0.1588
+[0m[32m[INFO]  12-04-2026 11:27:41    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 288.00 hour: 127635776 requests, miss ratio 0.2238, interval miss ratio 0.1926
+[0m[32m[INFO]  12-04-2026 11:27:47    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 312.00 hour: 136626246 requests, miss ratio 0.2212, interval miss ratio 0.1832
+[0m[32m[INFO]  12-04-2026 11:27:53    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 336.00 hour: 145278377 requests, miss ratio 0.2192, interval miss ratio 0.1889
+[0m[32m[INFO]  12-04-2026 11:27:58    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 360.00 hour: 153929249 requests, miss ratio 0.2186, interval miss ratio 0.2084
+[0m[32m[INFO]  12-04-2026 11:28:04    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 384.00 hour: 162353693 requests, miss ratio 0.2162, interval miss ratio 0.1708
+[0m[32m[INFO]  12-04-2026 11:28:11    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 408.00 hour: 171780391 requests, miss ratio 0.2146, interval miss ratio 0.1886
+[0m[32m[INFO]  12-04-2026 11:28:17    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 432.00 hour: 180953211 requests, miss ratio 0.2140, interval miss ratio 0.2023
+[0m[32m[INFO]  12-04-2026 11:28:22    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 456.00 hour: 189996507 requests, miss ratio 0.2128, interval miss ratio 0.1877
+[0m[32m[INFO]  12-04-2026 11:28:28    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 480.00 hour: 198908400 requests, miss ratio 0.2111, interval miss ratio 0.1761
+[0m[32m[INFO]  12-04-2026 11:28:33    sim.c:54   (tid=140459839833408): wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 504.00 hour: 207645912 requests, miss ratio 0.2100, interval miss ratio 0.1834
+[0mdata/wiki/wiki_2019t.oracleGeneral.zst S3FIFO-0.5000-2 cache size     2MiB,        207646002 req, miss ratio 0.2100, throughput 1.60 MQPS
+SIEVE_COUNTERS policy=S3FIFO-0.5000-2 cache_size=1839448 n_req=207646002 n_miss=43597478 n_req_byte=207646002 n_miss_byte=43597478

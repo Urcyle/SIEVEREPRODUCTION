@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 05:24:01 cli_parser.c:545  (tid=140526350574912): trace path: data/metaCDN/meta_rprn.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rprn.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, s3fifo, ignore object size
+[0m[32m[INFO]  12-04-2026 05:24:09    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 24.00 hour: 10156236 requests, miss ratio 0.4715, interval miss ratio 0.4715
+[0m[32m[INFO]  12-04-2026 05:24:19    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 48.00 hour: 20712032 requests, miss ratio 0.4591, interval miss ratio 0.4473
+[0m[32m[INFO]  12-04-2026 05:24:28    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 72.00 hour: 31391933 requests, miss ratio 0.4487, interval miss ratio 0.4283
+[0m[32m[INFO]  12-04-2026 05:24:38    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 96.00 hour: 42163512 requests, miss ratio 0.4436, interval miss ratio 0.4289
+[0m[32m[INFO]  12-04-2026 05:24:51    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 120.00 hour: 53379236 requests, miss ratio 0.4382, interval miss ratio 0.4178
+[0m[32m[INFO]  12-04-2026 05:25:03    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 144.00 hour: 64886990 requests, miss ratio 0.4298, interval miss ratio 0.3908
+[0m[32m[INFO]  12-04-2026 05:25:16    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 168.00 hour: 76352803 requests, miss ratio 0.4238, interval miss ratio 0.3903
+[0m[32m[INFO]  12-04-2026 05:25:29    sim.c:54   (tid=140526350574912): meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 192.00 hour: 88464372 requests, miss ratio 0.4183, interval miss ratio 0.3836
+[0mdata/metaCDN/meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 cache size     3MiB,         88470732 req, miss ratio 0.4183, throughput 1.01 MQPS
+SIEVE_COUNTERS policy=S3FIFO-0.1000-2 cache_size=2903028 n_req=88470732 n_miss=37010087 n_req_byte=88470732 n_miss_byte=37010087

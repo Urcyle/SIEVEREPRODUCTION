@@ -1,0 +1,10 @@
+[32m[INFO]  12-05-2026 12:48:46 cli_parser.c:545  (tid=140053648360768): trace path: data/twitter_sample100/cluster29.oracleGeneral.sample10.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath cluster29.oracleGeneral.sample10.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=1.0, ignore object size
+[0m[32m[INFO]  12-05-2026 12:49:06    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 24.00 hour: 90912707 requests, miss ratio 0.0527, interval miss ratio 0.0527
+[0m[32m[INFO]  12-05-2026 12:49:27    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 48.00 hour: 179516382 requests, miss ratio 0.0497, interval miss ratio 0.0466
+[0m[32m[INFO]  12-05-2026 12:49:50    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 72.00 hour: 277519159 requests, miss ratio 0.0474, interval miss ratio 0.0433
+[0m[32m[INFO]  12-05-2026 12:50:13    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 96.00 hour: 374161723 requests, miss ratio 0.0468, interval miss ratio 0.0452
+[0m[32m[INFO]  12-05-2026 12:50:36    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 120.00 hour: 469107158 requests, miss ratio 0.0462, interval miss ratio 0.0436
+[0m[32m[INFO]  12-05-2026 12:51:05    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 144.00 hour: 581378996 requests, miss ratio 0.0467, interval miss ratio 0.0490
+[0m[32m[INFO]  12-05-2026 12:51:32    sim.c:54   (tid=140053648360768): cluster29.oracleGeneral.sample10.zst Sieve 168.00 hour: 685739387 requests, miss ratio 0.0468, interval miss ratio 0.0475
+[0mdata/twitter_sample100/cluster29.oracleGeneral.sample10.zst Sieve cache size     2MiB,        698889960 req, miss ratio 0.0468, throughput 4.13 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=2524706 n_req=698889960 n_miss=32705784 n_req_byte=698889960 n_miss_byte=32705784

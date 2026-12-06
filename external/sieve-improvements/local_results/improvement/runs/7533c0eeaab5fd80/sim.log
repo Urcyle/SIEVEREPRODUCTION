@@ -1,0 +1,9 @@
+[32m[INFO]  12-04-2026 06:03:11 cli_parser.c:545  (tid=139764541437248): trace path: data/twitter/cluster50.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath cluster50.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, 2q, ignore object size
+[0m[32m[INFO]  12-04-2026 06:03:28    sim.c:54   (tid=139764541437248): cluster50.oracleGeneral.zst TwoQ 24.00 hour: 18609851 requests, miss ratio 0.7201, interval miss ratio 0.7201
+[0m[32m[INFO]  12-04-2026 06:03:45    sim.c:54   (tid=139764541437248): cluster50.oracleGeneral.zst TwoQ 48.00 hour: 38201704 requests, miss ratio 0.7187, interval miss ratio 0.7173
+[0m[32m[INFO]  12-04-2026 06:04:03    sim.c:54   (tid=139764541437248): cluster50.oracleGeneral.zst TwoQ 72.00 hour: 58527049 requests, miss ratio 0.7175, interval miss ratio 0.7154
+[0m[32m[INFO]  12-04-2026 06:04:21    sim.c:54   (tid=139764541437248): cluster50.oracleGeneral.zst TwoQ 96.00 hour: 80311981 requests, miss ratio 0.7123, interval miss ratio 0.6983
+[0m[32m[INFO]  12-04-2026 06:04:38    sim.c:54   (tid=139764541437248): cluster50.oracleGeneral.zst TwoQ 120.00 hour: 99815711 requests, miss ratio 0.7129, interval miss ratio 0.7156
+[0m[32m[INFO]  12-04-2026 06:04:58    sim.c:54   (tid=139764541437248): cluster50.oracleGeneral.zst TwoQ 144.00 hour: 122902045 requests, miss ratio 0.7089, interval miss ratio 0.6914
+[0mdata/twitter/cluster50.oracleGeneral.zst TwoQ cache size     3KiB,        139655585 req, miss ratio 0.7089, throughput 1.14 MQPS
+SIEVE_COUNTERS policy=TwoQ cache_size=2658 n_req=139655585 n_miss=99002108 n_req_byte=139655585 n_miss_byte=99002108

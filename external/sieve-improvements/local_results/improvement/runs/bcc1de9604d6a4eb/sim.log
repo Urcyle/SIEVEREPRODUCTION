@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 02:46:54 cli_parser.c:545  (tid=140446323242304): trace path: data/metaCDN/meta_reag.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_reag.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-04-2026 02:46:55    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 24.00 hour: 5518404 requests, miss ratio 0.3506, interval miss ratio 0.3506
+[0m[32m[INFO]  12-04-2026 02:46:57    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 48.00 hour: 11176128 requests, miss ratio 0.3375, interval miss ratio 0.3248
+[0m[32m[INFO]  12-04-2026 02:46:59    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 72.00 hour: 16602126 requests, miss ratio 0.3388, interval miss ratio 0.3415
+[0m[32m[INFO]  12-04-2026 02:47:02    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 96.00 hour: 22193191 requests, miss ratio 0.3377, interval miss ratio 0.3344
+[0m[32m[INFO]  12-04-2026 02:47:04    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 120.00 hour: 28036259 requests, miss ratio 0.3347, interval miss ratio 0.3231
+[0m[32m[INFO]  12-04-2026 02:47:05    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 144.00 hour: 33615787 requests, miss ratio 0.3297, interval miss ratio 0.3046
+[0m[32m[INFO]  12-04-2026 02:47:08    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 168.00 hour: 39441428 requests, miss ratio 0.3266, interval miss ratio 0.3091
+[0m[32m[INFO]  12-04-2026 02:47:10    sim.c:49   (tid=140446323242304): meta_reag.oracleGeneral.zst Sieve 192.00 hour: 45619651 requests, miss ratio 0.3213, interval miss ratio 0.2876
+[0mdata/metaCDN/meta_reag.oracleGeneral.zst Sieve cache size     1MiB,         45623306 req, miss ratio 0.3213, throughput 2.89 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=1226253 n_req=45623306 n_miss=14660640 n_req_byte=45623306 n_miss_byte=14660640

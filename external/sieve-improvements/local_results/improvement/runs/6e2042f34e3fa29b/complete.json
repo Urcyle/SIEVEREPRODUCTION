@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON>/traces/beyond/w01.oracleGeneral.bin.zst",
+    "oracleGeneral",
+    "sieve",
+    "21568856",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 21568856,
+    "n_miss": 170979290,
+    "n_miss_byte": 170979290,
+    "n_req": 215796257,
+    "n_req_byte": 215796257,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.7923181447952548,
+  "run_id": "6e2042f34e3fa29b",
+  "spec": {
+    "beyond_paper": true,
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 21568856,
+    "eviction_params": null,
+    "family": "cloudphysics",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "cloudphysics_w01"
+  },
+  "started_utc": "2026-12-05T06:07:23+00:00",
+  "status": "complete",
+  "trace_sha256": "dd469500fd12e59379eda6c173afc4dace8a37fd65135ff5bcda664fd1274a00",
+  "wall_seconds": 184.4
+}

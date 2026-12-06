@@ -1,0 +1,38 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "data/twitter/cluster53.oracleGeneral.zst",
+    "oracleGeneral",
+    "s3fifo",
+    "726333",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1",
+    "--eviction-params",
+    "fifo-size-ratio=0.20"
+  ],
+  "counters": {
+    "cache_size": 726333,
+    "n_miss": 12917701,
+    "n_miss_byte": 12917701,
+    "n_req": 246508262,
+    "n_req_byte": 246508262,
+    "policy": "S3FIFO-0.2000-2"
+  },
+  "miss_ratio": 0.05240271013715556,
+  "run_id": "a68093086568c7db",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 726333,
+    "eviction_params": "policy:s3fifo:fifo-size-ratio=0.20",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "twitter_cluster53"
+  },
+  "status": "complete",
+  "trace_sha256": "8f44e69788950caf20fdd7de5988b417f291b2cf0558724d15e4ba471487f632"
+}

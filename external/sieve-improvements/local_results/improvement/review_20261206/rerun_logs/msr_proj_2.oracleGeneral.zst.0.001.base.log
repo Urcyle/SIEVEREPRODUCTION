@@ -1,0 +1,9 @@
+[32m[INFO]  12-06-2026 00:49:01 cli_parser.c:545  (tid=139647120090432): trace path: <scratch>/traces/msr_proj_2.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath msr_proj_2.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-06-2026 00:49:07    sim.c:54   (tid=139647120090432): msr_proj_2.oracleGeneral.zst Sieve 24.00 hour: 7426330 requests, miss ratio 0.9940, interval miss ratio 0.9940
+[0m[32m[INFO]  12-06-2026 00:49:08    sim.c:54   (tid=139647120090432): msr_proj_2.oracleGeneral.zst Sieve 51.55 hour: 7711364 requests, miss ratio 0.9873, interval miss ratio 0.8114
+[0m[32m[INFO]  12-06-2026 00:49:08    sim.c:54   (tid=139647120090432): msr_proj_2.oracleGeneral.zst Sieve 75.62 hour: 7726439 requests, miss ratio 0.9869, interval miss ratio 0.7771
+[0m[32m[INFO]  12-06-2026 00:49:10    sim.c:54   (tid=139647120090432): msr_proj_2.oracleGeneral.zst Sieve 99.62 hour: 12999817 requests, miss ratio 0.9747, interval miss ratio 0.9568
+[0m[32m[INFO]  12-06-2026 00:49:14    sim.c:54   (tid=139647120090432): msr_proj_2.oracleGeneral.zst Sieve 123.63 hour: 20376786 requests, miss ratio 0.9793, interval miss ratio 0.9875
+[0m[32m[INFO]  12-06-2026 00:49:17    sim.c:54   (tid=139647120090432): msr_proj_2.oracleGeneral.zst Sieve 147.84 hour: 26755269 requests, miss ratio 0.9820, interval miss ratio 0.9904
+[0m<scratch>/traces/msr_proj_2.oracleGeneral.zst Sieve cache size    16KiB,         29266482 req, miss ratio 0.9822, throughput 1.70 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=16180 n_req=29266482 n_miss=28745683 n_req_byte=29266482 n_miss_byte=28745683

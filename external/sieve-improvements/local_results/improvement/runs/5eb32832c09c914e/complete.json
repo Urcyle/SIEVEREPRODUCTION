@@ -1,0 +1,42 @@
+{
+  "baseline_run_id": "5eb32832c09c914e",
+  "binary_sha256": "f76a777a7802b48b9a2f6ed2516bafb07e4ac73ea121e15558a3793523f2e4c0",
+  "command": [
+    "build/counter-sim/bin/cachesim",
+    "data/twitter/cluster50.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "2658",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 2658,
+    "n_miss": 123045193,
+    "n_miss_byte": 123045193,
+    "n_req": 139655585,
+    "n_req_byte": 139655585,
+    "policy": "Sieve"
+  },
+  "estimate_bytes": 1610612736,
+  "miss_ratio": 0.8810617419990758,
+  "peak_rss_bytes": 281112576,
+  "run_id": "5eb32832c09c914e",
+  "spec": {
+    "binary": "build/counter-sim/bin/cachesim",
+    "capacity": 2658,
+    "eviction_params": "",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "twitter_cluster50"
+  },
+  "started_utc": "2026-12-04T11:20:58+00:00",
+  "status": "complete",
+  "trace_bytes": 1095556692,
+  "trace_sha256": "7279aae2e6ec075d85ca44c0708d306c243fb33cefb6dbf7c182427b024f7ce0",
+  "wall_seconds": 59.6
+}

@@ -1,0 +1,24 @@
+[32m[INFO]  12-04-2026 05:40:14 cli_parser.c:545  (tid=139736300389696): trace path: data/wiki/wiki_2019t.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath wiki_2019t.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, 2q, ignore object size
+[0m[32m[INFO]  12-04-2026 05:40:27    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 24.00 hour: 9826558 requests, miss ratio 0.7363, interval miss ratio 0.7363
+[0m[32m[INFO]  12-04-2026 05:40:41    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 48.00 hour: 19998085 requests, miss ratio 0.7282, interval miss ratio 0.7204
+[0m[32m[INFO]  12-04-2026 05:40:57    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 72.00 hour: 30976910 requests, miss ratio 0.7291, interval miss ratio 0.7306
+[0m[32m[INFO]  12-04-2026 05:41:09    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 96.00 hour: 41914049 requests, miss ratio 0.7329, interval miss ratio 0.7439
+[0m[32m[INFO]  12-04-2026 05:41:21    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 120.00 hour: 52458542 requests, miss ratio 0.7360, interval miss ratio 0.7480
+[0m[32m[INFO]  12-04-2026 05:41:32    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 144.00 hour: 62947175 requests, miss ratio 0.7379, interval miss ratio 0.7475
+[0m[32m[INFO]  12-04-2026 05:41:43    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 168.00 hour: 73057919 requests, miss ratio 0.7382, interval miss ratio 0.7405
+[0m[32m[INFO]  12-04-2026 05:41:56    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 192.00 hour: 84381865 requests, miss ratio 0.7417, interval miss ratio 0.7638
+[0m[32m[INFO]  12-04-2026 05:42:07    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 216.00 hour: 94609052 requests, miss ratio 0.7398, interval miss ratio 0.7240
+[0m[32m[INFO]  12-04-2026 05:42:18    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 240.00 hour: 105320300 requests, miss ratio 0.7366, interval miss ratio 0.7086
+[0m[32m[INFO]  12-04-2026 05:42:32    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 264.00 hour: 118784550 requests, miss ratio 0.7267, interval miss ratio 0.6492
+[0m[32m[INFO]  12-04-2026 05:42:42    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 288.00 hour: 127635776 requests, miss ratio 0.7267, interval miss ratio 0.7261
+[0m[32m[INFO]  12-04-2026 05:42:51    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 312.00 hour: 136626246 requests, miss ratio 0.7261, interval miss ratio 0.7178
+[0m[32m[INFO]  12-04-2026 05:43:01    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 336.00 hour: 145278377 requests, miss ratio 0.7254, interval miss ratio 0.7147
+[0m[32m[INFO]  12-04-2026 05:43:10    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 360.00 hour: 153929249 requests, miss ratio 0.7252, interval miss ratio 0.7214
+[0m[32m[INFO]  12-04-2026 05:43:19    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 384.00 hour: 162353693 requests, miss ratio 0.7239, interval miss ratio 0.7003
+[0m[32m[INFO]  12-04-2026 05:43:30    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 408.00 hour: 171780391 requests, miss ratio 0.7233, interval miss ratio 0.7127
+[0m[32m[INFO]  12-04-2026 05:43:41    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 432.00 hour: 180953211 requests, miss ratio 0.7237, interval miss ratio 0.7318
+[0m[32m[INFO]  12-04-2026 05:43:51    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 456.00 hour: 189996507 requests, miss ratio 0.7237, interval miss ratio 0.7241
+[0m[32m[INFO]  12-04-2026 05:44:02    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 480.00 hour: 198908400 requests, miss ratio 0.7232, interval miss ratio 0.7121
+[0m[32m[INFO]  12-04-2026 05:44:13    sim.c:54   (tid=139736300389696): wiki_2019t.oracleGeneral.zst TwoQ 504.00 hour: 207645912 requests, miss ratio 0.7229, interval miss ratio 0.7158
+[0mdata/wiki/wiki_2019t.oracleGeneral.zst TwoQ cache size    18KiB,        207646002 req, miss ratio 0.7229, throughput 0.87 MQPS
+SIEVE_COUNTERS policy=TwoQ cache_size=18394 n_req=207646002 n_miss=150105613 n_req_byte=207646002 n_miss_byte=150105613

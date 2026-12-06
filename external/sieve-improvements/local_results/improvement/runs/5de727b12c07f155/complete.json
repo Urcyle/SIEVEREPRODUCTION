@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "data/wiki/wiki_2019u.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "4970700",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 4970700,
+    "n_miss": 241747456,
+    "n_miss_byte": 241747456,
+    "n_req": 2655612611,
+    "n_req_byte": 2655612611,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.09103265099685129,
+  "run_id": "5de727b12c07f155",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 4970700,
+    "eviction_params": null,
+    "fraction": "0.1",
+    "sealed": true,
+    "study": "improvement",
+    "trace": "wiki_2019u_sealed"
+  },
+  "started_utc": "2026-12-05T08:46:57+00:00",
+  "status": "complete",
+  "trace_identity_record": "local_results/twitter_gated_extension/wiki_2019u_identity.json",
+  "trace_sha256": "271294871178c0ee999989d08e4a4ecfbf205c304096518a6e5ce3f9ab9123c2",
+  "wall_seconds": 1520.2
+}

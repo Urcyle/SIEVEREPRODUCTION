@@ -1,0 +1,198 @@
+trace,family,fraction,config,capacity,n_req,n_miss,miss_ratio,wall_seconds,peak_rss_mib,run_id,binary
+meta_reag,Meta CDN,0.001,base,12262,45623306,19476259,0.42689275959089856,14.5,147.1,7e032196d257101f,build/counter-sim/bin/cachesim
+meta_reag,Meta CDN,0.001,ghost-fp=0.25,12262,45623306,19415096,0.4255521509116415,13.5,147.6,88c9c0241e3afab8,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,ghost-fp=0.5,12262,45623306,19385055,0.4248936935872205,20.5,147.3,ae6fa7c76d4d6f38,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",12262,45623306,19423428,0.4257347768704004,16.5,148.4,fa870ec4c8ef3b2a,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,"ghost-fp=0.5,victim-k=2",12262,45623306,19385046,0.42489349631962225,15.5,148.0,dcdcafdb2a82c522,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,ghost-fp=1.0,12262,45623306,19353096,0.42419319634574487,13.5,148.0,ddb386ffbbecbd21,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",12262,45623306,19410193,0.4254446839078255,15.0,149.2,064a8964a05ec315,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,ghost-fp=2.0,12262,45623306,19319937,0.4234663967578325,24.0,147.5,a267caf994ea39c9,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,ghost-fp=4.0,12262,45623306,19296615,0.42295521065483505,24.0,147.4,92d9a5cf9307bd45,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.001,probation=0.1,12262,45623306,19884208,0.43583443952965617,24.6,148.9,d18602019afc1875,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.001,probation=0.25,12262,45623306,19665594,0.43104272189306053,25.6,149.2,758da05b3f6989c6,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.001,"probation=0.25,ghost-fp=0.5",12262,45623306,19665594,0.43104272189306053,27.6,148.8,e1da07bdbd496326,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.001,probation=0.5,12262,45623306,19614382,0.4299202254216299,20.0,148.3,fb6988fcc20bb42b,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.1,base,1226253,45623306,14660640,0.3213410268865654,16.0,240.7,bcc1de9604d6a4eb,build/counter-sim/bin/cachesim
+meta_reag,Meta CDN,0.1,ghost-fp=0.25,1226253,45623306,14581157,0.3195988690517079,22.6,242.2,ac7614cbe54cb4c4,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,ghost-fp=0.5,1226253,45623306,14541947,0.3187394398818884,18.5,245.6,64f57eb6b6ac5e33,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",1226253,45623306,14571819,0.31939419295918625,18.5,243.7,8920ce45918730fc,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,ghost-fp=1.0,1226253,45623306,14501417,0.31785107813098856,19.5,246.7,4ea3608d20e3d6c9,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",1226253,45623306,14577994,0.31952954045022514,17.5,246.5,e4aae3d32b65d3c5,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,ghost-fp=2.0,1226253,45623306,14451228,0.31675100440989523,19.0,253.5,d2d8c916a3884604,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,ghost-fp=4.0,1226253,45623306,14413230,0.31591814060997686,24.6,264.9,ca63e0a94b693e3c,build/sieve-improve/bin/cachesim
+meta_reag,Meta CDN,0.1,probation=0.1,1226253,45623306,15065932,0.3302244690465877,38.6,243.0,f3d847eb5107d76b,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.1,probation=0.25,1226253,45623306,14788347,0.32414018835022607,29.6,240.7,9b885019d26bac99,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.1,"probation=0.25,ghost-fp=0.5",1226253,45623306,14788347,0.32414018835022607,42.7,243.6,e6149d5a9c036528,build/sieve-improve-pf/bin/cachesim
+meta_reag,Meta CDN,0.1,probation=0.5,1226253,45623306,14732861,0.3229240116882367,39.6,242.8,a4c038350b091819,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.001,base,35040,96680668,63867926,0.6606069995296268,80.9,149.0,b46fe3bf1a47b1ff,build/counter-sim/bin/cachesim
+meta_rnha,Meta CDN,0.001,ghost-fp=0.25,35040,96680668,63672228,0.6585828306440745,45.1,149.8,f167ebced7595980,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,ghost-fp=0.5,35040,96680668,63591065,0.6577433349964028,89.9,149.0,70a4c9f825e56c4b,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",35040,96680668,63780505,0.6597027753262937,71.2,149.0,1882c5edabe2ad9b,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,ghost-fp=1.0,35040,96680668,63506075,0.6568642554269485,59.7,149.1,808234c160ca7fac,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",35040,96680668,63820310,0.6601144915548163,59.2,149.2,adae9afa619e0e51,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,ghost-fp=2.0,35040,96680668,63426907,0.6560453947215177,49.6,149.3,5eff3871dd65b18f,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,ghost-fp=4.0,35040,96680668,63370129,0.6554581211623404,62.6,149.5,74e8ea822f137f36,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.001,probation=0.1,35040,96680668,64960556,0.6719084315801376,91.4,152.0,26e765c2a6146159,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.001,probation=0.25,35040,96680668,64277468,0.6648430273568238,85.3,149.0,51d24d3cd6d8db70,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.001,"probation=0.25,ghost-fp=0.5",35040,96680668,64277468,0.6648430273568238,62.6,149.0,1dab7e39a95b4469,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.001,probation=0.5,35040,96680668,64111692,0.6631283515748981,63.7,151.0,06ba965bab8d6f76,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.1,base,3504028,96680668,46140366,0.4772450062095144,46.1,416.2,7c132ade8b79721c,build/counter-sim/bin/cachesim
+meta_rnha,Meta CDN,0.1,ghost-fp=0.25,3504028,96680668,45703733,0.47272876724434715,48.6,422.4,a00ab00454ea8fc4,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,ghost-fp=0.5,3504028,96680668,45542778,0.47106395665367146,50.6,424.6,6b86df8c256b1058,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",3504028,96680668,45950086,0.4752768774828904,48.6,424.7,c5e2eed2389cdb22,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,ghost-fp=1.0,3504028,96680668,45398781,0.46957454824370887,51.1,432.9,ae415ff06f4c704b,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",3504028,96680668,46036029,0.47616581424530496,46.6,433.0,f3e4d81e003619a9,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,ghost-fp=2.0,3504028,96680668,45269580,0.46823817973620124,74.7,453.9,a0fb8a0f0b4e05bb,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,ghost-fp=4.0,3504028,96680668,45310394,0.4686603323841329,61.1,483.2,be521bf48b903cec,build/sieve-improve/bin/cachesim
+meta_rnha,Meta CDN,0.1,probation=0.1,3504028,96680668,47566813,0.4919992174650676,69.2,416.4,ba66b80334fc0b24,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.1,probation=0.25,3504028,96680668,46739836,0.48344552191137113,67.7,416.6,49ddbecc843c6a65,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.1,"probation=0.25,ghost-fp=0.5",3504028,96680668,46739836,0.48344552191137113,65.1,424.6,327ec049f4f6538d,build/sieve-improve-pf/bin/cachesim
+meta_rnha,Meta CDN,0.1,probation=0.5,3504028,96680668,46771597,0.48377403639784533,56.6,418.1,26d7385f9697d172,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.001,base,29030,88470732,51520848,0.5823490643210684,34.6,148.4,41f053b389d8f0f5,build/counter-sim/bin/cachesim
+meta_rprn,Meta CDN,0.001,ghost-fp=0.25,29030,88470732,51306165,0.5799224652057813,42.6,148.5,87a32a9b302b6416,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,ghost-fp=0.5,29030,88470732,51228019,0.5790391674390125,36.0,149.3,c55cebb7bb9d9cc2,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",29030,88470732,51429521,0.5813167794293823,40.0,148.8,c1da601dbfdd57ff,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,ghost-fp=1.0,29030,88470732,51128556,0.5779149199308083,36.0,148.7,48623fcbdf569bba,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",29030,88470732,51468333,0.581755478184582,38.6,148.6,b2114ace0d03954e,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,ghost-fp=2.0,29030,88470732,51036789,0.5768776616429487,59.1,148.8,3d8d66ea92fb2893,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,ghost-fp=4.0,29030,88470732,50981406,0.5762516580059494,45.6,150.7,11386d37f625c639,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.001,probation=0.1,29030,88470732,52424472,0.5925628828299963,133.5,148.4,c83ff13ccd7c1c1b,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.001,probation=0.25,29030,88470732,51906974,0.58671351334586,75.8,150.0,1fd1184afe4557d7,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.001,"probation=0.25,ghost-fp=0.5",29030,88470732,51906974,0.58671351334586,65.7,150.3,ef84e996864592fe,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.001,probation=0.5,29030,88470732,51906717,0.5867106084303677,68.7,148.4,cbc8d99a3d10bd75,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.1,base,2903028,88470732,37886352,0.42823599560586884,66.2,369.9,d782d1c6e0bd3847,build/counter-sim/bin/cachesim
+meta_rprn,Meta CDN,0.1,ghost-fp=0.25,2903028,88470732,37468187,0.42350940421743094,86.3,376.7,9c00c4520aa57268,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,ghost-fp=0.5,2903028,88470732,37262257,0.4211817417764781,95.3,376.9,59d59a30613fedc5,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",2903028,88470732,37450457,0.4233089989579831,52.6,378.9,60e9f0e20ee6a964,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,ghost-fp=1.0,2903028,88470732,37095336,0.41929500481582993,47.1,383.7,1ff091ebf95313e5,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",2903028,88470732,37529545,0.4242029443138325,79.8,383.8,f3fa7cd507502bf4,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,ghost-fp=2.0,2903028,88470732,36999880,0.4182160491223244,48.6,397.6,f86456b1e42177aa,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,ghost-fp=4.0,2903028,88470732,36984872,0.41804641110011387,58.6,425.3,086f686bbcded17b,build/sieve-improve/bin/cachesim
+meta_rprn,Meta CDN,0.1,probation=0.1,2903028,88470732,38848755,0.43911420332771745,79.8,371.9,06b4a15b07d10c58,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.1,probation=0.25,2903028,88470732,38255820,0.43241215637279906,77.7,369.9,fc53a0ce57f50d49,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.1,"probation=0.25,ghost-fp=0.5",2903028,88470732,38255820,0.43241215637279906,61.7,376.9,a2fc770c49574977,build/sieve-improve-pf/bin/cachesim
+meta_rprn,Meta CDN,0.1,probation=0.5,2903028,88470732,38214214,0.4319418765518974,64.2,369.9,a544bfdc4c28ce93,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.001,base,69561,139150615,69620095,0.5003218634714622,55.1,271.5,0ca9f97f1a105937,build/counter-sim/bin/cachesim
+twitter_cluster10,Twitter,0.001,ghost-fp=0.25,69561,139150615,69564352,0.4999212687633468,54.6,271.5,818411d909ce4d9c,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,ghost-fp=0.5,69561,139150615,69564352,0.4999212687633468,71.2,273.5,2f7b7ba5602ddff1,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",69561,139150615,69565133,0.4999268813867621,81.3,271.6,2238eddc47aca48f,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,ghost-fp=1.0,69561,139150615,69564360,0.4999213262550079,72.2,271.7,6058cc76948d76e2,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",69561,139150615,69566352,0.4999356416786228,74.8,272.8,ccc4feb8601c085c,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,ghost-fp=2.0,69561,139150615,69564360,0.4999213262550079,62.1,272.1,fcc6a7552a943080,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,ghost-fp=4.0,69561,139150615,69564375,0.4999214340518725,55.1,274.8,e081c5a7509c295a,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.001,probation=0.1,69561,139150615,69561281,0.49989919915194053,65.1,271.4,fc076f6279fdb879,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.001,probation=0.25,69561,139150615,69561282,0.4998992063383981,54.6,272.3,2fc060c47bb42550,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.001,"probation=0.25,ghost-fp=0.5",69561,139150615,69561282,0.4998992063383981,63.1,273.4,3f66950a0ea2cd57,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.001,probation=0.5,69561,139150615,69561283,0.4998992135248558,57.1,271.4,b10cd063bc27b87f,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.1,base,6956128,139150615,69561312,0.4998994219321273,54.1,803.6,214d0899c38f42aa,build/counter-sim/bin/cachesim
+twitter_cluster10,Twitter,0.1,ghost-fp=0.25,6956128,139150615,69561302,0.49989935006755093,169.8,812.5,f6e92b9426e01bdd,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,ghost-fp=0.5,6956128,139150615,69561307,0.4998993859998391,179.9,820.6,699eb95f4a0c9b90,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",6956128,139150615,69561300,0.4998993356946356,53.1,819.3,bd1dbea63bfc370c,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,ghost-fp=1.0,6956128,139150615,69561303,0.4998993572540085,81.7,837.4,e3c558c87bbba83c,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",6956128,139150615,69561307,0.4998993859998391,66.2,836.7,65455ef3864aa6ba,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,ghost-fp=2.0,6956128,139150615,69561310,0.49989940755921203,71.6,868.6,1b0752eeae555ab6,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,ghost-fp=4.0,6956128,139150615,69561296,0.4998993069488051,87.2,934.8,9b523b8119e617af,build/sieve-improve/bin/cachesim
+twitter_cluster10,Twitter,0.1,probation=0.1,6956128,139150615,69561281,0.49989919915194053,87.2,804.1,79361d4d7427083a,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.1,probation=0.25,6956128,139150615,69561281,0.49989919915194053,65.1,802.0,630e9332969f56ea,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.1,"probation=0.25,ghost-fp=0.5",6956128,139150615,69561281,0.49989919915194053,75.6,820.7,2cd667016377cd8a,build/sieve-improve-pf/bin/cachesim
+twitter_cluster10,Twitter,0.1,probation=0.5,6956128,139150615,69561281,0.49989919915194053,57.1,804.9,158827b3f9c81b39,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.001,base,12231,156594627,15866095,0.10131953633377216,40.6,269.9,d5268160e1acc10a,build/counter-sim/bin/cachesim
+twitter_cluster26,Twitter,0.001,ghost-fp=0.25,12231,156594627,15682006,0.10014395960086166,45.6,269.0,b45506d103886dc8,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,ghost-fp=0.5,12231,156594627,15666447,0.10004460114713898,47.6,269.0,24f3e9eb47741760,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",12231,156594627,15655043,0.09997177617083887,59.6,268.8,1b389f9cfbffce1b,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,ghost-fp=1.0,12231,156594627,15652449,0.0999552111069558,51.1,268.2,46c2bd73ef8bca37,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",12231,156594627,15637135,0.09985741720244336,55.6,268.9,f69f9615d2e0d943,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,ghost-fp=2.0,12231,156594627,15634510,0.09984065417519082,57.6,267.2,b1fb942f2b76b971,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,ghost-fp=4.0,12231,156594627,15625944,0.09978595242606887,58.1,267.4,0f5a55570dc5cac4,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.001,probation=0.1,12231,156594627,15111624,0.09650154854929985,51.6,271.5,db655bad456fee47,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.001,probation=0.25,12231,156594627,16030500,0.10236941271299174,56.1,267.2,9eaecdc73f42fe6d,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.001,"probation=0.25,ghost-fp=0.5",12231,156594627,16030500,0.10236941271299174,51.1,268.2,ff72769048ae5dcd,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.001,probation=0.5,12231,156594627,36488640,0.2330133587533626,42.1,269.0,b41b36bd009393f6,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.1,base,1223105,156594627,12240489,0.07816672407285086,45.6,362.5,9cbec3981a4a52c8,build/counter-sim/bin/cachesim
+twitter_cluster26,Twitter,0.1,ghost-fp=0.25,1223105,156594627,12240154,0.07816458479127768,58.1,362.9,f4b21ab1a9aef0b0,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,ghost-fp=0.5,1223105,156594627,12240181,0.07816475721098655,68.2,363.3,f60c0490a924c951,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",1223105,156594627,12240243,0.07816515313772547,43.1,363.7,9c920321118ee85e,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,ghost-fp=1.0,1223105,156594627,12240154,0.07816458479127768,66.2,367.0,9743c9e5e859ac15,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",1223105,156594627,12240263,0.07816528085602835,48.1,366.4,b9d44a1f362f97a5,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,ghost-fp=2.0,1223105,156594627,12240157,0.07816460394902311,59.1,372.1,1c319f2cf6d90b8b,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,ghost-fp=4.0,1223105,156594627,12240201,0.07816488492928943,65.6,384.3,11726fe25a2886fa,build/sieve-improve/bin/cachesim
+twitter_cluster26,Twitter,0.1,probation=0.1,1223105,156594627,12237759,0.07814929052450822,44.6,361.7,47618699cb14dd5a,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.1,probation=0.25,1223105,156594627,12237759,0.07814929052450822,45.6,362.0,69955dc5d73b5862,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.1,"probation=0.25,ghost-fp=0.5",1223105,156594627,12237759,0.07814929052450822,52.1,363.4,213654346972868a,build/sieve-improve-pf/bin/cachesim
+twitter_cluster26,Twitter,0.1,probation=0.5,1223105,156594627,12237759,0.07814929052450822,50.1,360.6,c6d8f9ff116c8483,build/sieve-improve-pf/bin/cachesim
+twitter_cluster45,Twitter,0.001,base,65513,227773739,112709984,0.4948330939942115,76.6,272.9,0edf42ac70b586b4,build/counter-sim/bin/cachesim
+twitter_cluster45,Twitter,0.001,ghost-fp=0.25,65513,227773739,112431724,0.493611443064558,80.6,272.2,44a7b18abeea2e34,build/sieve-improve/bin/cachesim
+twitter_cluster45,Twitter,0.001,ghost-fp=0.5,65513,227773739,112248668,0.49280776832661993,95.1,273.2,24defc0b787e615f,build/sieve-improve/bin/cachesim
+twitter_cluster45,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",65513,227773739,112390964,0.4934324935501015,115.2,273.1,3ea0e15c0f46e7a9,build/sieve-improve/bin/cachesim
+twitter_cluster45,Twitter,0.001,ghost-fp=1.0,65513,227773739,112052869,0.4919481477186446,96.2,273.3,ab4c0036f3baab6e,build/sieve-improve/bin/cachesim
+twitter_cluster45,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",65513,227773739,112276190,0.49292859876177386,90.1,271.6,940bef4bbca91f1c,build/sieve-improve/bin/cachesim
+twitter_cluster45,Twitter,0.001,probation=0.1,65513,227773739,114148601,0.5011490854966384,92.6,272.7,bc93000384117465,build/sieve-improve-pf/bin/cachesim
+twitter_cluster45,Twitter,0.001,probation=0.25,65513,227773739,113984492,0.5004285941848634,93.6,271.3,225091ed9afc9ace,build/sieve-improve-pf/bin/cachesim
+twitter_cluster45,Twitter,0.001,"probation=0.25,ghost-fp=0.5",65513,227773739,113984492,0.5004285941848634,101.2,275.4,40d0098eae1f886e,build/sieve-improve-pf/bin/cachesim
+twitter_cluster45,Twitter,0.001,probation=0.5,65513,227773739,115099687,0.5053246590468448,104.7,271.2,6dd9642d3737118e,build/sieve-improve-pf/bin/cachesim
+twitter_cluster45,Twitter,0.1,base,6551363,227773739,83938548,0.3685172327965341,103.2,774.1,982443868b422d88,build/counter-sim/bin/cachesim
+twitter_cluster45,Twitter,0.1,probation=0.1,6551363,227773739,84781838,0.3722195472235717,90.1,774.1,bd952da6b3c7efc5,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.001,base,2658,139655585,123045193,0.8810617419990758,59.6,268.1,5eb32832c09c914e,build/counter-sim/bin/cachesim
+twitter_cluster50,Twitter,0.001,ghost-fp=0.25,2658,139655585,102391063,0.7331684085530844,74.1,268.6,2818ae64f6a7c851,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.001,ghost-fp=0.5,2658,139655585,102312624,0.7326067482371006,62.1,267.2,6f7b62be7290eb20,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",2658,139655585,104495084,0.748234193426636,57.1,268.0,bc413d6d1f1763ca,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.001,ghost-fp=1.0,2658,139655585,102258401,0.7322184859273619,56.6,267.7,b9b79e6f36e1585e,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",2658,139655585,106669791,0.763806123471539,63.1,266.5,512940851bd90816,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.001,probation=0.1,2658,139655585,100543313,0.7199376451718705,65.1,268.1,204482c33c0e2593,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.001,probation=0.25,2658,139655585,100545255,0.7199515508098011,63.6,270.4,f79824e3ffda051e,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.001,"probation=0.25,ghost-fp=0.5",2658,139655585,100545255,0.7199515508098011,54.6,268.3,46ab91c312dc38f2,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.001,probation=0.5,2658,139655585,100564618,0.7200901990421651,69.6,270.3,ae28b6c2108ec831,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.1,base,265848,139655585,26350605,0.18868278701492674,60.6,287.9,9611cc186c870ab3,build/counter-sim/bin/cachesim
+twitter_cluster50,Twitter,0.1,ghost-fp=0.25,265848,139655585,25809698,0.18480963722288657,61.1,290.9,2ffe9af011099c19,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.1,ghost-fp=0.5,265848,139655585,25737163,0.18429025233756316,59.1,289.0,fc9872e8c1831376,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",265848,139655585,25750084,0.18438277280496873,63.6,289.2,15f1e32c997bcf4a,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.1,ghost-fp=1.0,265848,139655585,25691413,0.1839626607127814,68.1,289.8,ebcef0158678d460,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",265848,139655585,25720120,0.18416821640180017,75.1,290.0,763e7a9430550033,build/sieve-improve/bin/cachesim
+twitter_cluster50,Twitter,0.1,probation=0.1,265848,139655585,26001681,0.1861843262480337,65.1,292.6,0028d8703e7f161d,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.1,probation=0.25,265848,139655585,27199465,0.19476102584798166,76.2,288.6,8f512a060e92a1fe,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.1,"probation=0.25,ghost-fp=0.5",265848,139655585,27199465,0.19476102584798166,82.6,287.3,82731be96ec0e72f,build/sieve-improve-pf/bin/cachesim
+twitter_cluster50,Twitter,0.1,probation=0.5,265848,139655585,32492696,0.23266306177443602,77.1,286.6,4b8a80b68e68d9a5,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.001,base,7263,246508262,93413547,0.3789469214626161,114.2,268.8,93534787ac77b5e3,build/counter-sim/bin/cachesim
+twitter_cluster53,Twitter,0.001,ghost-fp=0.25,7263,246508262,91202251,0.3699764472802944,122.2,268.8,795f3d867f1a0943,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.001,ghost-fp=0.5,7263,246508262,89828522,0.3644036969438371,119.2,266.8,c9f3c3e47d814f30,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",7263,246508262,89826562,0.364395745891876,77.1,270.7,28c4fa67d8b5862b,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.001,ghost-fp=1.0,7263,246508262,90418870,0.3667985375678808,122.2,266.8,9069d631ba2bc9f9,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",7263,246508262,90423597,0.36681771339574815,120.8,270.6,5e201486015f55d0,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.001,probation=0.1,7263,246508262,98001202,0.3975574741588174,92.6,270.7,0be69421361464c9,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.001,probation=0.25,7263,246508262,101782768,0.4128979985263131,101.2,266.8,bb7c934052bed8d7,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.001,"probation=0.25,ghost-fp=0.5",7263,246508262,101782768,0.4128979985263131,95.1,270.6,47f00512889b8c22,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.001,probation=0.5,7263,246508262,108973161,0.44206697218124075,140.8,266.8,c11a26612578b987,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.1,base,726333,246508262,13669550,0.05545270527281556,97.6,323.8,e725e6e9221f2114,build/counter-sim/bin/cachesim
+twitter_cluster53,Twitter,0.1,ghost-fp=0.25,726333,246508262,13611455,0.055217033658693356,101.7,324.6,041ab4be91125040,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.1,ghost-fp=0.5,726333,246508262,13604219,0.05518767967298394,107.2,325.5,e68fcd9e07ffa2c3,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",726333,246508262,13606182,0.05519564289492252,94.6,327.5,724a5c8a7935516c,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.1,ghost-fp=1.0,726333,246508262,13633160,0.055305083445844096,86.1,329.3,b7f75d181386f9d5,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",726333,246508262,13637543,0.05532286378295913,106.7,327.2,1297b836cdc162a8,build/sieve-improve/bin/cachesim
+twitter_cluster53,Twitter,0.1,probation=0.1,726333,246508262,13992428,0.056762511270311906,112.2,324.1,8e55c37788b915ac,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.1,probation=0.25,726333,246508262,14048838,0.05699134741374307,100.7,323.8,e4221cdef2512d0a,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.1,"probation=0.25,ghost-fp=0.5",726333,246508262,14048838,0.05699134741374307,109.1,325.6,28aa0262067c26cd,build/sieve-improve-pf/bin/cachesim
+twitter_cluster53,Twitter,0.1,probation=0.5,726333,246508262,15175153,0.061560423479842634,89.1,323.0,172ecfcc06ced242,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.001,base,18394,207646002,149403083,0.7195085942468568,101.2,143.6,a74ac7c7212665d3,build/counter-sim/bin/cachesim
+wiki_2019t,Wiki,0.001,ghost-fp=0.25,18394,207646002,149008216,0.7176069587894113,98.1,147.4,1fdc738d1b4678a8,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,ghost-fp=0.5,18394,207646002,149087276,0.7179877029368473,136.4,145.7,28e16a23b1fd600d,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0",18394,207646002,149236589,0.7187067777014075,212.4,143.7,d6f55e5eae7db5cd,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,ghost-fp=1.0,18394,207646002,149411191,0.7195476414710841,153.4,143.7,5e9c7500a0bc9fbc,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",18394,207646002,149340837,0.7192088244492182,272.4,143.8,93b504de604f985b,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,ghost-fp=2.0,18394,207646002,150108983,0.7229081299624541,163.8,143.9,7e214ce22a17e35b,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,ghost-fp=4.0,18394,207646002,151388597,0.7290706083519971,165.4,144.0,9bd7f97f6a38c1d4,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.001,probation=0.1,18394,207646002,150872080,0.7265831200544858,129.7,144.6,aebd8cdb4003f7ba,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.001,probation=0.25,18394,207646002,151907455,0.7315693706445646,136.7,143.6,7366f8ea103958e6,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.001,"probation=0.25,ghost-fp=0.5",18394,207646002,151907455,0.7315693706445646,166.4,143.7,5ee62e858e47f3d0,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.001,probation=0.5,18394,207646002,155652838,0.7496067176867677,159.3,144.1,1b67cefdf07593d8,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.1,base,1839448,207646002,38736427,0.1865503146070686,199.3,287.2,ba5dce7b983e5d95,build/counter-sim/bin/cachesim
+wiki_2019t,Wiki,0.1,ghost-fp=0.25,1839448,207646002,38113590,0.1835508010407058,180.1,286.2,8eac81986b5cc188,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,ghost-fp=0.5,1839448,207646002,38106881,0.18351849124453645,228.0,289.7,d60e274be36ff967,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0",1839448,207646002,38181297,0.18387687040562428,138.8,292.0,3bddd979aa282cdd,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,ghost-fp=1.0,1839448,207646002,38396869,0.18491504112850676,179.0,294.8,aa31e8f72f8546a4,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0",1839448,207646002,38486318,0.18534581754191443,168.4,292.9,51361ecc8372cc48,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,ghost-fp=2.0,1839448,207646002,39035424,0.18799025083083468,358.6,303.0,6e2452a8c7455a74,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,ghost-fp=4.0,1839448,207646002,39818088,0.19175947341379584,144.2,319.2,7c4f9ecbd742d829,build/sieve-improve/bin/cachesim
+wiki_2019t,Wiki,0.1,probation=0.1,1839448,207646002,39377309,0.18963673088201333,326.6,284.0,864ab9d7dfa780c7,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.1,probation=0.25,1839448,207646002,40048661,0.19286988728056512,158.8,284.0,111f076ce53e91eb,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.1,"probation=0.25,ghost-fp=0.5",1839448,207646002,40048661,0.19286988728056512,143.2,288.4,f44098754ffb13fb,build/sieve-improve-pf/bin/cachesim
+wiki_2019t,Wiki,0.1,probation=0.5,1839448,207646002,44365642,0.2136599865765776,137.2,285.3,85d8ff68e31f0ace,build/sieve-improve-pf/bin/cachesim

@@ -1,0 +1,10 @@
+data/twitter/cluster53.oracleGeneral.zst S3FIFO-0.1000-2 cache size   709KiB,        246508262 req, miss ratio 0.0523, throughput 1.63 MQPS
+
+data/twitter/cluster53.oracleGeneral.zst S3FIFO-0.1000-2 cache size   709KiB,        246508262 req, miss ratio 0.0523, throughput 1.59 MQPS
+
+data/twitter/cluster53.oracleGeneral.zst S3FIFO-0.1000-2 cache size   709KiB,        246508262 req, miss ratio 0.0523, throughput 1.57 MQPS
+
+data/twitter/cluster53.oracleGeneral.zst S3FIFO-0.1000-2 cache size   709KiB,        246508262 req, miss ratio 0.0523, throughput 1.54 MQPS
+
+data/twitter/cluster53.oracleGeneral.zst S3FIFO-0.1000-2 cache size   709KiB,        246508262 req, miss ratio 0.0523, throughput 1.56 MQPS
+

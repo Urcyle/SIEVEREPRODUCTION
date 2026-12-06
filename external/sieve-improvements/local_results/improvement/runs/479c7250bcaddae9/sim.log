@@ -1,0 +1,4 @@
+[32m[INFO]  12-04-2026 22:53:49 cli_parser.c:545  (tid=139921429472576): trace path: <KINGSTON>/traces/beyond/block_traces_1.oracleGeneral.bin.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath block_traces_1.oracleGeneral.bin.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=0.25, ignore object size
+[0m[32m[INFO]  12-04-2026 22:53:56    sim.c:54   (tid=139921429472576): block_traces_1.oracleGeneral.bin.zst Sieve 24.00 hour: 13235917 requests, miss ratio 0.5175, interval miss ratio 0.5175
+[0m<KINGSTON>/traces/beyond/block_traces_1.oracleGeneral.bin.zst Sieve cache size    10KiB,         13245186 req, miss ratio 0.5176, throughput 2.04 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=10287 n_req=13245186 n_miss=6855193 n_req_byte=13245186 n_miss_byte=6855193

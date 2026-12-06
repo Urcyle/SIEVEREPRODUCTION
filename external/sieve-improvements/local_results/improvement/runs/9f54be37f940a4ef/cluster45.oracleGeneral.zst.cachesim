@@ -1,0 +1,8 @@
+data/twitter/cluster45.oracleGeneral.zst TwoQ cache size     6MiB,        227773739 req, miss ratio 0.3681, throughput 1.48 MQPS
+
+data/twitter/cluster45.oracleGeneral.zst TwoQ cache size     6MiB,        227773739 req, miss ratio 0.3681, throughput 1.36 MQPS
+
+data/twitter/cluster45.oracleGeneral.zst TwoQ cache size     6MiB,        227773739 req, miss ratio 0.3681, throughput 1.45 MQPS
+
+data/twitter/cluster45.oracleGeneral.zst TwoQ cache size     6MiB,        227773739 req, miss ratio 0.3681, throughput 1.43 MQPS
+

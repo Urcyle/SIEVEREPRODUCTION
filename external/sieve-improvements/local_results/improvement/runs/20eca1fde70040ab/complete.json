@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "data/tencent/tencent_photo2.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "50861400",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1",
+    "--eviction-params",
+    "ghost-fp=0.5"
+  ],
+  "counters": {
+    "cache_size": 50861400,
+    "n_miss": 660301243,
+    "n_miss_byte": 660301243,
+    "n_req": 2731876301,
+    "n_req_byte": 2731876301,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.241702467552538,
+  "run_id": "20eca1fde70040ab",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 50861400,
+    "eviction_params": "ghost-fp=0.5",
+    "fraction": "0.1",
+    "sealed": true,
+    "study": "improvement",
+    "trace": "tencent_photo2_sealed"
+  },
+  "started_utc": "2026-12-05T15:22:02+00:00",
+  "status": "complete",
+  "trace_identity_record": "local_results/twitter_gated_extension/tencent_photo2_identity.json",
+  "trace_sha256": "876237cb4668125e7c1c7a1aa700081b0917292722fd8790cf24879997af5385",
+  "wall_seconds": 1827.7
+}

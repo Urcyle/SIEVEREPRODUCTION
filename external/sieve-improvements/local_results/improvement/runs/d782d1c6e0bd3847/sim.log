@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 02:53:11 cli_parser.c:545  (tid=139912688420160): trace path: data/metaCDN/meta_rprn.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rprn.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-04-2026 02:53:18    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 24.00 hour: 10156236 requests, miss ratio 0.4699, interval miss ratio 0.4699
+[0m[32m[INFO]  12-04-2026 02:53:27    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 48.00 hour: 20712032 requests, miss ratio 0.4562, interval miss ratio 0.4430
+[0m[32m[INFO]  12-04-2026 02:53:34    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 72.00 hour: 31391933 requests, miss ratio 0.4501, interval miss ratio 0.4383
+[0m[32m[INFO]  12-04-2026 02:53:40    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 96.00 hour: 42163512 requests, miss ratio 0.4476, interval miss ratio 0.4403
+[0m[32m[INFO]  12-04-2026 02:53:51    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 120.00 hour: 53379236 requests, miss ratio 0.4432, interval miss ratio 0.4269
+[0m[32m[INFO]  12-04-2026 02:54:00    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 144.00 hour: 64886990 requests, miss ratio 0.4374, interval miss ratio 0.4106
+[0m[32m[INFO]  12-04-2026 02:54:08    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 168.00 hour: 76352803 requests, miss ratio 0.4320, interval miss ratio 0.4013
+[0m[32m[INFO]  12-04-2026 02:54:17    sim.c:49   (tid=139912688420160): meta_rprn.oracleGeneral.zst Sieve 192.00 hour: 88464372 requests, miss ratio 0.4282, interval miss ratio 0.4044
+[0mdata/metaCDN/meta_rprn.oracleGeneral.zst Sieve cache size     3MiB,         88470732 req, miss ratio 0.4282, throughput 1.34 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=2903028 n_req=88470732 n_miss=37886352 n_req_byte=88470732 n_miss_byte=37886352

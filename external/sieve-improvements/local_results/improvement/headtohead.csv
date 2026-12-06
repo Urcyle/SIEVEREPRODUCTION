@@ -1,0 +1,271 @@
+trace,family,fraction,config,label,n_miss_base,n_miss,rel_pct
+meta_reag,Meta CDN,0.001,ghost-fp=0.25,ghost-fp 0.25,19476259,19415096,0.314
+meta_reag,Meta CDN,0.001,ghost-fp=0.5,ghost-fp 0.5,19476259,19385055,0.4683
+meta_reag,Meta CDN,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",19476259,19423428,0.2713
+meta_reag,Meta CDN,0.001,"ghost-fp=0.5,victim-k=2","ghost-fp=0.5,victim-k=2",19476259,19385046,0.4683
+meta_reag,Meta CDN,0.001,ghost-fp=1.0,ghost-fp=1.0,19476259,19353096,0.6324
+meta_reag,Meta CDN,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",19476259,19410193,0.3392
+meta_reag,Meta CDN,0.001,ghost-fp=2.0,ghost-fp=2.0,19476259,19319937,0.8026
+meta_reag,Meta CDN,0.001,ghost-fp=4.0,ghost-fp=4.0,19476259,19296615,0.9224
+meta_reag,Meta CDN,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),19476259,19410593,0.3372
+meta_reag,Meta CDN,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),19476259,19378705,0.5009
+meta_reag,Meta CDN,0.001,policy:2q,TwoQ (published),19476259,19275287,1.0319
+meta_reag,Meta CDN,0.001,policy:s3fifo,S3-FIFO (published),19476259,19246579,1.1793
+meta_reag,Meta CDN,0.001,policy:s3fifo:fifo-size-ratio=0.10,policy:s3fifo:fifo-size-ratio=0.10,19476259,19246579,1.1793
+meta_reag,Meta CDN,0.001,policy:s3fifo:fifo-size-ratio=0.20,policy:s3fifo:fifo-size-ratio=0.20,19476259,19168223,1.5816
+meta_reag,Meta CDN,0.001,policy:s3fifo:fifo-size-ratio=0.30,policy:s3fifo:fifo-size-ratio=0.30,19476259,19137293,1.7404
+meta_reag,Meta CDN,0.001,policy:s3fifo:fifo-size-ratio=0.50,policy:s3fifo:fifo-size-ratio=0.50,19476259,19167792,1.5838
+meta_reag,Meta CDN,0.001,probation=0.1,probation=0.1,19476259,19884208,-2.0946
+meta_reag,Meta CDN,0.001,probation=0.25,probation=0.25,19476259,19665594,-0.9721
+meta_reag,Meta CDN,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",19476259,19665594,-0.9721
+meta_reag,Meta CDN,0.001,probation=0.5,probation=0.5,19476259,19614382,-0.7092
+meta_reag,Meta CDN,0.1,ghost-fp=0.25,ghost-fp 0.25,14660640,14581157,0.5422
+meta_reag,Meta CDN,0.1,ghost-fp=0.5,ghost-fp 0.5,14660640,14541947,0.8096
+meta_reag,Meta CDN,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",14660640,14571819,0.6058
+meta_reag,Meta CDN,0.1,ghost-fp=1.0,ghost-fp=1.0,14660640,14501417,1.0861
+meta_reag,Meta CDN,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",14660640,14577994,0.5637
+meta_reag,Meta CDN,0.1,ghost-fp=2.0,ghost-fp=2.0,14660640,14451228,1.4284
+meta_reag,Meta CDN,0.1,ghost-fp=4.0,ghost-fp=4.0,14660640,14413230,1.6876
+meta_reag,Meta CDN,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),14660640,14575468,0.581
+meta_reag,Meta CDN,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),14660640,14531163,0.8832
+meta_reag,Meta CDN,0.1,policy:2q,TwoQ (published),14660640,14634305,0.1796
+meta_reag,Meta CDN,0.1,policy:s3fifo,S3-FIFO (published),14660640,14445688,1.4662
+meta_reag,Meta CDN,0.1,policy:s3fifo:fifo-size-ratio=0.10,policy:s3fifo:fifo-size-ratio=0.10,14660640,14445688,1.4662
+meta_reag,Meta CDN,0.1,policy:s3fifo:fifo-size-ratio=0.20,policy:s3fifo:fifo-size-ratio=0.20,14660640,14390285,1.8441
+meta_reag,Meta CDN,0.1,policy:s3fifo:fifo-size-ratio=0.30,policy:s3fifo:fifo-size-ratio=0.30,14660640,14364734,2.0184
+meta_reag,Meta CDN,0.1,policy:s3fifo:fifo-size-ratio=0.50,policy:s3fifo:fifo-size-ratio=0.50,14660640,14387248,1.8648
+meta_reag,Meta CDN,0.1,probation=0.1,probation=0.1,14660640,15065932,-2.7645
+meta_reag,Meta CDN,0.1,probation=0.25,probation=0.25,14660640,14788347,-0.8711
+meta_reag,Meta CDN,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",14660640,14788347,-0.8711
+meta_reag,Meta CDN,0.1,probation=0.5,probation=0.5,14660640,14732861,-0.4926
+meta_rnha,Meta CDN,0.001,ghost-fp=0.25,ghost-fp 0.25,63867926,63672228,0.3064
+meta_rnha,Meta CDN,0.001,ghost-fp=0.5,ghost-fp 0.5,63867926,63591065,0.4335
+meta_rnha,Meta CDN,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",63867926,63780505,0.1369
+meta_rnha,Meta CDN,0.001,ghost-fp=1.0,ghost-fp=1.0,63867926,63506075,0.5666
+meta_rnha,Meta CDN,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",63867926,63820310,0.0746
+meta_rnha,Meta CDN,0.001,ghost-fp=2.0,ghost-fp=2.0,63867926,63426907,0.6905
+meta_rnha,Meta CDN,0.001,ghost-fp=4.0,ghost-fp=4.0,63867926,63370129,0.7794
+meta_rnha,Meta CDN,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),63867926,63654008,0.3349
+meta_rnha,Meta CDN,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),63867926,63573998,0.4602
+meta_rnha,Meta CDN,0.001,policy:2q,TwoQ (published),63867926,63336204,0.8325
+meta_rnha,Meta CDN,0.001,policy:s3fifo,S3-FIFO (published),63867926,63389365,0.7493
+meta_rnha,Meta CDN,0.001,probation=0.1,probation=0.1,63867926,64960556,-1.7108
+meta_rnha,Meta CDN,0.001,probation=0.25,probation=0.25,63867926,64277468,-0.6412
+meta_rnha,Meta CDN,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",63867926,64277468,-0.6412
+meta_rnha,Meta CDN,0.001,probation=0.5,probation=0.5,63867926,64111692,-0.3817
+meta_rnha,Meta CDN,0.1,ghost-fp=0.25,ghost-fp 0.25,46140366,45703733,0.9463
+meta_rnha,Meta CDN,0.1,ghost-fp=0.5,ghost-fp 0.5,46140366,45542778,1.2952
+meta_rnha,Meta CDN,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",46140366,45950086,0.4124
+meta_rnha,Meta CDN,0.1,ghost-fp=1.0,ghost-fp=1.0,46140366,45398781,1.6072
+meta_rnha,Meta CDN,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",46140366,46036029,0.2261
+meta_rnha,Meta CDN,0.1,ghost-fp=2.0,ghost-fp=2.0,46140366,45269580,1.8873
+meta_rnha,Meta CDN,0.1,ghost-fp=4.0,ghost-fp=4.0,46140366,45310394,1.7988
+meta_rnha,Meta CDN,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),46140366,45677299,1.0036
+meta_rnha,Meta CDN,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),46140366,45488688,1.4124
+meta_rnha,Meta CDN,0.1,policy:2q,TwoQ (published),46140366,46225561,-0.1846
+meta_rnha,Meta CDN,0.1,policy:s3fifo,S3-FIFO (published),46140366,44846621,2.8039
+meta_rnha,Meta CDN,0.1,probation=0.1,probation=0.1,46140366,47566813,-3.0915
+meta_rnha,Meta CDN,0.1,probation=0.25,probation=0.25,46140366,46739836,-1.2992
+meta_rnha,Meta CDN,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",46140366,46739836,-1.2992
+meta_rnha,Meta CDN,0.1,probation=0.5,probation=0.5,46140366,46771597,-1.3681
+meta_rprn,Meta CDN,0.001,ghost-fp=0.25,ghost-fp 0.25,51520848,51306165,0.4167
+meta_rprn,Meta CDN,0.001,ghost-fp=0.5,ghost-fp 0.5,51520848,51228019,0.5684
+meta_rprn,Meta CDN,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",51520848,51429521,0.1773
+meta_rprn,Meta CDN,0.001,ghost-fp=1.0,ghost-fp=1.0,51520848,51128556,0.7614
+meta_rprn,Meta CDN,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",51520848,51468333,0.1019
+meta_rprn,Meta CDN,0.001,ghost-fp=2.0,ghost-fp=2.0,51520848,51036789,0.9395
+meta_rprn,Meta CDN,0.001,ghost-fp=4.0,ghost-fp=4.0,51520848,50981406,1.047
+meta_rprn,Meta CDN,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),51520848,51300026,0.4286
+meta_rprn,Meta CDN,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),51520848,51212738,0.598
+meta_rprn,Meta CDN,0.001,policy:2q,TwoQ (published),51520848,50960374,1.0879
+meta_rprn,Meta CDN,0.001,policy:s3fifo,S3-FIFO (published),51520848,51002961,1.0052
+meta_rprn,Meta CDN,0.001,probation=0.1,probation=0.1,51520848,52424472,-1.7539
+meta_rprn,Meta CDN,0.001,probation=0.25,probation=0.25,51520848,51906974,-0.7495
+meta_rprn,Meta CDN,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",51520848,51906974,-0.7495
+meta_rprn,Meta CDN,0.001,probation=0.5,probation=0.5,51520848,51906717,-0.749
+meta_rprn,Meta CDN,0.1,ghost-fp=0.25,ghost-fp 0.25,37886352,37468187,1.1037
+meta_rprn,Meta CDN,0.1,ghost-fp=0.5,ghost-fp 0.5,37886352,37262257,1.6473
+meta_rprn,Meta CDN,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",37886352,37450457,1.1505
+meta_rprn,Meta CDN,0.1,ghost-fp=1.0,ghost-fp=1.0,37886352,37095336,2.0879
+meta_rprn,Meta CDN,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",37886352,37529545,0.9418
+meta_rprn,Meta CDN,0.1,ghost-fp=2.0,ghost-fp=2.0,37886352,36999880,2.3398
+meta_rprn,Meta CDN,0.1,ghost-fp=4.0,ghost-fp=4.0,37886352,36984872,2.3794
+meta_rprn,Meta CDN,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),37886352,37451012,1.1491
+meta_rprn,Meta CDN,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),37886352,37206015,1.7957
+meta_rprn,Meta CDN,0.1,policy:2q,TwoQ (published),37886352,37869441,0.0446
+meta_rprn,Meta CDN,0.1,policy:s3fifo,S3-FIFO (published),37886352,37010087,2.3129
+meta_rprn,Meta CDN,0.1,probation=0.1,probation=0.1,37886352,38848755,-2.5402
+meta_rprn,Meta CDN,0.1,probation=0.25,probation=0.25,37886352,38255820,-0.9752
+meta_rprn,Meta CDN,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",37886352,38255820,-0.9752
+meta_rprn,Meta CDN,0.1,probation=0.5,probation=0.5,37886352,38214214,-0.8654
+twitter_cluster10,Twitter,0.001,ghost-fp=0.25,ghost-fp 0.25,69620095,69564352,0.0801
+twitter_cluster10,Twitter,0.001,ghost-fp=0.5,ghost-fp 0.5,69620095,69564352,0.0801
+twitter_cluster10,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",69620095,69565133,0.0789
+twitter_cluster10,Twitter,0.001,ghost-fp=1.0,ghost-fp=1.0,69620095,69564360,0.0801
+twitter_cluster10,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",69620095,69566352,0.0772
+twitter_cluster10,Twitter,0.001,ghost-fp=2.0,ghost-fp=2.0,69620095,69564360,0.0801
+twitter_cluster10,Twitter,0.001,ghost-fp=4.0,ghost-fp=4.0,69620095,69564375,0.08
+twitter_cluster10,Twitter,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),69620095,69564352,0.0801
+twitter_cluster10,Twitter,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),69620095,69564352,0.0801
+twitter_cluster10,Twitter,0.001,policy:2q,TwoQ (published),69620095,69561281,0.0845
+twitter_cluster10,Twitter,0.001,policy:s3fifo,S3-FIFO (published),69620095,69561290,0.0845
+twitter_cluster10,Twitter,0.001,probation=0.1,probation=0.1,69620095,69561281,0.0845
+twitter_cluster10,Twitter,0.001,probation=0.25,probation=0.25,69620095,69561282,0.0845
+twitter_cluster10,Twitter,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",69620095,69561282,0.0845
+twitter_cluster10,Twitter,0.001,probation=0.5,probation=0.5,69620095,69561283,0.0845
+twitter_cluster10,Twitter,0.1,ghost-fp=0.25,ghost-fp 0.25,69561312,69561302,0.0
+twitter_cluster10,Twitter,0.1,ghost-fp=0.5,ghost-fp 0.5,69561312,69561307,0.0
+twitter_cluster10,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",69561312,69561300,0.0
+twitter_cluster10,Twitter,0.1,ghost-fp=1.0,ghost-fp=1.0,69561312,69561303,0.0
+twitter_cluster10,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",69561312,69561307,0.0
+twitter_cluster10,Twitter,0.1,ghost-fp=2.0,ghost-fp=2.0,69561312,69561310,0.0
+twitter_cluster10,Twitter,0.1,ghost-fp=4.0,ghost-fp=4.0,69561312,69561296,0.0
+twitter_cluster10,Twitter,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),69561312,69561308,0.0
+twitter_cluster10,Twitter,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),69561312,69561308,0.0
+twitter_cluster10,Twitter,0.1,policy:2q,TwoQ (published),69561312,69561281,0.0
+twitter_cluster10,Twitter,0.1,policy:s3fifo,S3-FIFO (published),69561312,69561281,0.0
+twitter_cluster10,Twitter,0.1,probation=0.1,probation=0.1,69561312,69561281,0.0
+twitter_cluster10,Twitter,0.1,probation=0.25,probation=0.25,69561312,69561281,0.0
+twitter_cluster10,Twitter,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",69561312,69561281,0.0
+twitter_cluster10,Twitter,0.1,probation=0.5,probation=0.5,69561312,69561281,0.0
+twitter_cluster26,Twitter,0.001,ghost-fp=0.25,ghost-fp 0.25,15866095,15682006,1.1603
+twitter_cluster26,Twitter,0.001,ghost-fp=0.5,ghost-fp 0.5,15866095,15666447,1.2583
+twitter_cluster26,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",15866095,15655043,1.3302
+twitter_cluster26,Twitter,0.001,ghost-fp=1.0,ghost-fp=1.0,15866095,15652449,1.3466
+twitter_cluster26,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",15866095,15637135,1.4431
+twitter_cluster26,Twitter,0.001,ghost-fp=2.0,ghost-fp=2.0,15866095,15634510,1.4596
+twitter_cluster26,Twitter,0.001,ghost-fp=4.0,ghost-fp=4.0,15866095,15625944,1.5136
+twitter_cluster26,Twitter,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),15866095,15662601,1.2826
+twitter_cluster26,Twitter,0.001,policy:2q,TwoQ (published),15866095,24704071,-55.7035
+twitter_cluster26,Twitter,0.001,policy:s3fifo,S3-FIFO (published),15866095,23075736,-45.4406
+twitter_cluster26,Twitter,0.001,probation=0.1,probation=0.1,15866095,15111624,4.7552
+twitter_cluster26,Twitter,0.001,probation=0.25,probation=0.25,15866095,16030500,-1.0362
+twitter_cluster26,Twitter,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",15866095,16030500,-1.0362
+twitter_cluster26,Twitter,0.001,probation=0.5,probation=0.5,15866095,36488640,-129.9787
+twitter_cluster26,Twitter,0.1,ghost-fp=0.25,ghost-fp 0.25,12240489,12240154,0.0027
+twitter_cluster26,Twitter,0.1,ghost-fp=0.5,ghost-fp 0.5,12240489,12240181,0.0025
+twitter_cluster26,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",12240489,12240243,0.002
+twitter_cluster26,Twitter,0.1,ghost-fp=1.0,ghost-fp=1.0,12240489,12240154,0.0027
+twitter_cluster26,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",12240489,12240263,0.0018
+twitter_cluster26,Twitter,0.1,ghost-fp=2.0,ghost-fp=2.0,12240489,12240157,0.0027
+twitter_cluster26,Twitter,0.1,ghost-fp=4.0,ghost-fp=4.0,12240489,12240201,0.0024
+twitter_cluster26,Twitter,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),12240489,12240179,0.0025
+twitter_cluster26,Twitter,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),12240489,12240179,0.0025
+twitter_cluster26,Twitter,0.1,policy:2q,TwoQ (published),12240489,12242494,-0.0164
+twitter_cluster26,Twitter,0.1,policy:s3fifo,S3-FIFO (published),12240489,12240968,-0.0039
+twitter_cluster26,Twitter,0.1,probation=0.1,probation=0.1,12240489,12237759,0.0223
+twitter_cluster26,Twitter,0.1,probation=0.25,probation=0.25,12240489,12237759,0.0223
+twitter_cluster26,Twitter,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",12240489,12237759,0.0223
+twitter_cluster26,Twitter,0.1,probation=0.5,probation=0.5,12240489,12237759,0.0223
+twitter_cluster45,Twitter,0.001,ghost-fp=0.25,ghost-fp 0.25,112709984,112431724,0.2469
+twitter_cluster45,Twitter,0.001,ghost-fp=0.5,ghost-fp 0.5,112709984,112248668,0.4093
+twitter_cluster45,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",112709984,112390964,0.283
+twitter_cluster45,Twitter,0.001,ghost-fp=1.0,ghost-fp=1.0,112709984,112052869,0.583
+twitter_cluster45,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",112709984,112276190,0.3849
+twitter_cluster45,Twitter,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),112709984,112478774,0.2051
+twitter_cluster45,Twitter,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),112709984,112259540,0.3996
+twitter_cluster45,Twitter,0.001,policy:2q,TwoQ (published),112709984,108090737,4.0983
+twitter_cluster45,Twitter,0.001,policy:s3fifo,S3-FIFO (published),112709984,107429383,4.6851
+twitter_cluster45,Twitter,0.001,probation=0.1,probation=0.1,112709984,114148601,-1.2764
+twitter_cluster45,Twitter,0.001,probation=0.25,probation=0.25,112709984,113984492,-1.1308
+twitter_cluster45,Twitter,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",112709984,113984492,-1.1308
+twitter_cluster45,Twitter,0.001,probation=0.5,probation=0.5,112709984,115099687,-2.1202
+twitter_cluster45,Twitter,0.1,ghost-fp=0.25,ghost-fp 0.25,83938548,83819003,0.1424
+twitter_cluster45,Twitter,0.1,ghost-fp=0.5,ghost-fp 0.5,83938548,83772102,0.1983
+twitter_cluster45,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",83938548,83800224,0.1648
+twitter_cluster45,Twitter,0.1,ghost-fp=1.0,ghost-fp=1.0,83938548,83763995,0.208
+twitter_cluster45,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",83938548,83820187,0.141
+twitter_cluster45,Twitter,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),83938548,83805458,0.1586
+twitter_cluster45,Twitter,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),83938548,83746013,0.2294
+twitter_cluster45,Twitter,0.1,policy:2q,TwoQ (published),83938548,83834488,0.124
+twitter_cluster45,Twitter,0.1,policy:s3fifo,S3-FIFO (published),83938548,81286795,3.1592
+twitter_cluster45,Twitter,0.1,probation=0.1,probation=0.1,83938548,84781838,-1.0047
+twitter_cluster45,Twitter,0.1,probation=0.25,probation=0.25,83938548,84816113,-1.0455
+twitter_cluster45,Twitter,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",83938548,84816113,-1.0455
+twitter_cluster45,Twitter,0.1,probation=0.5,probation=0.5,83938548,85453572,-1.8049
+twitter_cluster50,Twitter,0.001,ghost-fp=0.25,ghost-fp 0.25,123045193,102391063,16.7858
+twitter_cluster50,Twitter,0.001,ghost-fp=0.5,ghost-fp 0.5,123045193,102312624,16.8496
+twitter_cluster50,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",123045193,104495084,15.0759
+twitter_cluster50,Twitter,0.001,ghost-fp=1.0,ghost-fp=1.0,123045193,102258401,16.8936
+twitter_cluster50,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",123045193,106669791,13.3084
+twitter_cluster50,Twitter,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),123045193,102284568,16.8724
+twitter_cluster50,Twitter,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),123045193,102262477,16.8903
+twitter_cluster50,Twitter,0.001,policy:2q,TwoQ (published),123045193,99002108,19.54
+twitter_cluster50,Twitter,0.001,policy:s3fifo,S3-FIFO (published),123045193,98485233,19.9601
+twitter_cluster50,Twitter,0.001,probation=0.1,probation=0.1,123045193,100543313,18.2875
+twitter_cluster50,Twitter,0.001,probation=0.25,probation=0.25,123045193,100545255,18.2859
+twitter_cluster50,Twitter,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",123045193,100545255,18.2859
+twitter_cluster50,Twitter,0.001,probation=0.5,probation=0.5,123045193,100564618,18.2702
+twitter_cluster50,Twitter,0.1,ghost-fp=0.25,ghost-fp 0.25,26350605,25809698,2.0527
+twitter_cluster50,Twitter,0.1,ghost-fp=0.5,ghost-fp 0.5,26350605,25737163,2.328
+twitter_cluster50,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",26350605,25750084,2.279
+twitter_cluster50,Twitter,0.1,ghost-fp=1.0,ghost-fp=1.0,26350605,25691413,2.5016
+twitter_cluster50,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",26350605,25720120,2.3927
+twitter_cluster50,Twitter,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),26350605,25776894,2.1772
+twitter_cluster50,Twitter,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),26350605,25665743,2.599
+twitter_cluster50,Twitter,0.1,policy:2q,TwoQ (published),26350605,26574845,-0.851
+twitter_cluster50,Twitter,0.1,policy:s3fifo,S3-FIFO (published),26350605,26075924,1.0424
+twitter_cluster50,Twitter,0.1,probation=0.1,probation=0.1,26350605,26001681,1.3242
+twitter_cluster50,Twitter,0.1,probation=0.25,probation=0.25,26350605,27199465,-3.2214
+twitter_cluster50,Twitter,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",26350605,27199465,-3.2214
+twitter_cluster50,Twitter,0.1,probation=0.5,probation=0.5,26350605,32492696,-23.3091
+twitter_cluster53,Twitter,0.001,ghost-fp=0.25,ghost-fp 0.25,93413547,91202251,2.3672
+twitter_cluster53,Twitter,0.001,ghost-fp=0.5,ghost-fp 0.5,93413547,89828522,3.8378
+twitter_cluster53,Twitter,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",93413547,89826562,3.8399
+twitter_cluster53,Twitter,0.001,ghost-fp=1.0,ghost-fp=1.0,93413547,90418870,3.2058
+twitter_cluster53,Twitter,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",93413547,90423597,3.2008
+twitter_cluster53,Twitter,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),93413547,93223567,0.2034
+twitter_cluster53,Twitter,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),93413547,91649086,1.8889
+twitter_cluster53,Twitter,0.001,policy:2q,TwoQ (published),93413547,88801899,4.9368
+twitter_cluster53,Twitter,0.001,policy:s3fifo,S3-FIFO (published),93413547,85202767,8.7897
+twitter_cluster53,Twitter,0.001,probation=0.1,probation=0.1,93413547,98001202,-4.9111
+twitter_cluster53,Twitter,0.001,probation=0.25,probation=0.25,93413547,101782768,-8.9593
+twitter_cluster53,Twitter,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",93413547,101782768,-8.9593
+twitter_cluster53,Twitter,0.001,probation=0.5,probation=0.5,93413547,108973161,-16.6567
+twitter_cluster53,Twitter,0.1,ghost-fp=0.25,ghost-fp 0.25,13669550,13611455,0.425
+twitter_cluster53,Twitter,0.1,ghost-fp=0.5,ghost-fp 0.5,13669550,13604219,0.4779
+twitter_cluster53,Twitter,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",13669550,13606182,0.4636
+twitter_cluster53,Twitter,0.1,ghost-fp=1.0,ghost-fp=1.0,13669550,13633160,0.2662
+twitter_cluster53,Twitter,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",13669550,13637543,0.2341
+twitter_cluster53,Twitter,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),13669550,13600720,0.5035
+twitter_cluster53,Twitter,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),13669550,13576994,0.6771
+twitter_cluster53,Twitter,0.1,policy:2q,TwoQ (published),13669550,13759103,-0.6551
+twitter_cluster53,Twitter,0.1,policy:s3fifo,S3-FIFO (published),13669550,12901939,5.6155
+twitter_cluster53,Twitter,0.1,probation=0.1,probation=0.1,13669550,13992428,-2.362
+twitter_cluster53,Twitter,0.1,probation=0.25,probation=0.25,13669550,14048838,-2.7747
+twitter_cluster53,Twitter,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",13669550,14048838,-2.7747
+twitter_cluster53,Twitter,0.1,probation=0.5,probation=0.5,13669550,15175153,-11.0143
+wiki_2019t,Wiki,0.001,ghost-fp=0.25,ghost-fp 0.25,149403083,149008216,0.2643
+wiki_2019t,Wiki,0.001,ghost-fp=0.5,ghost-fp 0.5,149403083,149087276,0.2114
+wiki_2019t,Wiki,0.001,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",149403083,149236589,0.1114
+wiki_2019t,Wiki,0.001,ghost-fp=1.0,ghost-fp=1.0,149403083,149411191,-0.0054
+wiki_2019t,Wiki,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",149403083,149340837,0.0417
+wiki_2019t,Wiki,0.001,ghost-fp=2.0,ghost-fp=2.0,149403083,150108983,-0.4725
+wiki_2019t,Wiki,0.001,ghost-fp=4.0,ghost-fp=4.0,149403083,151388597,-1.329
+wiki_2019t,Wiki,0.001,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),149403083,149110483,0.1958
+wiki_2019t,Wiki,0.001,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),149403083,149284003,0.0797
+wiki_2019t,Wiki,0.001,policy:2q,TwoQ (published),149403083,150105613,-0.4702
+wiki_2019t,Wiki,0.001,policy:s3fifo,S3-FIFO (published),149403083,147319724,1.3945
+wiki_2019t,Wiki,0.001,policy:s3fifo:fifo-size-ratio=0.10,policy:s3fifo:fifo-size-ratio=0.10,149403083,147319724,1.3945
+wiki_2019t,Wiki,0.001,policy:s3fifo:fifo-size-ratio=0.20,policy:s3fifo:fifo-size-ratio=0.20,149403083,147958175,0.9671
+wiki_2019t,Wiki,0.001,policy:s3fifo:fifo-size-ratio=0.30,policy:s3fifo:fifo-size-ratio=0.30,149403083,149057334,0.2314
+wiki_2019t,Wiki,0.001,policy:s3fifo:fifo-size-ratio=0.50,policy:s3fifo:fifo-size-ratio=0.50,149403083,152352147,-1.9739
+wiki_2019t,Wiki,0.001,probation=0.1,probation=0.1,149403083,150872080,-0.9832
+wiki_2019t,Wiki,0.001,probation=0.25,probation=0.25,149403083,151907455,-1.6763
+wiki_2019t,Wiki,0.001,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",149403083,151907455,-1.6763
+wiki_2019t,Wiki,0.001,probation=0.5,probation=0.5,149403083,155652838,-4.1831
+wiki_2019t,Wiki,0.1,ghost-fp=0.25,ghost-fp 0.25,38736427,38113590,1.6079
+wiki_2019t,Wiki,0.1,ghost-fp=0.5,ghost-fp 0.5,38736427,38106881,1.6252
+wiki_2019t,Wiki,0.1,"ghost-fp=0.5,ghost-adapt=0.25:1.0","ghost-fp=0.5,ghost-adapt=0.25:1.0",38736427,38181297,1.4331
+wiki_2019t,Wiki,0.1,ghost-fp=1.0,ghost-fp=1.0,38736427,38396869,0.8766
+wiki_2019t,Wiki,0.1,"ghost-fp=1.0,ghost-adapt=0.1:2.0","ghost-fp=1.0,ghost-adapt=0.1:2.0",38736427,38486318,0.6457
+wiki_2019t,Wiki,0.1,ghost-fp=2.0,ghost-fp=2.0,38736427,39035424,-0.7719
+wiki_2019t,Wiki,0.1,ghost-fp=4.0,ghost-fp=4.0,38736427,39818088,-2.7924
+wiki_2019t,Wiki,0.1,ghost-ratio=0.25,SIEVE-G 0.25 (exact IDs),38736427,38036275,1.8075
+wiki_2019t,Wiki,0.1,ghost-ratio=0.5,SIEVE-G 0.5 (exact IDs),38736427,38005004,1.8882
+wiki_2019t,Wiki,0.1,policy:2q,TwoQ (published),38736427,40466354,-4.4659
+wiki_2019t,Wiki,0.1,policy:s3fifo,S3-FIFO (published),38736427,37887252,2.1922
+wiki_2019t,Wiki,0.1,probation=0.1,probation=0.1,38736427,39377309,-1.6545
+wiki_2019t,Wiki,0.1,probation=0.25,probation=0.25,38736427,40048661,-3.3876
+wiki_2019t,Wiki,0.1,"probation=0.25,ghost-fp=0.5","probation=0.25,ghost-fp=0.5",38736427,40048661,-3.3876
+wiki_2019t,Wiki,0.1,probation=0.5,probation=0.5,38736427,44365642,-14.5321

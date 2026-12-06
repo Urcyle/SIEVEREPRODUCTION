@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON1>/traces/metaKV/202401_kv_traces_all_sort.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "53570024",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 53570024,
+    "n_miss": 55257502,
+    "n_miss_byte": 55257502,
+    "n_req": 1191241025,
+    "n_req_byte": 1191241025,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.04638650016271896,
+  "run_id": "5b14c5706835644f",
+  "spec": {
+    "beyond_paper": true,
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 53570024,
+    "eviction_params": null,
+    "family": "Meta KV",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "metakv_202401"
+  },
+  "started_utc": "2026-12-05T20:17:34+00:00",
+  "status": "complete",
+  "trace_sha256": "76abde63ffcacb64bac6bdf3cd3d09e36aa60f7b200c69ac17f6a6bdc6b426ae",
+  "wall_seconds": 494.2
+}

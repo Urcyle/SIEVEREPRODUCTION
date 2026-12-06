@@ -1,0 +1,22 @@
+[32m[INFO]  12-06-2026 00:45:33 cli_parser.c:545  (tid=140557533050176): trace path: <scratch>/traces/fiu_ikki-110108-112108.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath fiu_ikki-110108-112108.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=0.25, ignore object size
+[0m[32m[INFO]  12-06-2026 00:45:33    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 24.00 hour: 619777 requests, miss ratio 0.8241, interval miss ratio 0.8241
+[0m[32m[INFO]  12-06-2026 00:45:33    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 48.00 hour: 887546 requests, miss ratio 0.8280, interval miss ratio 0.8372
+[0m[32m[INFO]  12-06-2026 00:45:33    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 72.01 hour: 1269052 requests, miss ratio 0.8019, interval miss ratio 0.7413
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 96.01 hour: 1540100 requests, miss ratio 0.7993, interval miss ratio 0.7868
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 120.01 hour: 1740753 requests, miss ratio 0.7854, interval miss ratio 0.6788
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 144.01 hour: 1850602 requests, miss ratio 0.7785, interval miss ratio 0.6697
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 168.01 hour: 1984740 requests, miss ratio 0.7756, interval miss ratio 0.7359
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 192.01 hour: 2488812 requests, miss ratio 0.7913, interval miss ratio 0.8531
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 216.01 hour: 2899358 requests, miss ratio 0.7798, interval miss ratio 0.7097
+[0m[32m[INFO]  12-06-2026 00:45:34    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 240.02 hour: 3260156 requests, miss ratio 0.7928, interval miss ratio 0.8973
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 264.02 hour: 3630947 requests, miss ratio 0.7950, interval miss ratio 0.8141
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 288.02 hour: 3777482 requests, miss ratio 0.7911, interval miss ratio 0.6966
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 312.02 hour: 4355288 requests, miss ratio 0.7805, interval miss ratio 0.7106
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 336.02 hour: 4692022 requests, miss ratio 0.7787, interval miss ratio 0.7553
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 360.02 hour: 4730511 requests, miss ratio 0.7772, interval miss ratio 0.6020
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 384.03 hour: 4889289 requests, miss ratio 0.7743, interval miss ratio 0.6866
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 408.03 hour: 5107343 requests, miss ratio 0.7749, interval miss ratio 0.7878
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 432.03 hour: 5187747 requests, miss ratio 0.7758, interval miss ratio 0.8342
+[0m[32m[INFO]  12-06-2026 00:45:35    sim.c:54   (tid=140557533050176): fiu_ikki-110108-112108.oracleGeneral.zst Sieve 456.07 hour: 5223262 requests, miss ratio 0.7744, interval miss ratio 0.5710
+[0m<scratch>/traces/fiu_ikki-110108-112108.oracleGeneral.zst Sieve cache size      948,          5256676 req, miss ratio 0.7730, throughput 2.02 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=948 n_req=5256676 n_miss=4063234 n_req_byte=5256676 n_miss_byte=4063234

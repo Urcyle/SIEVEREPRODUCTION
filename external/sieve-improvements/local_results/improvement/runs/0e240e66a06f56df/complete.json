@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON1>/traces/consistency/msr_proj_4.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "6465",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 6465,
+    "n_miss": 6357067,
+    "n_miss_byte": 6357067,
+    "n_req": 6465639,
+    "n_req_byte": 6465639,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.9832078468964939,
+  "run_id": "0e240e66a06f56df",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 6465,
+    "consistency": true,
+    "eviction_params": null,
+    "family": "MSR",
+    "fraction": "0.001",
+    "study": "improvement",
+    "trace": "msr_proj_4"
+  },
+  "started_utc": "2026-12-06T06:38:22+00:00",
+  "status": "complete",
+  "trace_sha256": "0fd3f5ed6a629424360892fc0c99feb7cd25d539ace510ed44d55db45f6dd36d",
+  "wall_seconds": 2.1
+}

@@ -1,0 +1,11 @@
+[32m[INFO]  12-05-2026 23:28:59 cli_parser.c:545  (tid=139930889430336): trace path: <KINGSTON1>/traces/consistency/fiu_casa-110108-112108.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath fiu_casa-110108-112108.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=0.5, ignore object size
+[0m[32m[INFO]  12-05-2026 23:29:00    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 24.01 hour: 972715 requests, miss ratio 0.1986, interval miss ratio 0.1986
+[0m[32m[INFO]  12-05-2026 23:29:00    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 48.01 hour: 2033712 requests, miss ratio 0.1851, interval miss ratio 0.1727
+[0m[32m[INFO]  12-05-2026 23:29:00    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 72.01 hour: 3166015 requests, miss ratio 0.1983, interval miss ratio 0.2220
+[0m[32m[INFO]  12-05-2026 23:29:00    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 96.01 hour: 4424110 requests, miss ratio 0.2084, interval miss ratio 0.2338
+[0m[32m[INFO]  12-05-2026 23:29:00    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 120.01 hour: 5547943 requests, miss ratio 0.1980, interval miss ratio 0.1570
+[0m[32m[INFO]  12-05-2026 23:29:01    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 144.01 hour: 6819192 requests, miss ratio 0.2003, interval miss ratio 0.2106
+[0m[32m[INFO]  12-05-2026 23:29:01    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 168.01 hour: 7960222 requests, miss ratio 0.1969, interval miss ratio 0.1767
+[0m[32m[INFO]  12-05-2026 23:29:01    sim.c:54   (tid=139930889430336): fiu_casa-110108-112108.oracleGeneral.zst Sieve 192.01 hour: 7974406 requests, miss ratio 0.1968, interval miss ratio 0.1299
+[0m<KINGSTON1>/traces/consistency/fiu_casa-110108-112108.oracleGeneral.zst Sieve cache size     9KiB,          8973201 req, miss ratio 0.2042, throughput 5.78 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=8972 n_req=8973201 n_miss=1832603 n_req_byte=8973201 n_miss_byte=1832603

@@ -1,0 +1,4 @@
+Error while reading block header 
+Error while parsing "/mnt/EXTERNAL_USB/sieve-archive/traces/twitter_sample100/cluster29.oracleGeneral.sample10.zst" 
+Frames  Skips  Compressed  Uncompressed  Ratio  Check  Filename
+     0      0    4.05 GiB      15.6 GiB  3.859   None  /mnt/EXTERNAL_USB/sieve-archive/traces/twitter_sample100/cluster29.oracleGeneral.sample10.zst

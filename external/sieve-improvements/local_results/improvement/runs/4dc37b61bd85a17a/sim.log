@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 05:20:49 cli_parser.c:545  (tid=140655388783936): trace path: data/metaCDN/meta_rprn.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rprn.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-ratio=0.25, ignore object size
+[0m[32m[INFO]  12-04-2026 05:20:56    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 24.00 hour: 10156236 requests, miss ratio 0.5972, interval miss ratio 0.5972
+[0m[32m[INFO]  12-04-2026 05:21:04    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 48.00 hour: 20712032 requests, miss ratio 0.5974, interval miss ratio 0.5977
+[0m[32m[INFO]  12-04-2026 05:21:12    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 72.00 hour: 31391933 requests, miss ratio 0.5940, interval miss ratio 0.5873
+[0m[32m[INFO]  12-04-2026 05:21:20    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 96.00 hour: 42163512 requests, miss ratio 0.5947, interval miss ratio 0.5967
+[0m[32m[INFO]  12-04-2026 05:21:28    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 120.00 hour: 53379236 requests, miss ratio 0.5939, interval miss ratio 0.5910
+[0m[32m[INFO]  12-04-2026 05:21:36    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 144.00 hour: 64886990 requests, miss ratio 0.5885, interval miss ratio 0.5632
+[0m[32m[INFO]  12-04-2026 05:21:44    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 168.00 hour: 76352803 requests, miss ratio 0.5844, interval miss ratio 0.5611
+[0m[32m[INFO]  12-04-2026 05:21:53    sim.c:54   (tid=140655388783936): meta_rprn.oracleGeneral.zst Sieve 192.00 hour: 88464372 requests, miss ratio 0.5799, interval miss ratio 0.5515
+[0mdata/metaCDN/meta_rprn.oracleGeneral.zst Sieve cache size    28KiB,         88470732 req, miss ratio 0.5799, throughput 1.38 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=29030 n_req=88470732 n_miss=51300026 n_req_byte=88470732 n_miss_byte=51300026

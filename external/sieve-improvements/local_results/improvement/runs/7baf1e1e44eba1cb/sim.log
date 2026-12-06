@@ -1,0 +1,11 @@
+[32m[INFO]  12-05-2026 06:33:26 cli_parser.c:545  (tid=140438704604480): trace path: data/tencent/tencent_photo2.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath tencent_photo2.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=1.0, ignore object size
+[0m[32m[INFO]  12-05-2026 06:35:59    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 24.00 hour: 319369008 requests, miss ratio 0.6351, interval miss ratio 0.6351
+[0m[32m[INFO]  12-05-2026 06:38:30    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 48.00 hour: 640865466 requests, miss ratio 0.6388, interval miss ratio 0.6425
+[0m[32m[INFO]  12-05-2026 06:40:27    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 72.00 hour: 949809456 requests, miss ratio 0.6454, interval miss ratio 0.6590
+[0m[32m[INFO]  12-05-2026 06:42:32    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 96.00 hour: 1273671959 requests, miss ratio 0.6470, interval miss ratio 0.6517
+[0m[32m[INFO]  12-05-2026 06:44:33    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 120.00 hour: 1567663559 requests, miss ratio 0.6472, interval miss ratio 0.6479
+[0m[32m[INFO]  12-05-2026 06:46:55    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 144.00 hour: 1899700263 requests, miss ratio 0.6478, interval miss ratio 0.6509
+[0m[32m[INFO]  12-05-2026 06:48:59    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 168.00 hour: 2191660596 requests, miss ratio 0.6509, interval miss ratio 0.6707
+[0m[32m[INFO]  12-05-2026 06:51:37    sim.c:54   (tid=140438704604480): tencent_photo2.oracleGeneral.zst Sieve 192.00 hour: 2568881257 requests, miss ratio 0.6573, interval miss ratio 0.6945
+[0mdata/tencent/tencent_photo2.oracleGeneral.zst Sieve cache size   497KiB,       2731876301 req, miss ratio 0.6594, throughput 2.36 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=508614 n_req=2731876301 n_miss=1801290645 n_req_byte=2731876301 n_miss_byte=1801290645

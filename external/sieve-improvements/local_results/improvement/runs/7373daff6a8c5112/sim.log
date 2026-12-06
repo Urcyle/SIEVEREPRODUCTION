@@ -1,0 +1,8 @@
+[32m[INFO]  12-05-2026 12:51:07 cli_parser.c:545  (tid=140072754033984): trace path: <KINGSTON1>/traces/metaKV/202401_kv_traces_all_sort.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath 202401_kv_traces_all_sort.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-05-2026 12:52:09    sim.c:54   (tid=140072754033984): 202401_kv_traces_all_sort.oracleGeneral.zst Sieve 24.00 hour: 238796792 requests, miss ratio 0.1391, interval miss ratio 0.1391
+[0m[32m[INFO]  12-05-2026 12:53:09    sim.c:54   (tid=140072754033984): 202401_kv_traces_all_sort.oracleGeneral.zst Sieve 48.00 hour: 474759276 requests, miss ratio 0.1402, interval miss ratio 0.1413
+[0m[32m[INFO]  12-05-2026 12:54:10    sim.c:54   (tid=140072754033984): 202401_kv_traces_all_sort.oracleGeneral.zst Sieve 72.00 hour: 709884928 requests, miss ratio 0.1406, interval miss ratio 0.1414
+[0m[32m[INFO]  12-05-2026 12:55:13    sim.c:54   (tid=140072754033984): 202401_kv_traces_all_sort.oracleGeneral.zst Sieve 96.00 hour: 949822025 requests, miss ratio 0.1403, interval miss ratio 0.1395
+[0m[32m[INFO]  12-05-2026 12:56:14    sim.c:54   (tid=140072754033984): 202401_kv_traces_all_sort.oracleGeneral.zst Sieve 120.00 hour: 1191144716 requests, miss ratio 0.1399, interval miss ratio 0.1385
+[0m<KINGSTON1>/traces/metaKV/202401_kv_traces_all_sort.oracleGeneral.zst Sieve cache size   523KiB,       1191241025 req, miss ratio 0.1400, throughput 3.87 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=535700 n_req=1191241025 n_miss=166716191 n_req_byte=1191241025 n_miss_byte=166716191

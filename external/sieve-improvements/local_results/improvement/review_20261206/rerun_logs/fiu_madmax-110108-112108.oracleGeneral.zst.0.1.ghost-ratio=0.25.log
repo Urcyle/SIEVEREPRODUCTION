@@ -1,0 +1,22 @@
+[32m[INFO]  12-06-2026 00:45:52 cli_parser.c:545  (tid=140561396499776): trace path: <scratch>/traces/fiu_madmax-110108-112108.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath fiu_madmax-110108-112108.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-ratio=0.25, ignore object size
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 24.01 hour: 96447 requests, miss ratio 0.8606, interval miss ratio 0.8606
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 48.01 hour: 99087 requests, miss ratio 0.8593, interval miss ratio 0.8095
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 72.01 hour: 155612 requests, miss ratio 0.8539, interval miss ratio 0.8445
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 96.01 hour: 182744 requests, miss ratio 0.8545, interval miss ratio 0.8577
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 120.01 hour: 238127 requests, miss ratio 0.8495, interval miss ratio 0.8331
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 144.01 hour: 313757 requests, miss ratio 0.8621, interval miss ratio 0.9016
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 168.01 hour: 403270 requests, miss ratio 0.8687, interval miss ratio 0.8919
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 192.01 hour: 459536 requests, miss ratio 0.8666, interval miss ratio 0.8520
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 216.06 hour: 539381 requests, miss ratio 0.8697, interval miss ratio 0.8870
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 240.06 hour: 605067 requests, miss ratio 0.8668, interval miss ratio 0.8432
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 264.06 hour: 657059 requests, miss ratio 0.8638, interval miss ratio 0.8290
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 288.07 hour: 691808 requests, miss ratio 0.8588, interval miss ratio 0.7641
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 312.14 hour: 713597 requests, miss ratio 0.8552, interval miss ratio 0.7429
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 336.14 hour: 761508 requests, miss ratio 0.8359, interval miss ratio 0.5479
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 360.15 hour: 784872 requests, miss ratio 0.8336, interval miss ratio 0.7566
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 384.15 hour: 808270 requests, miss ratio 0.8309, interval miss ratio 0.7433
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 408.16 hour: 830851 requests, miss ratio 0.8288, interval miss ratio 0.7509
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 432.16 hour: 865461 requests, miss ratio 0.8284, interval miss ratio 0.8206
+[0m[32m[INFO]  12-06-2026 00:45:53    sim.c:54   (tid=140561396499776): fiu_madmax-110108-112108.oracleGeneral.zst Sieve 456.17 hour: 892148 requests, miss ratio 0.8278, interval miss ratio 0.8062
+[0m<scratch>/traces/fiu_madmax-110108-112108.oracleGeneral.zst Sieve cache size     7KiB,           918010 req, miss ratio 0.8269, throughput 1.19 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=6996 n_req=918010 n_miss=759114 n_req_byte=918010 n_miss_byte=759114

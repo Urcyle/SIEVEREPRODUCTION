@@ -1,0 +1,84 @@
+trace,family,capacity,fifo,lru,sieve,best_online,best_online_policy,sieve_minus_best,sieve_relative_to_best,online_policies,paper_eleven_complete,sieve_rank_of,sieve_beats_fifo_reduction,belady_prefix,sieve_prefix_vs_offline_pct,prefix_requests,degenerate_cache,source
+meta_reag,Meta CDN,0.001,0.442171,0.435366,0.426893,0.422488,TwoQ,+0.004405,+1.04,12,1,4,0.034553,0.383061,+15.20,20000000,0,online_baselines_public_extension/public_twelve_subset.csv
+meta_reag,Meta CDN,0.1,0.333706,0.326088,0.321341,0.318734,CACHEUS,+0.002607,+0.82,12,1,4,0.037055,0.306883,+10.35,20000000,0,online_baselines_public_extension/public_twelve_subset.csv
+meta_rnha,Meta CDN,0.001,0.673594,0.669117,0.660607,0.655107,TwoQ,+0.005500,+0.84,12,1,4,0.019281,0.563729,+13.78,20000000,0,online_baselines_public_extension/public_twelve_subset.csv
+meta_rnha,Meta CDN,0.1,0.507529,0.493183,0.477245,0.477794,ARC,-0.000549,-0.11,12,1,1,0.059670,0.461701,+5.81,20000000,0,online_baselines_public_extension/public_twelve_subset.csv
+meta_rprn,Meta CDN,0.001,0.602765,0.595827,0.582349,0.576014,TwoQ,+0.006335,+1.10,12,1,4,0.033870,0.528024,+13.73,20000000,0,online_baselines_public_extension/public_twelve_subset.csv
+meta_rprn,Meta CDN,0.1,0.451610,0.439993,0.428236,0.425544,ARC,+0.002692,+0.63,12,1,3,0.051758,0.428485,+6.64,20000000,0,online_baselines_public_extension/public_twelve_subset.csv
+metakv_trace1,Meta KV,0.001,0.337069,0.325271,0.295080,0.286724,TwoQ,+0.008356,+2.91,12,1,2,0.124571,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace1,Meta KV,0.1,0.093745,0.081163,0.077178,0.077808,TwoQ,-0.000630,-0.81,12,1,1,0.176724,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace2,Meta KV,0.001,0.339327,0.327379,0.296886,0.288696,TwoQ,+0.008190,+2.84,12,1,3,0.125074,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace2,Meta KV,0.1,0.093483,0.080821,0.076602,0.077227,TwoQ,-0.000625,-0.81,12,1,1,0.180578,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace3,Meta KV,0.001,0.339074,0.327299,0.297304,0.288932,TwoQ,+0.008372,+2.90,12,1,2,0.123188,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace3,Meta KV,0.1,0.093667,0.080974,0.076695,0.077311,TwoQ,-0.000616,-0.80,12,1,1,0.181195,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace4,Meta KV,0.001,0.331975,0.320446,0.290908,0.282894,TwoQ,+0.008014,+2.83,12,1,3,0.123705,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace4,Meta KV,0.1,0.090635,0.078299,0.074231,0.074918,TwoQ,-0.000687,-0.92,12,1,1,0.180990,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace5,Meta KV,0.001,0.333124,0.321518,0.291884,0.283680,TwoQ,+0.008204,+2.89,12,1,3,0.123798,,,,0,metakv_split_extension/metakv_split_extension.csv
+metakv_trace5,Meta KV,0.1,0.091930,0.079506,0.075412,0.076150,CACHEUS,-0.000738,-0.97,12,1,1,0.179680,,,,0,metakv_split_extension/metakv_split_extension.csv
+tencent_photo1,Tencent,0.001,0.714297,0.694027,0.678453,0.651263,LHD,+0.027190,+4.17,12,1,5,0.050181,,,,0,tencent_full/tencent_full.csv
+tencent_photo1,Tencent,0.1,0.271232,0.249605,0.239176,0.239625,CACHEUS,-0.000449,-0.19,12,1,1,0.118187,,,,0,tencent_full/tencent_full.csv
+tencent_photo2,Tencent,0.001,0.718839,0.698902,0.684287,0.657341,LHD,+0.026946,+4.10,12,1,5,0.048066,,,,0,tencent_full/tencent_full.csv
+tencent_photo2,Tencent,0.1,0.276544,0.254837,0.244788,0.244735,CACHEUS,+0.000053,+0.02,12,1,2,0.114832,,,,0,tencent_full/tencent_full.csv
+twitter_cluster10,Twitter,0.001,0.499899,0.499899,0.500322,0.499899,CACHEUS,+0.000423,+0.08,12,1,11,-0.000845,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+twitter_cluster10,Twitter,0.1,0.499899,0.499899,0.499899,0.499899,CLOCK,+0.000000,+0.00,12,1,10,-0.000000,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+twitter_cluster13,Twitter,0.001,0.628121,0.628093,0.633750,0.628091,LHD,+0.005659,+0.90,12,0,9,-0.008881,,,,0,online_baselines_cluster13_extension/cluster13_0p1pct_thirteen_policy.csv
+twitter_cluster13,Twitter,0.1,0.627894,0.627894,0.627947,0.627894,LRU,+0.000053,+0.01,9,0,6,-0.000084,,,,0,online_baselines_cluster13_10pct_extension/cluster13_10pct_twelve_policy.csv
+twitter_cluster25_sample10,Twitter,0.001,0.028635,0.027945,0.028013,0.027577,TwoQ,+0.000436,+1.58,11,0,6,0.021722,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster25_sample10,Twitter,0.1,0.018708,0.015498,0.015774,0.014767,TwoQ,+0.001007,+6.82,12,1,7,0.156831,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster26,Twitter,0.001,0.111546,0.095392,0.101320,0.092402,LHD,+0.008918,+9.65,13,1,5,0.091680,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+twitter_cluster26,Twitter,0.1,0.078325,0.078139,0.078167,0.078139,LRU,+0.000028,+0.04,12,1,8,0.002019,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+twitter_cluster27_sample100,Twitter,0.001,0.730407,0.723034,0.702999,0.697293,LHD,+0.005706,+0.82,12,1,3,0.037524,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster27_sample100,Twitter,0.1,0.467928,0.447857,0.431659,0.395422,LIRS,+0.036237,+9.16,12,1,7,0.077510,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster28_sample10,Twitter,0.001,0.109500,0.086368,0.076167,0.071929,LHD,+0.004238,+5.89,12,1,3,0.304411,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster28_sample10,Twitter,0.1,0.019626,0.017171,0.016318,0.015946,TwoQ,+0.000372,+2.33,12,1,2,0.168552,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster29_sample10,Twitter,0.001,0.240746,0.214659,0.203666,0.171583,TwoQ,+0.032083,+18.70,12,1,4,0.154021,,,,0,twitter_gated_extension/gated_extension.csv
+twitter_cluster29_sample10,Twitter,0.1,0.055226,0.048107,0.046847,0.045803,TwoQ,+0.001044,+2.28,12,1,3,0.151722,,,,0,twitter_gated_extension/gated_extension.csv
+twitter_cluster3,Twitter,0.001,0.280703,0.241601,0.205598,0.200769,LHD,+0.004829,+2.41,13,1,3,0.267562,,,,0,online_baselines_cluster3_extension/cluster3_0p1pct_thirteen_policy.csv
+twitter_cluster3,Twitter,0.1,0.020613,0.016144,0.015726,0.015895,CACHEUS,-0.000169,-1.06,13,1,1,0.237086,,,,0,online_baselines_cluster3_10pct_extension/cluster3_10pct_thirteen_policy.csv
+twitter_cluster30_sample10,Twitter,0.001,0.266073,0.218125,0.169789,0.166703,TinyLFU,+0.003086,+1.85,12,1,3,0.361871,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster30_sample10,Twitter,0.1,0.011692,0.008237,0.008426,0.007683,LHD,+0.000743,+9.67,12,1,5,0.279336,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster31,Twitter,0.001,0.938293,0.938293,0.940205,0.938293,CLOCK,+0.001912,+0.20,12,0,11,-0.002033,,,,0,twitter_cluster31_seeded_extension/cluster31_0p1pct_available_policy.csv
+twitter_cluster32_sample100,Twitter,0.001,0.970004,0.970004,0.970026,0.970004,CACHEUS,+0.000022,+0.00,12,1,11,-0.000023,,,,0,twitter_gated_extension/gated_extension.csv
+twitter_cluster32_sample100,Twitter,0.1,0.970004,0.970004,0.970004,0.970004,ARC,+0.000000,+0.00,12,1,1,0.000000,,,,0,twitter_gated_extension/gated_extension.csv
+twitter_cluster33_sample10,Twitter,0.001,0.153421,0.128683,0.124109,0.105473,TwoQ,+0.018636,+17.67,12,1,4,0.191056,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster33_sample10,Twitter,0.1,0.014548,0.009907,0.009644,0.008747,LHD,+0.000897,+10.25,12,1,3,0.337091,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster34_sample10,Twitter,0.001,0.518440,0.497417,0.476494,0.451867,TwoQ,+0.024627,+5.45,12,1,4,0.080908,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster34_sample10,Twitter,0.1,0.341920,0.358863,0.242197,0.194425,LHD,+0.047772,+24.57,12,1,5,0.291656,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster35,Twitter,0.001,0.069961,0.069961,0.069966,0.069961,ARC,+0.000005,+0.01,11,0,9,-0.000071,,,,1,twitter_full_remaining/twitter_full_remaining.csv
+twitter_cluster36_sample10,Twitter,0.001,0.249898,0.222578,0.213591,0.189947,TwoQ,+0.023644,+12.45,12,1,4,0.145287,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster36_sample10,Twitter,0.1,0.053363,0.045193,0.044102,0.037818,TinyLFU,+0.006284,+16.62,12,1,4,0.173547,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster37_sample100,Twitter,0.001,0.251958,0.241092,0.240497,0.235193,TwoQ,+0.005304,+2.26,12,1,3,0.045488,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster37_sample100,Twitter,0.1,0.218844,0.217428,0.217414,0.216989,Hyperbolic,+0.000425,+0.20,12,1,6,0.006534,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster40_sample100,Twitter,0.001,0.247870,0.226768,0.227987,0.197081,TwoQ,+0.030906,+15.68,12,1,7,0.080215,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster40_sample100,Twitter,0.1,0.085905,0.081598,0.082580,0.081133,LHD,+0.001447,+1.78,12,1,6,0.038706,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster41_sample10,Twitter,0.001,0.261550,0.239255,0.280151,0.206179,LHD,+0.073972,+35.88,12,1,11,-0.066396,,,,0,twitter_gated_extension/gated_extension.csv
+twitter_cluster41_sample10,Twitter,0.1,0.090042,0.085560,0.086600,0.085560,CACHEUS,+0.001040,+1.22,12,1,5,0.038227,,,,0,twitter_gated_extension/gated_extension.csv
+twitter_cluster42_sample10,Twitter,0.001,0.216077,0.176476,0.159216,0.129858,TinyLFU,+0.029358,+22.61,12,1,4,0.263152,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster42_sample10,Twitter,0.1,0.006074,0.004841,0.004948,0.004841,ARC,+0.000107,+2.21,12,1,6,0.185380,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster43_sample100,Twitter,0.001,0.241207,0.212338,0.234385,0.178525,TinyLFU,+0.055860,+31.29,12,1,9,0.028283,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster43_sample100,Twitter,0.1,0.059606,0.054918,0.055678,0.054238,LHD,+0.001440,+2.65,12,1,7,0.065899,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster44_sample10,Twitter,0.001,0.314048,0.277191,0.241487,0.237844,LHD,+0.003643,+1.53,12,1,4,0.231051,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster44_sample10,Twitter,0.1,0.038011,0.030187,0.028582,0.029109,TwoQ,-0.000527,-1.81,12,1,1,0.248060,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster45,Twitter,0.001,0.514966,0.505900,0.494833,0.474553,TwoQ,+0.020280,+4.27,13,1,4,0.039096,,,,0,online_baselines_cluster45_extension/cluster45_0p1pct_thirteen_policy.csv
+twitter_cluster45,Twitter,0.1,0.383443,0.374079,0.368517,0.368060,TwoQ,+0.000457,+0.12,11,0,2,0.038926,,,,0,twitter_full_remaining/twitter_full_remaining.csv
+twitter_cluster46_sample100,Twitter,0.001,0.243975,0.237850,0.238861,0.222090,TwoQ,+0.016771,+7.55,12,1,7,0.020961,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster46_sample100,Twitter,0.1,0.192745,0.188688,0.189562,0.186489,TwoQ,+0.003073,+1.65,12,1,9,0.016514,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster47_sample10,Twitter,0.001,0.328215,0.284705,0.230652,0.230151,LHD,+0.000501,+0.22,12,1,2,0.297253,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster47_sample10,Twitter,0.1,0.002978,0.001624,0.001602,0.001619,LIRS,-0.000017,-1.05,12,1,1,0.462055,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster49,Twitter,0.001,0.495960,0.490249,0.918873,0.460573,LHD,+0.458300,+99.51,13,1,12,-0.460252,,,,0,online_baselines_cluster49_extension/cluster49_0p1pct_thirteen_policy.csv
+twitter_cluster49,Twitter,0.1,0.109631,0.100219,0.093834,0.078726,LIRS,+0.015107,+19.19,13,1,6,0.144098,,,,0,online_baselines_cluster49_10pct_extension/cluster49_10pct_thirteen_policy.csv
+twitter_cluster50,Twitter,0.001,0.720361,0.720064,0.881062,0.702167,LHD,+0.178895,+25.48,12,1,10,-0.182394,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+twitter_cluster50,Twitter,0.1,0.217435,0.182879,0.188683,0.180956,LHD,+0.007727,+4.27,12,1,4,0.132232,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+twitter_cluster51_sample10,Twitter,0.001,0.336349,0.290284,0.279710,0.250821,TwoQ,+0.028889,+11.52,12,1,4,0.168394,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster51_sample10,Twitter,0.1,0.006566,0.003862,0.003808,0.003847,CACHEUS,-0.000039,-1.01,12,1,1,0.420043,,,,0,twitter_sample10_extension/sample10_extension.csv
+twitter_cluster52_sample100,Twitter,0.001,0.256029,0.226296,0.212274,0.193251,TwoQ,+0.019023,+9.84,12,1,4,0.170899,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster52_sample100,Twitter,0.1,0.064955,0.055186,0.052379,0.049466,TinyLFU,+0.002913,+5.89,12,1,3,0.193611,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster53,Twitter,0.001,0.510050,0.467016,0.378947,0.346724,TinyLFU,+0.032223,+9.29,13,1,4,0.257040,,,,0,online_baselines_cluster53_extension/cluster53_0p1pct_thirteen_policy.csv
+twitter_cluster54_sample100,Twitter,0.001,0.707569,0.667123,0.578815,0.564780,TinyLFU,+0.014035,+2.49,12,1,3,0.181967,,,,0,twitter_sampled_extension/sample100_extension.csv
+twitter_cluster54_sample100,Twitter,0.1,0.065203,0.045109,0.043556,0.040701,LHD,+0.002855,+7.01,12,1,3,0.331994,,,,0,twitter_sampled_extension/sample100_extension.csv
+wiki_2016u,Wiki,0.001,0.579130,0.557673,0.459739,0.466595,LHD,-0.006856,-1.47,12,1,1,0.206156,,,,0,wiki_2016u_extension/wiki_2016u_extension.csv
+wiki_2016u,Wiki,0.1,0.108718,0.080347,0.061134,0.060852,TinyLFU,+0.000282,+0.46,12,1,2,0.437683,,,,0,wiki_2016u_extension/wiki_2016u_extension.csv
+wiki_2019t,Wiki,0.001,0.815082,0.796526,0.719509,0.713049,TinyLFU,+0.006460,+0.91,12,1,2,0.117256,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+wiki_2019t,Wiki,0.1,0.267140,0.223747,0.186550,0.183227,TinyLFU,+0.003323,+1.81,12,1,2,0.301676,,,,0,online_baselines_public_extension/public_twelve_subset.csv
+wiki_2019u,Wiki,0.001,0.756632,0.736034,0.645783,0.640497,TinyLFU,+0.005286,+0.83,12,1,3,0.146503,,,,0,wiki_2019u_extension/wiki_2019u_extension.csv
+wiki_2019u,Wiki,0.1,0.164284,0.123130,0.091032,0.093088,TinyLFU,-0.002056,-2.21,12,1,1,0.445886,,,,0,wiki_2019u_extension/wiki_2019u_extension.csv

@@ -1,0 +1,24 @@
+[32m[INFO]  12-05-2026 22:58:20 cli_parser.c:545  (tid=140559185696064): trace path: data/wiki/wiki_2019u.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath wiki_2019u.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-ratio=0.25, ignore object size
+[0m[32m[INFO]  12-05-2026 22:59:33    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 24.00 hour: 114317500 requests, miss ratio 0.6588, interval miss ratio 0.6588
+[0m[32m[INFO]  12-05-2026 23:01:01    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 48.00 hour: 240809655 requests, miss ratio 0.6637, interval miss ratio 0.6682
+[0m[32m[INFO]  12-05-2026 23:02:30    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 72.00 hour: 375944767 requests, miss ratio 0.6587, interval miss ratio 0.6496
+[0m[32m[INFO]  12-05-2026 23:03:58    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 96.00 hour: 509841095 requests, miss ratio 0.6566, interval miss ratio 0.6509
+[0m[32m[INFO]  12-05-2026 23:05:27    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 120.00 hour: 643059657 requests, miss ratio 0.6549, interval miss ratio 0.6484
+[0m[32m[INFO]  12-05-2026 23:06:55    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 144.00 hour: 772223749 requests, miss ratio 0.6534, interval miss ratio 0.6459
+[0m[32m[INFO]  12-05-2026 23:08:16    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 168.00 hour: 885855514 requests, miss ratio 0.6524, interval miss ratio 0.6455
+[0m[32m[INFO]  12-05-2026 23:09:36    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 192.00 hour: 1002488949 requests, miss ratio 0.6515, interval miss ratio 0.6448
+[0m[32m[INFO]  12-05-2026 23:11:03    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 216.00 hour: 1135372197 requests, miss ratio 0.6501, interval miss ratio 0.6392
+[0m[32m[INFO]  12-05-2026 23:12:32    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 240.00 hour: 1268798392 requests, miss ratio 0.6502, interval miss ratio 0.6510
+[0m[32m[INFO]  12-05-2026 23:13:58    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 264.00 hour: 1403128896 requests, miss ratio 0.6499, interval miss ratio 0.6473
+[0m[32m[INFO]  12-05-2026 23:15:25    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 288.00 hour: 1533922102 requests, miss ratio 0.6497, interval miss ratio 0.6475
+[0m[32m[INFO]  12-05-2026 23:16:51    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 312.00 hour: 1664183545 requests, miss ratio 0.6485, interval miss ratio 0.6341
+[0m[32m[INFO]  12-05-2026 23:18:08    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 336.00 hour: 1778431317 requests, miss ratio 0.6479, interval miss ratio 0.6401
+[0m[32m[INFO]  12-05-2026 23:19:26    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 360.00 hour: 1894101950 requests, miss ratio 0.6475, interval miss ratio 0.6413
+[0m[32m[INFO]  12-05-2026 23:20:57    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 384.00 hour: 2029347794 requests, miss ratio 0.6468, interval miss ratio 0.6361
+[0m[32m[INFO]  12-05-2026 23:22:25    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 408.00 hour: 2163481158 requests, miss ratio 0.6461, interval miss ratio 0.6353
+[0m[32m[INFO]  12-05-2026 23:23:52    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 432.00 hour: 2293563458 requests, miss ratio 0.6455, interval miss ratio 0.6356
+[0m[32m[INFO]  12-05-2026 23:25:30    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 456.00 hour: 2421118153 requests, miss ratio 0.6451, interval miss ratio 0.6392
+[0m[32m[INFO]  12-05-2026 23:27:08    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 480.00 hour: 2544987857 requests, miss ratio 0.6448, interval miss ratio 0.6386
+[0m[32m[INFO]  12-05-2026 23:28:27    sim.c:54   (tid=140559185696064): wiki_2019u.oracleGeneral.zst Sieve 504.00 hour: 2655610977 requests, miss ratio 0.6447, interval miss ratio 0.6417
+[0mdata/wiki/wiki_2019u.oracleGeneral.zst Sieve cache size    49KiB,       2655612611 req, miss ratio 0.6447, throughput 1.47 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=49707 n_req=2655612611 n_miss=1712025894 n_req_byte=2655612611 n_miss_byte=1712025894

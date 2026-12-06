@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 02:51:43 cli_parser.c:545  (tid=140202351662400): trace path: data/metaCDN/meta_rprn.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rprn.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=0.5,ghost-adapt=0.25:1.0, ignore object size
+[0m[32m[INFO]  12-04-2026 02:51:48    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 24.00 hour: 10156236 requests, miss ratio 0.5988, interval miss ratio 0.5988
+[0m[32m[INFO]  12-04-2026 02:51:53    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 48.00 hour: 20712032 requests, miss ratio 0.5989, interval miss ratio 0.5990
+[0m[32m[INFO]  12-04-2026 02:51:58    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 72.00 hour: 31391933 requests, miss ratio 0.5954, interval miss ratio 0.5887
+[0m[32m[INFO]  12-04-2026 02:52:03    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 96.00 hour: 42163512 requests, miss ratio 0.5961, interval miss ratio 0.5982
+[0m[32m[INFO]  12-04-2026 02:52:08    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 120.00 hour: 53379236 requests, miss ratio 0.5954, interval miss ratio 0.5925
+[0m[32m[INFO]  12-04-2026 02:52:13    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 144.00 hour: 64886990 requests, miss ratio 0.5899, interval miss ratio 0.5646
+[0m[32m[INFO]  12-04-2026 02:52:18    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 168.00 hour: 76352803 requests, miss ratio 0.5858, interval miss ratio 0.5627
+[0m[32m[INFO]  12-04-2026 02:52:23    sim.c:54   (tid=140202351662400): meta_rprn.oracleGeneral.zst Sieve 192.00 hour: 88464372 requests, miss ratio 0.5813, interval miss ratio 0.5528
+[0mdata/metaCDN/meta_rprn.oracleGeneral.zst Sieve cache size    28KiB,         88470732 req, miss ratio 0.5813, throughput 2.22 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=29030 n_req=88470732 n_miss=51429521 n_req_byte=88470732 n_miss_byte=51429521

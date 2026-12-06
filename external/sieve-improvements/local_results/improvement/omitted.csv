@@ -1,0 +1,15 @@
+utc,trace,fraction,eviction_params,reason
+2026-12-04T09:46:02+00:00,meta_reag,0.001,"ghost-fp=1.0,ghost-adapt=0.1:2.0",available RAM fell below the 4 GiB headroom
+2026-12-04T09:58:08+00:00,meta_rnha,0.001,ghost-fp=0.25,available RAM fell below the 4 GiB headroom
+2026-12-04T10:46:25+00:00,meta_reag,0.001,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T10:47:15+00:00,meta_reag,0.1,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T10:49:15+00:00,meta_rprn,0.001,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T10:51:18+00:00,meta_rprn,0.1,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T10:53:27+00:00,meta_rnha,0.001,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T10:56:02+00:00,meta_rnha,0.1,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T11:02:12+00:00,wiki_2019t,0.001,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T11:11:17+00:00,wiki_2019t,0.1,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T11:13:29+00:00,twitter_cluster10,0.001,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T11:16:23+00:00,twitter_cluster10,0.1,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T11:18:33+00:00,twitter_cluster26,0.001,"ghost-fp=2.0,probation=0.25",simulator exit -6
+2026-12-04T11:20:53+00:00,twitter_cluster26,0.1,"ghost-fp=2.0,probation=0.25",simulator exit -6

@@ -1,0 +1,11 @@
+[32m[INFO]  12-04-2026 03:01:57 cli_parser.c:545  (tid=140288942376256): trace path: data/metaCDN/meta_rprn.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath meta_rprn.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, eviction-params: ghost-fp=1.0,ghost-adapt=0.1:2.0, ignore object size
+[0m[32m[INFO]  12-04-2026 03:02:01    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 24.00 hour: 10156236 requests, miss ratio 0.4699, interval miss ratio 0.4699
+[0m[32m[INFO]  12-04-2026 03:02:06    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 48.00 hour: 20712032 requests, miss ratio 0.4561, interval miss ratio 0.4427
+[0m[32m[INFO]  12-04-2026 03:02:16    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 72.00 hour: 31391933 requests, miss ratio 0.4499, interval miss ratio 0.4378
+[0m[32m[INFO]  12-04-2026 03:02:28    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 96.00 hour: 42163512 requests, miss ratio 0.4464, interval miss ratio 0.4363
+[0m[32m[INFO]  12-04-2026 03:02:38    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 120.00 hour: 53379236 requests, miss ratio 0.4420, interval miss ratio 0.4254
+[0m[32m[INFO]  12-04-2026 03:02:49    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 144.00 hour: 64886990 requests, miss ratio 0.4348, interval miss ratio 0.4017
+[0m[32m[INFO]  12-04-2026 03:03:03    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 168.00 hour: 76352803 requests, miss ratio 0.4293, interval miss ratio 0.3982
+[0m[32m[INFO]  12-04-2026 03:03:17    sim.c:54   (tid=140288942376256): meta_rprn.oracleGeneral.zst Sieve 192.00 hour: 88464372 requests, miss ratio 0.4242, interval miss ratio 0.3919
+[0mdata/metaCDN/meta_rprn.oracleGeneral.zst Sieve cache size     3MiB,         88470732 req, miss ratio 0.4242, throughput 1.11 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=2903028 n_req=88470732 n_miss=37529545 n_req_byte=88470732 n_miss_byte=37529545

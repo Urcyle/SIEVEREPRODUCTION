@@ -1,0 +1,6 @@
+data/metaCDN/meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 cache size    28KiB,         88470732 req, miss ratio 0.5765, throughput 0.97 MQPS
+
+data/metaCDN/meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 cache size    28KiB,         88470732 req, miss ratio 0.5765, throughput 0.96 MQPS
+
+data/metaCDN/meta_rprn.oracleGeneral.zst S3FIFO-0.1000-2 cache size    28KiB,         88470732 req, miss ratio 0.5765, throughput 0.99 MQPS
+

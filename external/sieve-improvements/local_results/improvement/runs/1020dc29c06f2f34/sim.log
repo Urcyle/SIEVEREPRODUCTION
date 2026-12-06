@@ -1,0 +1,11 @@
+[32m[INFO]  12-05-2026 05:11:42 cli_parser.c:545  (tid=140124022293824): trace path: data/tencent/tencent_photo2.oracleGeneral.zst, trace_type ORACLE_GENERAL_TRACE, ofilepath tencent_photo2.oracleGeneral.zst.cachesim, 1 threads, warmup -1 sec, total 1 algo x 1 size = 1 caches, sieve, ignore object size
+[0m[32m[INFO]  12-05-2026 05:15:21    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 24.00 hour: 319369008 requests, miss ratio 0.6559, interval miss ratio 0.6559
+[0m[32m[INFO]  12-05-2026 05:19:18    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 48.00 hour: 640865466 requests, miss ratio 0.6598, interval miss ratio 0.6637
+[0m[32m[INFO]  12-05-2026 05:22:38    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 72.00 hour: 949809456 requests, miss ratio 0.6666, interval miss ratio 0.6808
+[0m[32m[INFO]  12-05-2026 05:25:58    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 96.00 hour: 1273671959 requests, miss ratio 0.6683, interval miss ratio 0.6733
+[0m[32m[INFO]  12-05-2026 05:29:01    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 120.00 hour: 1567663559 requests, miss ratio 0.6687, interval miss ratio 0.6705
+[0m[32m[INFO]  12-05-2026 05:32:15    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 144.00 hour: 1899700263 requests, miss ratio 0.6699, interval miss ratio 0.6755
+[0m[32m[INFO]  12-05-2026 05:35:10    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 168.00 hour: 2191660596 requests, miss ratio 0.6747, interval miss ratio 0.7055
+[0m[32m[INFO]  12-05-2026 05:39:02    sim.c:54   (tid=140124022293824): tencent_photo2.oracleGeneral.zst Sieve 192.00 hour: 2568881257 requests, miss ratio 0.6816, interval miss ratio 0.7219
+[0mdata/tencent/tencent_photo2.oracleGeneral.zst Sieve cache size   497KiB,       2731876301 req, miss ratio 0.6839, throughput 1.58 MQPS
+SIEVE_COUNTERS policy=Sieve cache_size=508614 n_req=2731876301 n_miss=1868319936 n_req_byte=2731876301 n_miss_byte=1868319936

@@ -1,0 +1,38 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "data/metaCDN/meta_reag.oracleGeneral.zst",
+    "oracleGeneral",
+    "s3fifo",
+    "1226253",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1",
+    "--eviction-params",
+    "fifo-size-ratio=0.50"
+  ],
+  "counters": {
+    "cache_size": 1226253,
+    "n_miss": 14387248,
+    "n_miss_byte": 14387248,
+    "n_req": 45623306,
+    "n_req_byte": 45623306,
+    "policy": "S3FIFO-0.5000-2"
+  },
+  "miss_ratio": 0.315348650972378,
+  "run_id": "72cc2a1d6a670e4c",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 1226253,
+    "eviction_params": "policy:s3fifo:fifo-size-ratio=0.50",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "meta_reag"
+  },
+  "status": "complete",
+  "trace_sha256": "ff1d6b211ccf66a4115b3d532a82eb2710d6d94582da993a2ba24c7552f19039"
+}

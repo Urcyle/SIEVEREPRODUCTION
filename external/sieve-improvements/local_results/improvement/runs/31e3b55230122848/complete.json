@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON1>/traces/consistency/fiu_homes-110108-112108.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "1782843",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1",
+    "--eviction-params",
+    "ghost-ratio=0.25"
+  ],
+  "counters": {
+    "cache_size": 1782843,
+    "n_miss": 1684407,
+    "n_miss_byte": 1684407,
+    "n_req": 17836701,
+    "n_req_byte": 17836701,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.09443489578033516,
+  "run_id": "31e3b55230122848",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 1782843,
+    "consistency": true,
+    "eviction_params": "ghost-ratio=0.25",
+    "family": "FIU",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "fiu_homes-110108-112108"
+  },
+  "started_utc": "2026-12-06T06:29:56+00:00",
+  "status": "complete",
+  "trace_sha256": "5f3537b9ab909b731755af8b80f9006caced81aef7ebed325ffd21b54b121480",
+  "wall_seconds": 3.6
+}

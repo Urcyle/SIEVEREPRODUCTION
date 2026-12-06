@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+  "command": [
+    "build/sieve-improve/bin/cachesim",
+    "<KINGSTON1>/traces/consistency/fiu_webresearch-030409-033109.oracleGeneral.zst",
+    "oracleGeneral",
+    "sieve",
+    "327361",
+    "--ignore-obj-size",
+    "1",
+    "--num-thread",
+    "1",
+    "--warmup-sec",
+    "-1"
+  ],
+  "counters": {
+    "cache_size": 327361,
+    "n_miss": 45383,
+    "n_miss_byte": 45383,
+    "n_req": 3274061,
+    "n_req_byte": 3274061,
+    "policy": "Sieve"
+  },
+  "miss_ratio": 0.01386137888084553,
+  "run_id": "4ffb58c57912355a",
+  "spec": {
+    "binary": "build/sieve-improve/bin/cachesim",
+    "capacity": 327361,
+    "consistency": true,
+    "eviction_params": null,
+    "family": "FIU",
+    "fraction": "0.1",
+    "study": "improvement",
+    "trace": "fiu_webresearch-030409-033109"
+  },
+  "started_utc": "2026-12-06T06:31:04+00:00",
+  "status": "complete",
+  "trace_sha256": "4b80e4ed47bcbe406dd0292f15e24728c49260aa091ebaf44f78cd39b6d556ab",
+  "wall_seconds": 0.7
+}
