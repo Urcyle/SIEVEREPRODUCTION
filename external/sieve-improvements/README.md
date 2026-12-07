@@ -5,7 +5,7 @@ pre-registered rule on 29 held-out Twitter clusters. Round two asks a follow-up 
 size is a parameter hold up on sealed traces under a stricter protocol? The ghost here is a direct-mapped table of
 ⌊g·C⌋ 32-bit fingerprints, costing 33·g bits per cache slot.
 
-Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (215 checks, all
+Every number below is checked against saved records by `scripts/verify_improvement_numbers.py` (219 checks, all
 passing).
 
 ## Replication baseline
@@ -51,7 +51,7 @@ The folder keeps the study's relative layout, so the scripts run from here uncha
 The raw per-run records (`local_results/improvement/runs/*/complete.json`, `sim.log`) and the review re-run logs
 are published with local paths replaced by placeholders: `<KINGSTON>/` and `<KINGSTON1>/` for the trace drives,
 `<scratch>/` for a temporary trace copy, and repository-relative binary paths. Every count and spec field is
-otherwise unchanged, and the verifier re-derives all 215 checks from these copies. The traces themselves are not
+otherwise unchanged, and the verifier re-derives all 219 checks from these copies. The traces themselves are not
 in the repository; see the main README for where to download them.
 
 ## Rebuilding
