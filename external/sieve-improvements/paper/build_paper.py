@@ -325,15 +325,54 @@ def find_tectonic() -> Path | None:
     return Path(found) if found else None
 
 
+# ISPASS double-blind: [15] is the authors' own unpublished study. It stays in the reference list (ISPASS: do not
+# omit references), but its author names are withheld, and the text refers to it in the third person without names.
+SUBMISSION_EDITS = [
+    ("Arthur and Umurangamirwa [15] proposed", "The authors of [15] proposed"),
+    ("15. K. Arthur, U. Umurangamirwa. *SIEVE-G:", "15. Anonymous (author names withheld for double-blind review). *SIEVE-G:"),
+]
+# Strings that must not appear anywhere in the submission PDF (text, metadata or embedded figure files): the
+# withheld author names, plus any further names, account names, repository names and local paths listed one per
+# line in paper/.identity_strings, a local file that is not committed.
+IDENTITY_FILE = PAPER / ".identity_strings"
+
+
+def identity_strings() -> list[str]:
+    names = ["Arthur", "Umurangamirwa"]
+    if IDENTITY_FILE.is_file():
+        names += [s.strip() for s in IDENTITY_FILE.read_text().splitlines() if s.strip()]
+    else:
+        print(f"note: no {IDENTITY_FILE.name}; scanning for the withheld author names only")
+    return names
+
+
+def anonymize(md: str) -> str:
+    for old, new in SUBMISSION_EDITS:
+        if md.count(old) != 1:
+            raise SystemExit(f"submission edit expected exactly one {old!r} in main.md, found {md.count(old)}")
+        md = md.replace(old, new)
+    return md
+
+
 def main() -> None:
+    global TEX, PDF
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="convert only, do not compile")
+    parser.add_argument("--submission", action="store_true",
+                        help="ISPASS double-blind build: paper/ispass27_submission.pdf, [15] anonymized, fixed UTC date")
     args = parser.parse_args()
 
     if not MD.is_file():
         raise SystemExit(f"missing {MD}")
-    TEX.write_text(convert(MD.read_text()))
+    md = MD.read_text()
+    env = None
+    if args.submission:
+        TEX, PDF = PAPER / "ispass27_submission.tex", PAPER / "ispass27_submission.pdf"
+        md = anonymize(md)
+        # A fixed date in UTC, so the PDF's creation date carries neither the build time nor a time zone.
+        env = {**__import__("os").environ, "SOURCE_DATE_EPOCH": "1797552000", "TZ": "UTC"}  # 2026-12-18 00:00 UTC
+    TEX.write_text(convert(md))
     print(f"wrote {TEX.relative_to(ROOT)} ({len(TEX.read_text().splitlines())} lines)")
     if args.check:
         return
@@ -341,7 +380,7 @@ def main() -> None:
     tectonic = find_tectonic()
     if tectonic is None:
         raise SystemExit("no tectonic binary; install with `cargo install tectonic` or use a system LaTeX")
-    result = subprocess.run([str(tectonic), TEX.name], cwd=PAPER, capture_output=True, text=True)
+    result = subprocess.run([str(tectonic), TEX.name], cwd=PAPER, capture_output=True, text=True, env=env)
     if result.returncode != 0:
         sys.stderr.write(result.stdout[-3000:])
         sys.stderr.write(result.stderr[-3000:])
@@ -357,6 +396,29 @@ def main() -> None:
         for line in info.splitlines():
             if line.startswith(("Pages", "Page size")):
                 print(line)
+    if args.submission:
+        scan_identity(PDF)
+
+
+def scan_identity(pdf: Path) -> None:
+    """Fail if any identity string is in the PDF's text, metadata or any (decompressed) stream."""
+    import zlib
+    raw = pdf.read_bytes()
+    blobs = [raw]
+    for m in re.finditer(rb"stream\r?\n", raw):
+        end = raw.find(b"endstream", m.end())
+        try:
+            blobs.append(zlib.decompress(raw[m.end():end]))
+        except zlib.error:
+            pass
+    text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True).stdout
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
+    hay = text + info + b"".join(blobs).decode("latin-1")
+    identity = identity_strings()
+    hits = [s for s in identity if s in hay]
+    if hits:
+        raise SystemExit(f"identity strings in {pdf.name}: {hits}")
+    print(f"identity scan: 0 of {len(identity)} strings found in {len(blobs) - 1} streams, text and metadata")
 
 
 if __name__ == "__main__":
