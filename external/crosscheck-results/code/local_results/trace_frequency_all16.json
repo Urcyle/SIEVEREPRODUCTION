@@ -1,0 +1,1213 @@
+{
+  "analysis": "deterministic object-key sample retaining every selected key access over complete input",
+  "command": "python3 -B scripts/trace_key_frequency_sample.py",
+  "created_at_utc": "2026-10-19T18:31:28.684401+00:00",
+  "elapsed_seconds": 2284.724850922008,
+  "peak_rss_kib": 640996,
+  "results": [
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "657c1e4c3448d1766cbc8da983afe281a1c15b78d420385384c9cf945e1d500e",
+      "elapsed_seconds": 161.726809461019,
+      "exact_unique_objects_from_scan": 6265139,
+      "exact_wss_receipt_sha256": "68551d25d79b754db4005e39bdb35de9cec7bafa2b90e53bd9c9a81383fc2237",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.00040537544992388496,
+          "estimated_single_hit_object_fraction": 0.055332664660648616,
+          "frequency_at_least_10_fraction": 0.4037111334002006,
+          "frequency_at_least_2_fraction": 0.9446673353393514,
+          "sampled_accesses": 816527,
+          "sampled_frequency_quantiles": {
+            "p50": 6.0,
+            "p90": 122.0,
+            "p99": 1038.2299999999932,
+            "p99_9": 17066.602000000363
+          },
+          "sampled_single_hit_objects": 331,
+          "sampled_unique_objects": 5982
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.00022097472714123817,
+          "estimated_single_hit_object_fraction": 0.05272727272727273,
+          "frequency_at_least_10_fraction": 0.4072727272727273,
+          "frequency_at_least_2_fraction": 0.9472727272727273,
+          "sampled_accesses": 1443604,
+          "sampled_frequency_quantiles": {
+            "p50": 6.0,
+            "p90": 123.0,
+            "p99": 1146.870000000008,
+            "p99_9": 25273.78000000017
+          },
+          "sampled_single_hit_objects": 319,
+          "sampled_unique_objects": 6050
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0005330546119675986,
+          "estimated_single_hit_object_fraction": 0.05749718151071026,
+          "frequency_at_least_10_fraction": 0.4074730230310839,
+          "frequency_at_least_2_fraction": 0.9425028184892897,
+          "sampled_accesses": 669725,
+          "sampled_frequency_quantiles": {
+            "p50": 6.0,
+            "p90": 124.0,
+            "p99": 942.0,
+            "p99_9": 11634.97600000002
+          },
+          "sampled_single_hit_objects": 357,
+          "sampled_unique_objects": 6209
+        }
+      },
+      "record_count": 820307312,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "684d45947c424b5764cf582e5c2fba0b977b16ac4349ec1844d00a70d92c1088",
+      "status": "passed",
+      "stored_bytes": 4616921578,
+      "trace": "cluster3",
+      "trace_sha256": "657c1e4c3448d1766cbc8da983afe281a1c15b78d420385384c9cf945e1d500e",
+      "trace_stream_sha256": "0192968d56bdcd9edcace4f2df7482246765dec441698a5720ecb7de40ac8c92",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "91d2109d2291064a7bfc6242f1c4ac12eb6b3edaedf954bee652745db2b9788e",
+      "elapsed_seconds": 194.96700740599772,
+      "exact_unique_objects_from_scan": 4467952,
+      "exact_wss_receipt_sha256": "3dd9f953c079eb2c6a27971b5464514a1f88aed0649ecd6ac5a1250787b96059",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0,
+          "estimated_single_hit_object_fraction": 0.0,
+          "frequency_at_least_10_fraction": 0.8462917320188215,
+          "frequency_at_least_2_fraction": 1.0,
+          "sampled_accesses": 789701,
+          "sampled_frequency_quantiles": {
+            "p50": 99.0,
+            "p90": 352.0,
+            "p99": 1057.2800000000007,
+            "p99_9": 7442.577999999742
+          },
+          "sampled_single_hit_objects": 0,
+          "sampled_unique_objects": 4463
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0,
+          "estimated_single_hit_object_fraction": 0.0,
+          "frequency_at_least_10_fraction": 0.8559110506013161,
+          "frequency_at_least_2_fraction": 1.0,
+          "sampled_accesses": 1922794,
+          "sampled_frequency_quantiles": {
+            "p50": 103.0,
+            "p90": 363.4000000000001,
+            "p99": 1084.8799999999992,
+            "p99_9": 29438.316000000254
+          },
+          "sampled_single_hit_objects": 0,
+          "sampled_unique_objects": 4407
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0,
+          "estimated_single_hit_object_fraction": 0.0,
+          "frequency_at_least_10_fraction": 0.8494550408719346,
+          "frequency_at_least_2_fraction": 1.0,
+          "sampled_accesses": 716682,
+          "sampled_frequency_quantiles": {
+            "p50": 105.0,
+            "p90": 358.0,
+            "p99": 1102.9400000000005,
+            "p99_9": 3974.3419999999787
+          },
+          "sampled_single_hit_objects": 0,
+          "sampled_unique_objects": 4404
+        }
+      },
+      "record_count": 1044513075,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "d7e35aa4923dc8c870c155074923aa218c2ae14f90c637e5dab906020decc724",
+      "status": "passed",
+      "stored_bytes": 6255489819,
+      "trace": "cluster7",
+      "trace_sha256": "91d2109d2291064a7bfc6242f1c4ac12eb6b3edaedf954bee652745db2b9788e",
+      "trace_stream_sha256": "9fbab7064a5b80836132fae55a18d62d578ff736143d91bbba6fcb2ce4d09e63",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "336e2b58f5e135d5c30693edc44a5b6aec27b2b1d3f8de846a35c8f1d4096f76",
+      "elapsed_seconds": 244.40617712703533,
+      "exact_unique_objects_from_scan": 267311,
+      "exact_wss_receipt_sha256": "49b6df8b08ad2b9f80d009a355ea4d8d965afdb15a0e773f63733dddaefcc4b8",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 1.920216907701894e-06,
+          "estimated_single_hit_object_fraction": 0.008130081300813009,
+          "frequency_at_least_10_fraction": 0.8902439024390244,
+          "frequency_at_least_2_fraction": 0.991869918699187,
+          "sampled_accesses": 1041549,
+          "sampled_frequency_quantiles": {
+            "p50": 1418.5,
+            "p90": 12324.0,
+            "p99": 30865.950000000044,
+            "p99_9": 42157.884999999995
+          },
+          "sampled_single_hit_objects": 2,
+          "sampled_unique_objects": 246
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0,
+          "estimated_single_hit_object_fraction": 0.0,
+          "frequency_at_least_10_fraction": 0.9090909090909091,
+          "frequency_at_least_2_fraction": 1.0,
+          "sampled_accesses": 1074489,
+          "sampled_frequency_quantiles": {
+            "p50": 1412.0,
+            "p90": 12332.500000000002,
+            "p99": 31398.66,
+            "p99_9": 36965.95199999998
+          },
+          "sampled_single_hit_objects": 0,
+          "sampled_unique_objects": 242
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0,
+          "estimated_single_hit_object_fraction": 0.0,
+          "frequency_at_least_10_fraction": 0.8957528957528957,
+          "frequency_at_least_2_fraction": 1.0,
+          "sampled_accesses": 1131953,
+          "sampled_frequency_quantiles": {
+            "p50": 1103.0,
+            "p90": 12914.8,
+            "p99": 32794.89999999995,
+            "p99_9": 43864.43600000021
+          },
+          "sampled_single_hit_objects": 0,
+          "sampled_unique_objects": 259
+        }
+      },
+      "record_count": 1302137879,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "f54568964bbdc64d711e2245d063a9fe8a69d9f51c5e2758d030bcc3809f2b4f",
+      "status": "passed",
+      "stored_bytes": 7897572227,
+      "trace": "cluster8",
+      "trace_sha256": "336e2b58f5e135d5c30693edc44a5b6aec27b2b1d3f8de846a35c8f1d4096f76",
+      "trace_stream_sha256": "a0e05663d65f30c29ccbe2ad16d76fb2f36181c07fcee143c4d9f63946c80d4a",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "df0ab351e41ba1c1cc1ab213ad76482694883cfd8d2ed9194c6ab004856c821e",
+      "elapsed_seconds": 24.52703490597196,
+      "exact_unique_objects_from_scan": 69561281,
+      "exact_wss_receipt_sha256": "2c1a1d9297d401e057357e72776b7ed9a8c33db7392a67e8c60c39082dacd56d",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0005045446113893527,
+          "estimated_single_hit_object_fraction": 0.0010092165214681131,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.9989907834785319,
+          "sampled_accesses": 134775,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 2.0,
+            "p99": 2.0,
+            "p99_9": 3.0
+          },
+          "sampled_single_hit_objects": 68,
+          "sampled_unique_objects": 67379
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0004262104744898334,
+          "estimated_single_hit_object_fraction": 0.0008525775772097193,
+          "frequency_at_least_10_fraction": 1.4699613400167576e-05,
+          "frequency_at_least_2_fraction": 0.9991474224227903,
+          "sampled_accesses": 136083,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 2.0,
+            "p99": 2.0,
+            "p99_9": 3.0
+          },
+          "sampled_single_hit_objects": 58,
+          "sampled_unique_objects": 68029
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.00038444477302972054,
+          "estimated_single_hit_object_fraction": 0.0007690714940692756,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.9992309285059308,
+          "sampled_accesses": 135260,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 2.0,
+            "p99": 2.0,
+            "p99_9": 3.0
+          },
+          "sampled_single_hit_objects": 52,
+          "sampled_unique_objects": 67614
+        }
+      },
+      "record_count": 139150615,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "90fba00703f73d4c26b53b503a4414c930ee380d9880707c7d8e6b7199c15630",
+      "status": "passed",
+      "stored_bytes": 861235477,
+      "trace": "cluster10",
+      "trace_sha256": "df0ab351e41ba1c1cc1ab213ad76482694883cfd8d2ed9194c6ab004856c821e",
+      "trace_stream_sha256": "95f6849f5cbc81e7f14593a09d6fe83f3427340632c02493e718f0fac34051d2",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "1fa0f584ca4ad805f50cec870dd3d187295606011e5a3042b05cd86276d5cc9d",
+      "elapsed_seconds": 127.01150870602578,
+      "exact_unique_objects_from_scan": 518251246,
+      "exact_wss_receipt_sha256": "0a6377ff5b52a8ca44d5505c4a218877198231686222b75aedbaff0e7fd8df67",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.4066631458059823,
+          "estimated_single_hit_object_fraction": 0.647972722202706,
+          "frequency_at_least_10_fraction": 1.1908235140011075e-05,
+          "frequency_at_least_2_fraction": 0.35202727779729404,
+          "sampled_accesses": 802834,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 3.0,
+            "p99": 8.0,
+            "p99_9": 8.0
+          },
+          "sampled_single_hit_objects": 326483,
+          "sampled_unique_objects": 503853
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.4052329789976796,
+          "estimated_single_hit_object_fraction": 0.6462503409859138,
+          "frequency_at_least_10_fraction": 3.9534598704055855e-06,
+          "frequency_at_least_2_fraction": 0.35374965901408617,
+          "sampled_accesses": 806768,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 3.0,
+            "p99": 8.0,
+            "p99_9": 8.0
+          },
+          "sampled_single_hit_objects": 326929,
+          "sampled_unique_objects": 505886
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.40668318397862097,
+          "estimated_single_hit_object_fraction": 0.6472080667039175,
+          "frequency_at_least_10_fraction": 5.923269960926163e-06,
+          "frequency_at_least_2_fraction": 0.35279193329608255,
+          "sampled_accesses": 806023,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 3.0,
+            "p99": 8.0,
+            "p99_9": 8.0
+          },
+          "sampled_single_hit_objects": 327796,
+          "sampled_unique_objects": 506477
+        }
+      },
+      "record_count": 825381985,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "6b0cfed0c9399d9af36aebe9c58239b8f275e9ce5fe70458a191e96661ea9e65",
+      "status": "passed",
+      "stored_bytes": 6698342184,
+      "trace": "cluster13",
+      "trace_sha256": "1fa0f584ca4ad805f50cec870dd3d187295606011e5a3042b05cd86276d5cc9d",
+      "trace_stream_sha256": "6a28702da236c7043117b49eb0f5513fd410a87fdbd099409ea15b8724a02f54",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "46a0b03f8dfc423f7a123ce5e28cddc329ed5e0fdf01f05c08949649497b93af",
+      "elapsed_seconds": 221.69706087198574,
+      "exact_unique_objects_from_scan": 1453320991,
+      "exact_wss_receipt_sha256": "58618f68dbd11e1191c586f152a7c534c6a21b7a37f8bd39ea4c0b7ad437c1ed",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.9219673720660779,
+          "estimated_single_hit_object_fraction": 0.9879534060020512,
+          "frequency_at_least_10_fraction": 0.0008237168333981531,
+          "frequency_at_least_2_fraction": 0.012046593997948826,
+          "sampled_accesses": 1518147,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 8.0
+          },
+          "sampled_single_hit_objects": 1399682,
+          "sampled_unique_objects": 1416749
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.92904071323697,
+          "estimated_single_hit_object_fraction": 0.9880916559849312,
+          "frequency_at_least_10_fraction": 0.0007603469549830913,
+          "frequency_at_least_2_fraction": 0.011908344015068822,
+          "sampled_accesses": 1509288,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 7.0
+          },
+          "sampled_single_hit_objects": 1402190,
+          "sampled_unique_objects": 1419089
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.9267935056134358,
+          "estimated_single_hit_object_fraction": 0.9880737530322607,
+          "frequency_at_least_10_fraction": 0.0007640064922948009,
+          "frequency_at_least_2_fraction": 0.01192624696773921,
+          "sampled_accesses": 1514046,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 8.0
+          },
+          "sampled_single_hit_objects": 1403208,
+          "sampled_unique_objects": 1420145
+        }
+      },
+      "record_count": 1550193320,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "a3497665b9a347e51d5b1c448f86d6b2ab6dea5b6d07390e799d6612f39319ea",
+      "status": "passed",
+      "stored_bytes": 14125669039,
+      "trace": "cluster21",
+      "trace_sha256": "46a0b03f8dfc423f7a123ce5e28cddc329ed5e0fdf01f05c08949649497b93af",
+      "trace_stream_sha256": "c6ec717c2c1fdc5ce8f7db1cfd32b681dd78d7ffac4a8d80358a1bd166db4849",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "a52dd19053fb8eb36551c76f5ab072b4fede381c6c5241f185a98c761d7d07d0",
+      "elapsed_seconds": 23.232063764007762,
+      "exact_unique_objects_from_scan": 12231055,
+      "exact_wss_receipt_sha256": "cd8728d4933a8e1cc108f392a79e66dc4db5afa67a6cd66e2fee8ac7cfd88192",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 6.168481799551757e-05,
+          "estimated_single_hit_object_fraction": 0.0007463924365566429,
+          "frequency_at_least_10_fraction": 0.3950074639243656,
+          "frequency_at_least_2_fraction": 0.9992536075634434,
+          "sampled_accesses": 145903,
+          "sampled_frequency_quantiles": {
+            "p50": 8.0,
+            "p90": 20.0,
+            "p99": 66.0,
+            "p99_9": 191.8289999999979
+          },
+          "sampled_single_hit_objects": 9,
+          "sampled_unique_objects": 12058
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 9.682729238614725e-05,
+          "estimated_single_hit_object_fraction": 0.0012600806451612903,
+          "frequency_at_least_10_fraction": 0.401377688172043,
+          "frequency_at_least_2_fraction": 0.9987399193548387,
+          "sampled_accesses": 154915,
+          "sampled_frequency_quantiles": {
+            "p50": 8.0,
+            "p90": 20.0,
+            "p99": 65.96999999999935,
+            "p99_9": 247.58199999999852
+          },
+          "sampled_single_hit_objects": 15,
+          "sampled_unique_objects": 11904
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 4.1292453804067306e-05,
+          "estimated_single_hit_object_fraction": 0.0005064573309698658,
+          "frequency_at_least_10_fraction": 0.39680931881488984,
+          "frequency_at_least_2_fraction": 0.9994935426690301,
+          "sampled_accesses": 145305,
+          "sampled_frequency_quantiles": {
+            "p50": 8.0,
+            "p90": 20.0,
+            "p99": 65.53999999999905,
+            "p99_9": 225.6160000000018
+          },
+          "sampled_single_hit_objects": 6,
+          "sampled_unique_objects": 11847
+        }
+      },
+      "record_count": 156594627,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "3fec06f20e237a0f91560250db76b4662ab235582900fcbfd8e9c5cef1f124f0",
+      "status": "passed",
+      "stored_bytes": 822265463,
+      "trace": "cluster26",
+      "trace_sha256": "a52dd19053fb8eb36551c76f5ab072b4fede381c6c5241f185a98c761d7d07d0",
+      "trace_stream_sha256": "dde25e1b074442c4e98d14a5b6551f085a48d612db96d7bba1c52545cec3fb36",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "8c878af9b1bc0954bede75a248f60c9c6e177c7373a173ccbf3601a3a3adde28",
+      "elapsed_seconds": 183.86634386499645,
+      "exact_unique_objects_from_scan": 1258416526,
+      "exact_wss_receipt_sha256": "004f8f3656d22ae668d58cdd0a49c580433ac3bcd0249bf82467d903f8b4d7d2",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8774877750611247,
+          "estimated_single_hit_object_fraction": 0.9347467256158902,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06525327438410976,
+          "sampled_accesses": 1308800,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1148456,
+          "sampled_unique_objects": 1228628
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8758681275849705,
+          "estimated_single_hit_object_fraction": 0.9338269729147542,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06617302708524576,
+          "sampled_accesses": 1313603,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1150543,
+          "sampled_unique_objects": 1232073
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8769091850610153,
+          "estimated_single_hit_object_fraction": 0.9344183427100746,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06558165728992538,
+          "sampled_accesses": 1311227,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1149827,
+          "sampled_unique_objects": 1230527
+        }
+      },
+      "record_count": 1341176720,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "29150f7b9186220fff68855836db202f1ee8649207d8376c298195013d3ade50",
+      "status": "passed",
+      "stored_bytes": 10922150028,
+      "trace": "cluster31",
+      "trace_sha256": "8c878af9b1bc0954bede75a248f60c9c6e177c7373a173ccbf3601a3a3adde28",
+      "trace_stream_sha256": "8c99305f3caa4adc29a007db1262e415e50ccf663c22f0aacc930adcbcda12e7",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "44f22d98b877c48ce695f6ee052be407215b1f43cb1a62a7855d80615edf0c49",
+      "elapsed_seconds": 253.1138633019873,
+      "exact_unique_objects_from_scan": 127904403,
+      "exact_wss_receipt_sha256": "b88a3f6e0ca3ac3d78e494816fbe4367918d95a76d6c067d9b511a5ca04c4d68",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.022055279593367706,
+          "estimated_single_hit_object_fraction": 0.3151245009539996,
+          "frequency_at_least_10_fraction": 0.4766791194343344,
+          "frequency_at_least_2_fraction": 0.6848754990460004,
+          "sampled_accesses": 1782249,
+          "sampled_frequency_quantiles": {
+            "p50": 8.0,
+            "p90": 32.0,
+            "p99": 57.0,
+            "p99_9": 57.0
+          },
+          "sampled_single_hit_objects": 39308,
+          "sampled_unique_objects": 124738
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.02188402017721658,
+          "estimated_single_hit_object_fraction": 0.3135252144632406,
+          "frequency_at_least_10_fraction": 0.47768780566022606,
+          "frequency_at_least_2_fraction": 0.6864747855367594,
+          "sampled_accesses": 1786966,
+          "sampled_frequency_quantiles": {
+            "p50": 8.0,
+            "p90": 32.0,
+            "p99": 57.0,
+            "p99_9": 57.0
+          },
+          "sampled_single_hit_objects": 39106,
+          "sampled_unique_objects": 124730
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.022187068076734335,
+          "estimated_single_hit_object_fraction": 0.3160852728715856,
+          "frequency_at_least_10_fraction": 0.4762885936710789,
+          "frequency_at_least_2_fraction": 0.6839147271284144,
+          "sampled_accesses": 1776936,
+          "sampled_frequency_quantiles": {
+            "p50": 8.0,
+            "p90": 32.0,
+            "p99": 57.0,
+            "p99_9": 57.0
+          },
+          "sampled_single_hit_objects": 39425,
+          "sampled_unique_objects": 124729
+        }
+      },
+      "record_count": 1828228908,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "46f100cd489161eba4890d3673776d97552fd0640ac6ecae0fd9c96d29141522",
+      "status": "passed",
+      "stored_bytes": 5649063065,
+      "trace": "cluster35",
+      "trace_sha256": "44f22d98b877c48ce695f6ee052be407215b1f43cb1a62a7855d80615edf0c49",
+      "trace_stream_sha256": "c8da7ab77e416441f6d2dc0058d688e1e9cab4b00abc2d0e9878a0f5b0aba959",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "68e34cba250b3718a98989e72ace48ea47e3e623be9d7649bee1c7cc4e33bce8",
+      "elapsed_seconds": 195.67281902005197,
+      "exact_unique_objects_from_scan": 1259566139,
+      "exact_wss_receipt_sha256": "f6e35434c7ea81204fc58d9512b519af1388a2ab1673e70ee5a0df62c14c121e",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8765024476696551,
+          "estimated_single_hit_object_fraction": 0.9341873747707012,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06581262522929882,
+          "sampled_accesses": 1309613,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1147879,
+          "sampled_unique_objects": 1228746
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8759385471925246,
+          "estimated_single_hit_object_fraction": 0.9338669952738367,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.0661330047261634,
+          "sampled_accesses": 1313333,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1150399,
+          "sampled_unique_objects": 1231866
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8761804810844436,
+          "estimated_single_hit_object_fraction": 0.9340044733628249,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06599552663717513,
+          "sampled_accesses": 1310165,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1147941,
+          "sampled_unique_objects": 1229053
+        }
+      },
+      "record_count": 1342423951,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "5cac231c0b4ae6bdef5c092d64a6b388807117440d216c0f5311978bbd1da2d7",
+      "status": "passed",
+      "stored_bytes": 12848828452,
+      "trace": "cluster38",
+      "trace_sha256": "68e34cba250b3718a98989e72ace48ea47e3e623be9d7649bee1c7cc4e33bce8",
+      "trace_stream_sha256": "895d7f8b49ad0ec2f608a6b2050c2bf48c7642f370d244750fc737e1948ff2f9",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "98332655b69d46dd7cfb9c00cce177e34515ddb7207f7a4828f0c9b3bd5ff3a2",
+      "elapsed_seconds": 201.3658841549768,
+      "exact_unique_objects_from_scan": 1247278611,
+      "exact_wss_receipt_sha256": "04bc96f20f609234448b5bf67d44640b6b3ec3d55258441543162de0d892174b",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.876716919987888,
+          "estimated_single_hit_object_fraction": 0.9343091764671106,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06569082353288934,
+          "sampled_accesses": 1297891,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1137883,
+          "sampled_unique_objects": 1217887
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8770307785899348,
+          "estimated_single_hit_object_fraction": 0.9344873707918405,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06551262920815942,
+          "sampled_accesses": 1295316,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1136032,
+          "sampled_unique_objects": 1215674
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.8764440297013542,
+          "estimated_single_hit_object_fraction": 0.9341541936008022,
+          "frequency_at_least_10_fraction": 0.0,
+          "frequency_at_least_2_fraction": 0.06584580639919774,
+          "sampled_accesses": 1298796,
+          "sampled_frequency_quantiles": {
+            "p50": 1.0,
+            "p90": 1.0,
+            "p99": 2.0,
+            "p99_9": 2.0
+          },
+          "sampled_single_hit_objects": 1138322,
+          "sampled_unique_objects": 1218559
+        }
+      },
+      "record_count": 1329229014,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "f7bfd1281bc9dc6920e427c83026b0f9c33343578b25b2d2a047b1b74ca1295c",
+      "status": "passed",
+      "stored_bytes": 12198399353,
+      "trace": "cluster39",
+      "trace_sha256": "98332655b69d46dd7cfb9c00cce177e34515ddb7207f7a4828f0c9b3bd5ff3a2",
+      "trace_stream_sha256": "aa5dfa06b76c760f31d1371663ac34aa61d5493f93f1c0fad9c00044c2901485",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "8570551714c0fafba3202b6800c3d89fe23e24dd618b7a650a249b3513358b8f",
+      "elapsed_seconds": 38.62717738101492,
+      "exact_unique_objects_from_scan": 65513633,
+      "exact_wss_receipt_sha256": "cc0564133a6116d92a415b8c940592913fea7d8bb296c593a6f963d9ce63ec7b",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.11447849065402402,
+          "estimated_single_hit_object_fraction": 0.36791245160484576,
+          "frequency_at_least_10_fraction": 0.026148994629699013,
+          "frequency_at_least_2_fraction": 0.6320875483951542,
+          "sampled_accesses": 205864,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 4.0,
+            "p99": 19.0,
+            "p99_9": 195.0
+          },
+          "sampled_single_hit_objects": 23567,
+          "sampled_unique_objects": 64056
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.11191258696487259,
+          "estimated_single_hit_object_fraction": 0.37104940406931036,
+          "frequency_at_least_10_fraction": 0.02762665492625554,
+          "frequency_at_least_2_fraction": 0.6289505959306897,
+          "sampled_accesses": 210861,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 4.0,
+            "p99": 19.0,
+            "p99_9": 145.41799999999057
+          },
+          "sampled_single_hit_objects": 23598,
+          "sampled_unique_objects": 63598
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.11506531148925551,
+          "estimated_single_hit_object_fraction": 0.373780202650039,
+          "frequency_at_least_10_fraction": 0.027186282151208108,
+          "frequency_at_least_2_fraction": 0.626219797349961,
+          "sampled_accesses": 208386,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 4.0,
+            "p99": 19.0,
+            "p99_9": 167.10600000001432
+          },
+          "sampled_single_hit_objects": 23978,
+          "sampled_unique_objects": 64150
+        }
+      },
+      "record_count": 227773739,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "6a9b3473daf824646c95bd54a08d8500d06f6525d9718f2ba096427c216f709d",
+      "status": "passed",
+      "stored_bytes": 1782789537,
+      "trace": "cluster45",
+      "trace_sha256": "8570551714c0fafba3202b6800c3d89fe23e24dd618b7a650a249b3513358b8f",
+      "trace_stream_sha256": "b7edbe587016117286ef1a72408cbe9bc6d5540bf934d6a7690ca87d61cd6e15",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "1b303f6e90981a4eadec5f8a0630c038c3ebace54bd3c71b09a6f27e8cc2cb49",
+      "elapsed_seconds": 201.61763489001896,
+      "exact_unique_objects_from_scan": 223122010,
+      "exact_wss_receipt_sha256": "34bb253e00150a706745b7121b5087a706d767d8a8acc6e4f4096358f047a590",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.07251870333151549,
+          "estimated_single_hit_object_fraction": 0.36997515653218194,
+          "frequency_at_least_10_fraction": 0.08663586443350477,
+          "frequency_at_least_2_fraction": 0.6300248434678181,
+          "sampled_accesses": 1113037,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 8.0,
+            "p99": 61.0,
+            "p99_9": 228.0
+          },
+          "sampled_single_hit_objects": 80716,
+          "sampled_unique_objects": 218166
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.07331861531903523,
+          "estimated_single_hit_object_fraction": 0.37032718324924596,
+          "frequency_at_least_10_fraction": 0.0859068351780525,
+          "frequency_at_least_2_fraction": 0.629672816750754,
+          "sampled_accesses": 1100239,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 8.0,
+            "p99": 58.0,
+            "p99_9": 231.17199999999139
+          },
+          "sampled_single_hit_objects": 80668,
+          "sampled_unique_objects": 217829
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.07282307810951152,
+          "estimated_single_hit_object_fraction": 0.36967102401501795,
+          "frequency_at_least_10_fraction": 0.08702181726608824,
+          "frequency_at_least_2_fraction": 0.630328975984982,
+          "sampled_accesses": 1108687,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 8.0,
+            "p99": 59.0,
+            "p99_9": 214.0
+          },
+          "sampled_single_hit_objects": 80738,
+          "sampled_unique_objects": 218405
+        }
+      },
+      "record_count": 1129939853,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "94d929930e2ae9f282a7783286d506179653dc1ff83d40a04af320df8494335a",
+      "status": "passed",
+      "stored_bytes": 11959750072,
+      "trace": "cluster48",
+      "trace_sha256": "1b303f6e90981a4eadec5f8a0630c038c3ebace54bd3c71b09a6f27e8cc2cb49",
+      "trace_stream_sha256": "5bacf8b41126b1ecd73f3769254780c561ba1252f776f4858cb38e1945d5629f",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "993e3e734c0f79179c0eb897aa6188760b76dfaead9b82f3033c541efc8b8e9e",
+      "elapsed_seconds": 142.30621208494995,
+      "exact_unique_objects_from_scan": 1594452,
+      "exact_wss_receipt_sha256": "9f7f21404571f6d593aba44259f0950e10998a31fafcd54ce712769150d8f859",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 1.1986048239848815e-05,
+          "estimated_single_hit_object_fraction": 0.005948446794448116,
+          "frequency_at_least_10_fraction": 0.929279576999339,
+          "frequency_at_least_2_fraction": 0.9940515532055518,
+          "sampled_accesses": 750873,
+          "sampled_frequency_quantiles": {
+            "p50": 105.0,
+            "p90": 1196.7999999999997,
+            "p99": 6796.8399999999565,
+            "p99_9": 16143.400000000016
+          },
+          "sampled_single_hit_objects": 9,
+          "sampled_unique_objects": 1513
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 1.9845890048476893e-05,
+          "estimated_single_hit_object_fraction": 0.009727626459143969,
+          "frequency_at_least_10_fraction": 0.9234760051880675,
+          "frequency_at_least_2_fraction": 0.9902723735408561,
+          "sampled_accesses": 755824,
+          "sampled_frequency_quantiles": {
+            "p50": 102.5,
+            "p90": 1365.8000000000002,
+            "p99": 5397.5499999999965,
+            "p99_9": 9469.536000000018
+          },
+          "sampled_single_hit_objects": 15,
+          "sampled_unique_objects": 1542
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 1.691857998453902e-05,
+          "estimated_single_hit_object_fraction": 0.008155583437892095,
+          "frequency_at_least_10_fraction": 0.9196988707653702,
+          "frequency_at_least_2_fraction": 0.9918444165621079,
+          "sampled_accesses": 768386,
+          "sampled_frequency_quantiles": {
+            "p50": 97.0,
+            "p90": 1175.1000000000001,
+            "p99": 5854.5799999999945,
+            "p99_9": 18486.081999999962
+          },
+          "sampled_single_hit_objects": 13,
+          "sampled_unique_objects": 1594
+        }
+      },
+      "record_count": 799295267,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "47d5b7ed1f537fcd128456f5f339a88dc5bac3cfda90c43e7f442f10be4ac7be",
+      "status": "passed",
+      "stored_bytes": 5381753726,
+      "trace": "cluster49",
+      "trace_sha256": "993e3e734c0f79179c0eb897aa6188760b76dfaead9b82f3033c541efc8b8e9e",
+      "trace_stream_sha256": "d47266af28fae1439d826301e3ffd88799c9bb114de0c7c487e0ce2840fe2860",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "7279aae2e6ec075d85ca44c0708d306c243fb33cefb6dbf7c182427b024f7ce0",
+      "elapsed_seconds": 26.730782587022986,
+      "exact_unique_objects_from_scan": 2658481,
+      "exact_wss_receipt_sha256": "baa7a163d9a29f4d199264a3622ed8c8d3ed4cebfb73f722179d64a1f21ac64e",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0012698149224001992,
+          "estimated_single_hit_object_fraction": 0.059602649006622516,
+          "frequency_at_least_10_fraction": 0.5044799376704324,
+          "frequency_at_least_2_fraction": 0.9403973509933775,
+          "sampled_accesses": 120490,
+          "sampled_frequency_quantiles": {
+            "p50": 10.0,
+            "p90": 119.0,
+            "p99": 561.380000000001,
+            "p99_9": 1233.340000000002
+          },
+          "sampled_single_hit_objects": 153,
+          "sampled_unique_objects": 2567
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.001231544627475547,
+          "estimated_single_hit_object_fraction": 0.0653817082388511,
+          "frequency_at_least_10_fraction": 0.5117157974300831,
+          "frequency_at_least_2_fraction": 0.9346182917611489,
+          "sampled_accesses": 140474,
+          "sampled_frequency_quantiles": {
+            "p50": 10.0,
+            "p90": 138.5,
+            "p99": 568.2000000000007,
+            "p99_9": 1662.7650000000026
+          },
+          "sampled_single_hit_objects": 173,
+          "sampled_unique_objects": 2646
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.001021075532894649,
+          "estimated_single_hit_object_fraction": 0.05734632683658171,
+          "frequency_at_least_10_fraction": 0.5412293853073463,
+          "frequency_at_least_2_fraction": 0.9426536731634183,
+          "sampled_accesses": 149842,
+          "sampled_frequency_quantiles": {
+            "p50": 12.0,
+            "p90": 154.30000000000018,
+            "p99": 670.6299999999992,
+            "p99_9": 1495.853000000037
+          },
+          "sampled_single_hit_objects": 153,
+          "sampled_unique_objects": 2668
+        }
+      },
+      "record_count": 139655585,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "04c81186ceeffcf81f2509f27d345e15be302c097fbfd561f5006edb8af2bf61",
+      "status": "passed",
+      "stored_bytes": 1095556692,
+      "trace": "cluster50",
+      "trace_sha256": "7279aae2e6ec075d85ca44c0708d306c243fb33cefb6dbf7c182427b024f7ce0",
+      "trace_stream_sha256": "a961ad43cec57308de2202d1016a11a591e2efbd2ce4f5cbf4d476c04d7c2f9f",
+      "zero_size_count": 0
+    },
+    {
+      "claim_boundary": "exploratory trace diagnostic on selected local inputs; sampled locality is not a causal explanation of policy outcomes",
+      "compressed_sha256_revalidated": "8f44e69788950caf20fdd7de5988b417f291b2cf0558724d15e4ba471487f632",
+      "elapsed_seconds": 43.34602579200873,
+      "exact_unique_objects_from_scan": 7263330,
+      "exact_wss_receipt_sha256": "8a649b5b92f034fed577750a822157387ca501435ae14f7903e4042b416054c8",
+      "per_seed": {
+        "42": {
+          "estimated_access_fraction_to_single_hit_objects": 0.004009463779371128,
+          "estimated_single_hit_object_fraction": 0.094414516586334,
+          "frequency_at_least_10_fraction": 0.18585199886589168,
+          "frequency_at_least_2_fraction": 0.905585483413666,
+          "sampled_accesses": 166107,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 21.0,
+            "p99": 294.9400000000005,
+            "p99_9": 3383.624000000069
+          },
+          "sampled_single_hit_objects": 666,
+          "sampled_unique_objects": 7054
+        },
+        "43": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0036453067358928814,
+          "estimated_single_hit_object_fraction": 0.09415584415584416,
+          "frequency_at_least_10_fraction": 0.1932523997741389,
+          "frequency_at_least_2_fraction": 0.9058441558441559,
+          "sampled_accesses": 182975,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 24.0,
+            "p99": 289.1700000000001,
+            "p99_9": 3161.000000000371
+          },
+          "sampled_single_hit_objects": 667,
+          "sampled_unique_objects": 7084
+        },
+        "44": {
+          "estimated_access_fraction_to_single_hit_objects": 0.0026617936335937235,
+          "estimated_single_hit_object_fraction": 0.09774019132122556,
+          "frequency_at_least_10_fraction": 0.1860529599334535,
+          "frequency_at_least_2_fraction": 0.9022598086787744,
+          "sampled_accesses": 264859,
+          "sampled_frequency_quantiles": {
+            "p50": 2.0,
+            "p90": 22.0,
+            "p99": 297.7600000000002,
+            "p99_9": 5502.675999999966
+          },
+          "sampled_single_hit_objects": 705,
+          "sampled_unique_objects": 7213
+        }
+      },
+      "record_count": 246508262,
+      "sampling": {
+        "chronology": "full trace, original order, full reader-visible stream",
+        "hash": "SplitMix64(object_id + seed + 0x9E3779B97F4A7C15), select hash % 1024 == 0",
+        "nominal_rate": 0.0009765625,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "unit": "object ID; every access to selected IDs remains in the measured sequence",
+        "zero_size_rows": "excluded to match the pinned artifact reader"
+      },
+      "source_receipt_sha256": "77a739713e5cc25a541dc6e7fe00549bd6d2a7a59461540aaa9e04cac87a8a13",
+      "status": "passed",
+      "stored_bytes": 1680303310,
+      "trace": "cluster53",
+      "trace_sha256": "8f44e69788950caf20fdd7de5988b417f291b2cf0558724d15e4ba471487f632",
+      "trace_stream_sha256": "0d922407c2a517e823567cac2c6c2b27ee3f3555a991b5d1f4c32a8c541888af",
+      "zero_size_count": 0
+    }
+  ],
+  "script_sha256": "eff7218636e708963bd155b27119de36ae8fd1c4733bae92241ccb3e0204384b",
+  "status": "passed",
+  "trace_ids": [
+    "cluster3",
+    "cluster7",
+    "cluster8",
+    "cluster10",
+    "cluster13",
+    "cluster21",
+    "cluster26",
+    "cluster31",
+    "cluster35",
+    "cluster38",
+    "cluster39",
+    "cluster45",
+    "cluster48",
+    "cluster49",
+    "cluster50",
+    "cluster53"
+  ]
+}

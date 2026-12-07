@@ -1,0 +1,6 @@
+{
+  "image": "local_results/trace_frequency_all16_scatter.png",
+  "inspection": "Viewed final PNG after the second byte-identical regeneration. All 16 trace markers and labels are present; the cluster31/38/39 near-overlapping points have separated labels; axes, units, zero line, title, and scope caveat are readable; no clipping observed.",
+  "sha256": "546064a95498099e264281a8744fc2c0bbddac177d6d2ca88869ca43abacf3c6",
+  "status": "passed"
+}
