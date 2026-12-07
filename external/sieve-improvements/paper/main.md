@@ -16,7 +16,7 @@ already marked visited, recovers the miss ratio SIEVE leaves on the table in sma
 before any evaluation, the finalist chosen on development data (a fingerprint table of 0.5 times the cache; we
 skipped the protocol's validation step) failed its sealed test, because one Wikipedia trace lost 4.5% at the 10% cache. Diagnostic counters show why: there, each
 wasted re-admission costs about one other hit, while on traces that gain it costs far less, or the re-admissions
-free a stuck hand. The smaller 0.25 table, which looked best after the seal, was tested again on 15 new traces in
+free a stuck hand (our inference). The smaller 0.25 table, which looked best after the seal, was tested again on 15 new traces in
 three families. It gained on 29 of 30 cells and lost at most 1.2%, but its median gain at a 0.1% cache was +0.64%,
 below both pre-declared rules, so it also fails. On a pre-declared panel of 21 traces from families the SIEVE paper
 never used, the same table never lost and gained a median +9.1% on university web caches. The ghost is a safe,
@@ -40,12 +40,12 @@ already visited, so it receives the extra trip through the queue that FIFO would
 This paper makes five contributions:
 
 * A replication of the SIEVE paper's public-trace and synthetic results in the authors' own simulator, with
-  paper values and ours reported separately and every discrepancy explained (§4).
+  paper values and ours reported separately and each discrepancy explained or marked open (§4).
 * A measured map of where SIEVE loses, to which policy and by how much, against eleven online policies and
   against Belady's offline optimum (§5).
 * A pre-registered test of the ghost, with a per-request differential test against an independent model, off
   controls, and mutants showing that the test can fail (§6). Its frozen finalist fails the sealed rules (§8), and
-  counters on every re-admitted object explain the losing trace.
+  counters on every re-admitted object account for the losing trace's loss.
 * A second sealed test of the post hoc favourite on 15 new traces, which also fails, and a 21-trace panel from four
   families outside the SIEVE paper, with no losses (§9, §10).
 * A comparison with S3-FIFO and TwoQ in the same simulator, including S3-FIFO's own parameter sweep (§12).
@@ -143,7 +143,7 @@ failure there (−0.012 and −0.080 against −0.182 on the full trace). If the
 clusters, it lifts our 0.1% union mean by about 0.012, roughly the 0.010 gap; without cluster 50, by only 0.002. The ordering of the
 eleven policies, which is what the paper's claims rest on, is preserved (rank correlation 0.991 and 0.982). Fig. 1
 of [1] averages 1,559 traces, 82% of them proprietary, so its means cannot be reproduced on public traces; we do not
-compare them. This reproduced SIEVE is the baseline for every result that follows.
+compare them.
 
 ## 5. Where SIEVE leaves performance on the table
 
@@ -260,9 +260,9 @@ similar shares of objects that pay off (0.59 against 0.65 rescued per wasted at 
 14%, has the lowest ratio of all. What separates them is κ. On `wiki_2019u` at 10% each wasted lap costs about one
 other hit (κ ≈ 1.1), so the cost exceeds the rescues. On `wiki_2019t` it costs 0.16-0.30. On Twitter 41 κ is
 negative: almost every re-admitted object is hit before the hand returns, and the gain reaches objects the ghost never
-touched, because visited re-admissions move the hand away from the head, where it was evicting new objects at once.
+touched. We infer, but did not measure, that visited re-admissions move the hand away from the head, where it was evicting new objects at once.
 (There, the redundant/rescued split, which assumes the hand would have followed the same path, does not hold.)
-The ghost pays where SIEVE's failure is the stuck hand, and costs where SIEVE's retained set is already valuable.
+The ghost appears to pay where SIEVE's failure is the stuck hand, and costs where SIEVE's retained set is already valuable.
 
 Table: Fate of re-admitted objects (post hoc diagnostic runs, each reproducing the study binary's miss count exactly). Shares are of all re-admissions. {#tab:diag}
 
@@ -353,7 +353,7 @@ percent, less than either rule demands.
 ![Same table size, same cell: reduction from the exact FIFO ghost (x) and the fingerprint table (y). Points above the diagonal favour fingerprints.](fp_vs_exact.pdf){#fig:fpexact}
 
 On the 18 development cells the two ghosts were within hundredths of a percent (median difference +0.026% at 0.25 and
-+0.031% at 0.5, in favour of exact IDs), which earlier drafts read as "the same policy". The corrected panel says otherwise (@fig:fpexact). The
++0.031% at 0.5, in favour of exact IDs). The corrected panel says otherwise (@fig:fpexact). The
 median difference is 0.15 points at 0.25, but 16 of 42 cells differ by more than half a point, and the largest
 difference is 26.2 points (`fiu_webmail` at 10%: +37.7% with fingerprints against +11.5% with exact IDs). The
 fingerprint table's random, long-tailed retention keeps some victims far longer than a FIFO of the same size. On
@@ -428,18 +428,19 @@ was found by recomputing from saved records; the artifact's errata file lists ev
 
 **Limitations.** Simulation only; object miss ratio with sizes ignored; no throughput or concurrency measurement;
 Twitter clusters in both sealed sets are 1-in-10 samples, which can hide SIEVE's tiny-cache failure (§4) and so understate the ghost's gain; the second set's Twitter comparison runs were not made;
-synthetic workloads were not evaluated.
+the ghost was not evaluated on synthetic workloads; LHD, the 10% Twitter mean and CACHEUS on `wiki_2016u` remain
+unexplained (§4).
 
-**Why we do not attempt a learner.** LHD and CACHEUS are the strongest small-cache competitors, but a learned policy
-fits parameters to a workload. Testing one fairly needs a training split this study does not have, and its cost is
-not a fixed number of bits per slot.
+**Why not a learner.** LHD and CACHEUS are the strongest small-cache competitors, but testing a learned policy
+fairly needs a training split this study lacks, and its cost is not a fixed number of bits per slot.
 
-**Future work.** First, a rule that predicts the ghost's sign before running it: κ and the share of redundant
-re-admissions are measurable online, so a ghost could switch itself off where a wasted lap is expensive. Second, a ghost whose
+**Future work.** First, a switch that turns the ghost off where it costs. The shares a running ghost cache can count
+are nearly equal on the losing and the gaining Wiki trace (@tab:diag); only κ separates them, and κ needs plain
+SIEVE's misses on the same requests, so a switch must simulate both policies online, e.g. on sampled keys. Second, a ghost whose
 retention is chosen deliberately: the fingerprint table's long-tailed retention beat exact recall on 13 of 16
 differing cells, which suggests that retention, not size, is the parameter to design. Third, combining the ghost
-with an admission filter in the spirit of TwoQ, which is where the remaining small-cache gap to the best online
-policy is concentrated. Fourth, measuring the hit-path cost in a concurrent cache, which this study did not do.
+with an admission filter in the spirit of TwoQ, the best policy on Twitter 29, where the ghost closes only 3-4%
+of the gap (§8).
 
 ## 15. Conclusion
 
