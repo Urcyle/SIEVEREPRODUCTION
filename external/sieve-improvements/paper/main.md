@@ -13,8 +13,8 @@ results in the authors' simulator: our SIEVE points on the six public Meta CDN a
 within 0.002 of the paper's, and the ordering of eleven policies on Twitter matches (rank correlation 0.99 and 0.98).
 We then asked whether a *ghost*, a bounded memory of recently evicted object IDs that re-inserts a returning object
 already marked visited, recovers the miss ratio SIEVE leaves on the table in small caches. Under a protocol frozen
-before any evaluation, the finalist chosen on development data (a fingerprint table of 0.5 times the cache) failed
-its sealed test, because one Wikipedia trace lost 4.5% at the 10% cache. Diagnostic counters show why: there, each
+before any evaluation, the finalist chosen on development data (a fingerprint table of 0.5 times the cache; we
+skipped the protocol's validation step) failed its sealed test, because one Wikipedia trace lost 4.5% at the 10% cache. Diagnostic counters show why: there, each
 wasted re-admission costs about one other hit, while on traces that gain it costs far less, or the re-admissions
 free a stuck hand. The smaller 0.25 table, which looked best after the seal, was tested again on 15 new traces in
 three families. It gained on 29 of 30 cells and lost at most 1.2%, but its median gain at a 0.1% cache was +0.64%,
@@ -406,19 +406,25 @@ returned less than the static table it adapts at both ranges tried.
 ## 14. Discussion, limitations and future work
 
 **What held.** On held-out data the ghost repairs SIEVE's tiny-cache failure where that failure is early eviction of
-returning objects. Examples: `twitter_cluster41` goes from worse than FIFO to better, the Tencent gap is three-quarters
-closed, and the 21-trace panel has no losses.
+returning objects: `twitter_cluster41` goes from worse than FIFO to better, the 0.25 table closes 53-77% of SIEVE's
+0.1%-cache gap to the best online policy on Tencent and Twitter 41 (§8), and the 21-trace panel has no losses.
 
 **What did not.** The pre-registered finalist failed Rule A, and Rule B as worded. The Wiki sign reversal was not
 predicted, and our pre-stated explanation for it was wrong (§8). The 0.25 table, re-tested on 15 new traces, failed
 both rules on the size of its gain, not on losses (§10). Adaptation, the victim rule and the probationary segment are
 negatives on traces where SIEVE already works.
 
-**Our own errors, and how they were caught.** The generalization caches were sized from the wrong count. The
-"share of gap" figures first mixed denominators and traces. The sealed rule script pooled the two cache sizes into
-one mean and skipped a Rule B condition. An earlier PDF build dropped every minus sign. A large-cache headroom table mis-stated its maximum. Four
-references were wrong. Each was found by recomputing a claim from saved records, and each is listed with its
-correction in the errata file of the artifact.
+**Why a working repair failed the rules.** The ghost targets one failure, but both rules ask for a median gain over
+mixed traces. Where the failure is absent there is little to recover, so the median reflects how many traces have it
+as much as how well the ghost repairs it. A rule matched to this targeted claim must be pre-registered and tested on
+fresh traces; we do not re-read these rules after the fact.
+
+**Our own errors, and how they were caught.** We skipped the protocol's validation step, which held a second Wiki
+trace, and froze the finalist from development data with one, without recording the omission (§7). The
+generalization caches were sized from the wrong count. The "share of gap" figures first mixed denominators and
+traces. The sealed rule script pooled the two cache sizes into one mean and skipped a Rule B condition. An earlier
+PDF build dropped every minus sign, a headroom table mis-stated its maximum, and four references were wrong. Each
+was found by recomputing from saved records; the artifact's errata file lists every correction.
 
 **Limitations.** Simulation only; object miss ratio with sizes ignored; no throughput or concurrency measurement;
 Twitter clusters in both sealed sets are 1-in-10 samples, which can hide SIEVE's tiny-cache failure (§4) and so understate the ghost's gain; the second set's Twitter comparison runs were not made;
@@ -438,12 +444,11 @@ policy is concentrated. Fourth, measuring the hit-path cost in a concurrent cach
 ## 15. Conclusion
 
 A ghost list re-admits recently evicted objects as visited and leaves SIEVE's lock-free hit path intact. Under a
-protocol frozen in advance, the finalist chosen on development data failed its sealed test because of one Wiki
-trace, where each wasted re-admission cost about one other hit. The smaller 0.25 table, re-tested on 15 new traces,
-gained on 29 of 30 cells and never lost more than 1.2%, but its median small-cache gain of +0.64% fell short of both
-rules, so it fails too. Those are the confirmatory results. What remains is a cheap, safe repair (8.25 bits per slot)
-that pays well where SIEVE's small-cache deficit comes from evicting objects that return soon: +14% on one Twitter
-cluster, +9.1% median on university web caches. It does not make SIEVE better in general, and it does not reach a
+protocol frozen in advance, the finalist failed its sealed test on one Wiki trace, where each wasted re-admission
+cost about one other hit; the 0.25 table, re-tested on 15 new traces, gained on 29 of 30 cells and never lost more
+than 1.2%, but its median small-cache gain of +0.64% fell short of both rules. What remains is a cheap, safe repair
+(8.25 bits per slot) where SIEVE's small-cache deficit comes from evicting objects that return soon: +14% on one
+Twitter cluster, +9.1% median on university web caches. It does not make SIEVE better in general, nor reach a
 well-tuned S3-FIFO.
 
 ## Acknowledgments

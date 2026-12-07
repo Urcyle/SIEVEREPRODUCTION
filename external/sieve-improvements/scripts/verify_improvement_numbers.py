@@ -472,7 +472,7 @@ def corrected_checks(head: list[dict]) -> None:
     # The paper states the corrected values.
     if PAPER.is_file():
         text = PAPER.read_text()
-        for token in ("+9.14%", "+1.33%", "+1.14%", "−0.415%", "−4.511%", "+3.148%", "53%", "76-77%",
+        for token in ("+9.14%", "+1.33%", "+1.14%", "−0.415%", "−4.511%", "+3.148%", "53%", "76-77%", "53-77%",
                       "+6.91%", "40 of 42", "24.57%"):
             flat = " ".join(text.split())
             check(f"paper states {token}", True, token in flat)
