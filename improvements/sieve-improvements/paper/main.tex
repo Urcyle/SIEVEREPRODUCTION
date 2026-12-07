@@ -16,7 +16,7 @@
 \maketitle
 \thispagestyle{plain}\pagestyle{plain}
 \begin{abstract}
-SIEVE evicts with one FIFO queue, one moving hand and one visited bit per object. We reproduced its published results in the authors' simulator: our SIEVE points on the six public Meta CDN and Wiki traces of its Figure 4 lie within 0.002 of the paper's, and the ordering of eleven policies on Twitter matches (rank correlation 0.99 and 0.98). We then asked whether a \emph{ghost}, a bounded memory of recently evicted object IDs that re-inserts a returning object already marked visited, recovers the miss ratio SIEVE leaves on the table in small caches. Under a protocol frozen before any evaluation, the finalist chosen on development data (a fingerprint table of 0.5 times the cache) failed its sealed test, because one Wikipedia trace lost 4.5\% at the 10\% cache. Diagnostic counters show why: there, each wasted re-admission costs about one other hit, while on traces that gain it costs far less, or the re-admissions free a stuck hand. The smaller 0.25 table, which looked best after the seal, was tested again on 15 new traces in three families. It gained on 29 of 30 cells and lost at most 1.2\%, but its median gain at a 0.1\% cache was +0.64\%, below both pre-declared rules, so it also fails. On a pre-declared panel of 21 traces from families the SIEVE paper never used, the same table never lost and gained a median +9.1\% on university web caches. The ghost is a safe, cheap repair where SIEVE evicts returning objects too early; it is not a general improvement. We report negatives and our own errors in full.
+SIEVE evicts with one FIFO queue, one moving hand and one visited bit per object. We reproduced its published results in the authors' simulator: our SIEVE points on the six public Meta CDN and Wiki traces of its Figure 4 lie within 0.002 of the paper's, and the ordering of eleven policies on Twitter matches (rank correlation 0.99 and 0.98). We then asked whether a \emph{ghost}, a bounded memory of recently evicted object IDs that re-inserts a returning object already marked visited, recovers the miss ratio SIEVE leaves on the table in small caches. Under a protocol frozen before any evaluation, the finalist chosen on development data (a fingerprint table of 0.5 times the cache; we skipped the protocol's validation step) failed its sealed test, because one Wikipedia trace lost 4.5\% at the 10\% cache. Diagnostic counters show why: there, each wasted re-admission costs about one other hit, while on traces that gain it costs far less, or the re-admissions free a stuck hand. The smaller 0.25 table, which looked best after the seal, was tested again on 15 new traces in three families. It gained on 29 of 30 cells and lost at most 1.2\%, but its median gain at a 0.1\% cache was +0.64\%, below both pre-declared rules, so it also fails. On a pre-declared panel of 21 traces from families the SIEVE paper never used, the same table never lost and gained a median +9.1\% on university web caches. The ghost is a safe, cheap repair where SIEVE evicts returning objects too early; it is not a general improvement. We report negatives and our own errors in full.
 \end{abstract}
 \section{Introduction}
 
@@ -282,11 +282,13 @@ Its default can fail badly at small caches, though. On \texttt{twitter\_cluster2
 
 \section{Discussion, limitations and future work}
 
-\textbf{What held.} On held-out data the ghost repairs SIEVE's tiny-cache failure where that failure is early eviction of returning objects. Examples: \texttt{twitter\_cluster41} goes from worse than FIFO to better, the Tencent gap is three-quarters closed, and the 21-trace panel has no losses.
+\textbf{What held.} On held-out data the ghost repairs SIEVE's tiny-cache failure where that failure is early eviction of returning objects: \texttt{twitter\_cluster41} goes from worse than FIFO to better, the 0.25 table closes 53-77\% of SIEVE's 0.1\%-cache gap to the best online policy on Tencent and Twitter 41 (\S8), and the 21-trace panel has no losses.
 
 \textbf{What did not.} The pre-registered finalist failed Rule A, and Rule B as worded. The Wiki sign reversal was not predicted, and our pre-stated explanation for it was wrong (\S8). The 0.25 table, re-tested on 15 new traces, failed both rules on the size of its gain, not on losses (\S10). Adaptation, the victim rule and the probationary segment are negatives on traces where SIEVE already works.
 
-\textbf{Our own errors, and how they were caught.} The generalization caches were sized from the wrong count. The "share of gap" figures first mixed denominators and traces. The sealed rule script pooled the two cache sizes into one mean and skipped a Rule B condition. An earlier PDF build dropped every minus sign. A large-cache headroom table mis-stated its maximum. Four references were wrong. Each was found by recomputing a claim from saved records, and each is listed with its correction in the errata file of the artifact.
+\textbf{Why a working repair failed the rules.} The ghost targets one failure, but both rules ask for a median gain over mixed traces. Where the failure is absent there is little to recover, so the median reflects how many traces have it as much as how well the ghost repairs it. A rule matched to this targeted claim must be pre-registered and tested on fresh traces; we do not re-read these rules after the fact.
+
+\textbf{Our own errors, and how they were caught.} We skipped the protocol's validation step, which held a second Wiki trace, and froze the finalist from development data with one, without recording the omission (\S7). The generalization caches were sized from the wrong count. The "share of gap" figures first mixed denominators and traces. The sealed rule script pooled the two cache sizes into one mean and skipped a Rule B condition. An earlier PDF build dropped every minus sign, a headroom table mis-stated its maximum, and four references were wrong. Each was found by recomputing from saved records; the artifact's errata file lists every correction.
 
 \textbf{Limitations.} Simulation only; object miss ratio with sizes ignored; no throughput or concurrency measurement; Twitter clusters in both sealed sets are 1-in-10 samples, which can hide SIEVE's tiny-cache failure (\S4) and so understate the ghost's gain; the second set's Twitter comparison runs were not made; synthetic workloads were not evaluated.
 
@@ -296,27 +298,27 @@ Its default can fail badly at small caches, though. On \texttt{twitter\_cluster2
 
 \section{Conclusion}
 
-A ghost list re-admits recently evicted objects as visited and leaves SIEVE's lock-free hit path intact. Under a protocol frozen in advance, the finalist chosen on development data failed its sealed test because of one Wiki trace, where each wasted re-admission cost about one other hit. The smaller 0.25 table, re-tested on 15 new traces, gained on 29 of 30 cells and never lost more than 1.2\%, but its median small-cache gain of +0.64\% fell short of both rules, so it fails too. Those are the confirmatory results. What remains is a cheap, safe repair (8.25 bits per slot) that pays well where SIEVE's small-cache deficit comes from evicting objects that return soon: +14\% on one Twitter cluster, +9.1\% median on university web caches. It does not make SIEVE better in general, and it does not reach a well-tuned S3-FIFO.
+A ghost list re-admits recently evicted objects as visited and leaves SIEVE's lock-free hit path intact. Under a protocol frozen in advance, the finalist failed its sealed test on one Wiki trace, where each wasted re-admission cost about one other hit; the 0.25 table, re-tested on 15 new traces, gained on 29 of 30 cells and never lost more than 1.2\%, but its median small-cache gain of +0.64\% fell short of both rules. What remains is a cheap, safe repair (8.25 bits per slot) where SIEVE's small-cache deficit comes from evicting objects that return soon: +14\% on one Twitter cluster, +9.1\% median on university web caches. It does not make SIEVE better in general, nor reach a well-tuned S3-FIFO.
 
 \section*{Acknowledgment}
 
 Generative AI assistants were used substantially in this work: to write and review analysis, test and plotting code, to draft and edit text, and to cross-check reported numbers against saved records. The authors reviewed all of it and are responsible for every claim. Every number in this paper is re-derived from saved simulator records by a script in the artifact, which, with the code, protocol and all run records, will be released on acceptance.
 
 \begin{thebibliography}{99}\footnotesize
-\bibitem{ref288}Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, K. V. Rashmi. \emph{SIEVE is Simpler than LRU: an Efficient Turn-Key Eviction Algorithm for Web Caches.} NSDI 2024.
-\bibitem{ref289}Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, K. V. Rashmi. \emph{Artifact of "SIEVE is Simpler than LRU"} (libCacheSim), github.com/cacheMon/NSDI24-SIEVE, commit \texttt{0861f82}, 2024.
-\bibitem{ref290}J. Yang, Y. Yue, K. V. Rashmi. \emph{A Large Scale Analysis of Hundreds of In-memory Cache Clusters at Twitter.} OSDI 2020.
-\bibitem{ref291}B. Berg, D. S. Berger, S. McAllister, I. Grosof, S. Gunasekar, J. Lu, M. Uhlar, J. Carrig, N. Beckmann, M. Harchol-Balter, G. R. Ganger. \emph{The CacheLib Caching Engine: Design and Experiences at Scale.} OSDI 2020.
-\bibitem{ref292}N. Megiddo, D. S. Modha. \emph{ARC: A Self-Tuning, Low Overhead Replacement Cache.} FAST 2003.
-\bibitem{ref293}J. Yang, Y. Zhang, Z. Qiu, Y. Yue, K. V. Rashmi. \emph{FIFO Queues are All You Need for Cache Eviction.} SOSP 2023.
-\bibitem{ref294}G. Einziger, R. Friedman, B. Manes. \emph{TinyLFU: A Highly Efficient Cache Admission Policy.} ACM Transactions on Storage 13(4), 2017.
-\bibitem{ref295}S. Jiang, X. Zhang. \emph{LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance.} SIGMETRICS 2002.
-\bibitem{ref296}N. Beckmann, H. Chen, A. Cidon. \emph{LHD: Improving Cache Hit Rate by Maximizing Hit Density.} NSDI 2018.
-\bibitem{ref297}L. V. Rodriguez, F. Yusuf, S. Lyons, E. Paz, R. Rangaswami, J. Liu, M. Zhao, G. Narasimhan. \emph{Learning Cache Replacement with CACHEUS.} FAST 2021.
-\bibitem{ref298}T. Johnson, D. Shasha. \emph{2Q: A Low Overhead High Performance Buffer Management Replacement Algorithm.} VLDB 1994.
-\bibitem{ref299}G. Vietri, L. V. Rodriguez, W. A. Martinez, S. Lyons, J. Liu, R. Rangaswami, M. Zhao, G. Narasimhan. \emph{Driving Cache Replacement with ML-based LeCaR.} HotStorage 2018.
-\bibitem{ref300}L. A. Belady. \emph{A Study of Replacement Algorithms for a Virtual-Storage Computer.} IBM Systems Journal 5(2), 1966.
-\bibitem{ref301}F. J. Corbató. \emph{A Paging Experiment with the Multics System.} In \emph{In Honor of Philip M. Morse}, MIT Press, 1969 (MIT Project MAC report MAC-M-384, 1968).
-\bibitem{ref302}K. Arthur, U. Umurangamirwa. \emph{SIEVE-G: A Ghost List for SIEVE's Tiny-Cache Failures.} Unpublished pre-registered study, 2026.
+\bibitem{ref290}Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, K. V. Rashmi. \emph{SIEVE is Simpler than LRU: an Efficient Turn-Key Eviction Algorithm for Web Caches.} NSDI 2024.
+\bibitem{ref291}Y. Zhang, J. Yang, Y. Yue, Y. Vigfusson, K. V. Rashmi. \emph{Artifact of "SIEVE is Simpler than LRU"} (libCacheSim), github.com/cacheMon/NSDI24-SIEVE, commit \texttt{0861f82}, 2024.
+\bibitem{ref292}J. Yang, Y. Yue, K. V. Rashmi. \emph{A Large Scale Analysis of Hundreds of In-memory Cache Clusters at Twitter.} OSDI 2020.
+\bibitem{ref293}B. Berg, D. S. Berger, S. McAllister, I. Grosof, S. Gunasekar, J. Lu, M. Uhlar, J. Carrig, N. Beckmann, M. Harchol-Balter, G. R. Ganger. \emph{The CacheLib Caching Engine: Design and Experiences at Scale.} OSDI 2020.
+\bibitem{ref294}N. Megiddo, D. S. Modha. \emph{ARC: A Self-Tuning, Low Overhead Replacement Cache.} FAST 2003.
+\bibitem{ref295}J. Yang, Y. Zhang, Z. Qiu, Y. Yue, K. V. Rashmi. \emph{FIFO Queues are All You Need for Cache Eviction.} SOSP 2023.
+\bibitem{ref296}G. Einziger, R. Friedman, B. Manes. \emph{TinyLFU: A Highly Efficient Cache Admission Policy.} ACM Transactions on Storage 13(4), 2017.
+\bibitem{ref297}S. Jiang, X. Zhang. \emph{LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance.} SIGMETRICS 2002.
+\bibitem{ref298}N. Beckmann, H. Chen, A. Cidon. \emph{LHD: Improving Cache Hit Rate by Maximizing Hit Density.} NSDI 2018.
+\bibitem{ref299}L. V. Rodriguez, F. Yusuf, S. Lyons, E. Paz, R. Rangaswami, J. Liu, M. Zhao, G. Narasimhan. \emph{Learning Cache Replacement with CACHEUS.} FAST 2021.
+\bibitem{ref300}T. Johnson, D. Shasha. \emph{2Q: A Low Overhead High Performance Buffer Management Replacement Algorithm.} VLDB 1994.
+\bibitem{ref301}G. Vietri, L. V. Rodriguez, W. A. Martinez, S. Lyons, J. Liu, R. Rangaswami, M. Zhao, G. Narasimhan. \emph{Driving Cache Replacement with ML-based LeCaR.} HotStorage 2018.
+\bibitem{ref302}L. A. Belady. \emph{A Study of Replacement Algorithms for a Virtual-Storage Computer.} IBM Systems Journal 5(2), 1966.
+\bibitem{ref303}F. J. Corbató. \emph{A Paging Experiment with the Multics System.} In \emph{In Honor of Philip M. Morse}, MIT Press, 1969 (MIT Project MAC report MAC-M-384, 1968).
+\bibitem{ref304}K. Arthur, U. Umurangamirwa. \emph{SIEVE-G: A Ghost List for SIEVE's Tiny-Cache Failures.} Unpublished pre-registered study, 2026.
 \end{thebibliography}
 \end{document}
