@@ -123,6 +123,9 @@ def import_snapshot(clone: Path) -> None:
     manifest = []
     for source, destination in COPY:
         src, dst = clone / source, target / destination
+        if not src.is_file():  # the clone's layout since 2026-12-07: reproduction/ instead of external/
+            source = source.replace("external/", "reproduction/", 1)
+            src = clone / source
         if not src.is_file():
             raise SystemExit(f"missing in clone: {source}")
         dst.parent.mkdir(parents=True, exist_ok=True)

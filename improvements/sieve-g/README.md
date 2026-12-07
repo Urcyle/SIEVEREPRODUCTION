@@ -92,7 +92,7 @@ gains are where SIEVE failed (cluster 49: 0.919 → 0.614; cluster 50: 0.881 →
 ## Figure 4 check ([results/fig4_check.md](results/fig4_check.md))
 
 The 13 Figure 4 traces (Meta CDN 3, Meta KV 5, Wiki 3, Tencent 2 on its 10% sample), versions as
-in Figure 4. SIEVE equals `external/sieve-fig4/results/fig4.csv` on **all 26** trace × size
+in Figure 4. SIEVE equals `reproduction/sieve-fig4/results/fig4.csv` on **all 26** trace × size
 points. SIEVE-G is better on 24 of 26 (e.g. Tencent at 0.1%: −0.022 on both traces) and worse on
 2: **Wiki 2016u at 0.1%: +0.0059, flagged** (> 0.005), and Wiki 2019u at 10%: +0.0021.
 
@@ -155,7 +155,7 @@ From the repository root, after cloning with `--recurse-submodules`:
 ```bash
 scripts/setup_simulator.sh                    # artifact + build fix + SIEVE-G (+ fp) patches
 (cd external/NSDI24-SIEVE/libCacheSim && mkdir -p _build && cd _build && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j cachesim)
-cd external/sieve-g
+cd improvements/sieve-g
 python3 -m venv .venv && .venv/bin/pip install -r ../../requirements.txt
 # traces: data/twitter/... (Figure 3's files) and data/fig4/... (Figure 4's); see manifests/
 tests/gates.sh g1 && tests/gates.sh g2 && tests/gates.sh g4
