@@ -454,6 +454,13 @@ def corrected_checks(head: list[dict]) -> None:
         diffs = [abs(float(r["ghost-fp=0.25"]) - float(r["ghost-ratio=0.25"])) for r in rows]
         check("corrected panel fp vs exact 0.25: max abs difference", 26.186, round(max(diffs), 3), 0.0006)
         check("corrected panel fp vs exact 0.25: cells > 0.5 pp", 16, sum(d > 0.5 for d in diffs))
+        big = [r for r in rows if abs(float(r["ghost-fp=0.25"]) - float(r["ghost-ratio=0.25"])) > 0.5]
+        check("corrected panel: fingerprints win 13 of those 16", 13,
+              sum(float(r["ghost-fp=0.25"]) > float(r["ghost-ratio=0.25"]) for r in big))
+        check("corrected panel: exact ghost wins fiu_homes, msr_prn_0, msr_usr_1, all at 10%",
+              [("fiu_homes", "0.1"), ("msr_prn_0", "0.1"), ("msr_usr_1", "0.1")],
+              sorted((r["trace"].split("-")[0], r["fraction"]) for r in big
+                     if float(r["ghost-fp=0.25"]) < float(r["ghost-ratio=0.25"])))
         # msr_web_2 at 0.1%: positive by exact counts, 6 misses
         logs = review / "rerun_logs"
         def misses(name):
