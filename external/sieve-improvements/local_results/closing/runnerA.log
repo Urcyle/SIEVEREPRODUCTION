@@ -11,3 +11,11 @@ done cacheus_wiki_2019t_0.001_seed5 miss=156026085 wall=656s
 done cacheus_wiki_2019t_0.001_seed6 miss=156040474 wall=654s
 done cacheus_wiki_2019t_0.001_seed7 miss=156037318 wall=609s
 done cacheus_wiki_2019t_0.001_seed8 miss=156037307 wall=610s
+done cacheus_wiki_2019t_0.1_seed2 miss=38741820 wall=403s
+done cacheus_wiki_2019t_0.1_seed3 miss=42692517 wall=423s
+done cacheus_wiki_2019t_0.1_seed1 miss=38743645 wall=431s
+done cacheus_wiki_2019t_0.1_seed4 miss=39085900 wall=449s
+done cacheus_wiki_2019t_0.1_seed5 miss=39088577 wall=452s
+done cacheus_wiki_2019t_0.1_seed6 miss=39035030 wall=454s
+done cacheus_wiki_2019t_0.1_seed8 miss=39034140 wall=414s
+done cacheus_wiki_2019t_0.1_seed7 miss=39032580 wall=371s

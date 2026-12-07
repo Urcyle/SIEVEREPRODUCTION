@@ -77,5 +77,5 @@ Explained by seed if the paper's nearest dot lies within the seeds' min-max wide
 | trace | cache | seeds | per-seed reduction from FIFO | min-max | nearest paper dot | outside range by | our seed 42 | verdict |
 |---|---|---|---|---|---|---|---|---|
 | `wiki_2019t` | 0.1% | 8 | 0.0808, 0.0813, 0.0781, 0.0781, 0.0781, 0.0780, 0.0781, 0.0781 | 0.0780-0.0813 | 0.0825 | 0.0012 | 0.078 | explained by seed |
-| `wiki_2019t` | 10% | 0 | not run (see the protocol's note of 12:30 MST) | | | | | untested |
+| `wiki_2019t` | 10% | 8 | 0.3015, 0.3016, 0.2304, 0.2954, 0.2953, 0.2963, 0.2963, 0.2963 | 0.2304-0.3016 | 0.2311 | 0.0000 | 0.2908 | explained by seed |
 | `wiki_2016u` | 0.1% | 0 | not run (see the protocol's note of 12:30 MST) | | | | | untested |

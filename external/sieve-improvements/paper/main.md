@@ -132,8 +132,9 @@ from the paper's by at most 0.0007 ([1, Fig. 8a], α = 1) and 0.0018 ([1, Fig. 9
 ratio in [1, Fig. 11] is reproduced at two decimals.
 
 **Discrepancies, and why.** Three policies differ by more than 0.003. CACHEUS (up to 0.038) seeds its
-generator from the clock; over eight fixed seeds on `wiki_2019t` at 0.1% it spans 0.078-0.081, within 0.0012 of the
-paper's dot, so a seed draw explains that cell (the 0.038 cell, `wiki_2016u`, needs more memory than we had free). TinyLFU (0.0104) is the snapshot build shipped with the artifact,
+generator from the clock; over eight fixed seeds on `wiki_2019t` it spans 0.078-0.081 at 0.1%, within 0.0012 of the
+paper's dot, and 0.230-0.302 at 10%, where one seed lands 0.0007 from the paper's dot and the rest near 0.30. A seed
+draw explains both cells (the 0.038 cell, `wiki_2016u`, needs more memory than we had free). TinyLFU (0.0104) is the snapshot build shipped with the artifact,
 not the paper's. LHD differs by up to 0.0046. Our Twitter means of SIEVE's reduction from FIFO sit above the paper's (0.160 against 0.153 at 10%,
 0.093 against 0.083 at 0.1%). Our union covers 47 and 48 of the 54 clusters: 24 from the second run, which used scaled copies, 3 and 5 full traces of our own, and 20 and 19 clusters available to us only as sampled copies (8 at 1-in-100; 12 and 11 at 1-in-10). Sampling explains
 part of the 0.1% gap. We re-ran five clusters we hold in full from their sampled copies: at 10% SIEVE's reduction moves

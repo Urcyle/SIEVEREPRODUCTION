@@ -617,8 +617,16 @@ def closing_checks() -> None:
     cs = [(round((169248528 - r["counters"]["n_miss"]) / 169248528, 4)) for r in recs
           if r["job"]["study"] == "cacheus_seeds" and r["job"]["trace"] == "wiki_2019t" and r["job"]["fraction"] == "0.001"]
     check("CACHEUS wiki_2019t 0.1%: eight seeds span 0.078-0.081", (8, 0.078, 0.081), (len(cs), round(min(cs), 3), round(max(cs), 3)))
+    cl = {r["job"]["seed"]: (55470573 - r["counters"]["n_miss"]) / 55470573 for r in recs
+          if r["job"]["study"] == "cacheus_seeds" and r["job"]["trace"] == "wiki_2019t" and r["job"]["fraction"] == "0.1"}
+    check("CACHEUS wiki_2019t 10%: eight seeds span 0.230-0.302", (8, 0.230, 0.302),
+          (len(cl), round(min(cl.values()), 3), round(max(cl.values()), 3)))
+    dot = next(float(r["paper"]) for r in csv.DictReader((ROOT / "results/fig4_comparison.csv").open())
+               if r["trace"] == "wiki_2019t" and r["size_label"] == "large" and r["algo"] == "CACHEUS")
+    check("CACHEUS wiki_2019t 10%: closest seed within 0.0007 of the opacity-matched dot 0.2311", (0.2311, 0.0007),
+          (dot, round(min(abs(v - dot) for v in cl.values()), 4)))
     flat = " ".join(PAPER.read_text().split())
-    for token in ("+0.64%", "+1.39%", "+1.08%", "+2.33%", "−1.21%", "29 of 30", "171,390,311", "κ ≈ 1.1", "0.59 against 0.65", "−0.012 and −0.080 against −0.182", "0.078-0.081", "26 objects"):
+    for token in ("+0.64%", "+1.39%", "+1.08%", "+2.33%", "−1.21%", "29 of 30", "171,390,311", "κ ≈ 1.1", "0.59 against 0.65", "−0.012 and −0.080 against −0.182", "0.078-0.081", "0.230-0.302", "0.0007 from the paper's dot", "26 objects"):
         check(f"paper states {token}", True, token in flat)
 
 

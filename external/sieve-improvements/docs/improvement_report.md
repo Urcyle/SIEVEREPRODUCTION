@@ -714,5 +714,11 @@ second sealed test's Twitter cells (1-in-10 copies) may understate the ghost's g
 
 On `wiki_2019t` at 0.1%, eight seeds give 0.0780-0.0813; the paper's dot (0.0825) is 0.0012 outside that range, so
 by the pre-stated rule a seed draw explains it. The 0.038 cell (`wiki_2016u`, 0.1%) was not run: each run needs about
-2.9 GB plus the 4 GiB headroom, and free memory never reached that today (protocol note of 12:30 MST). The
-`wiki_2019t` 10% cell is in [closing_studies_results.md](closing_studies_results.md).
+2.9 GB plus the 4 GiB headroom, and free memory never reached that today (protocol note of 12:30 MST).
+
+On `wiki_2019t` at 10%, CACHEUS falls into three clusters across seeds: 0.3015 and 0.3016 (seeds 1, 2), 0.2953-0.2963
+(seeds 4-8) and 0.2304 (seed 3), a spread of 0.071. The paper's dot for this trace, matched by marker opacity as in
+`results/fig4_comparison.csv` (the same marker as its 0.1% dot), is 0.2311. Seed 3 lands 0.0007 from it, and the first
+reproduction run measured 0.2294 there, so by the pre-stated rule a seed draw explains the cell. The 0.0218 figure
+came from matching our seed-42 run (0.2908, high cluster) to the nearest dot, 0.3126, which is another Wiki trace's
+marker. Per-seed values: [closing_studies_results.md](closing_studies_results.md).

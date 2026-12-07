@@ -697,6 +697,25 @@
    "distance_outside_range": 0.0012,
    "our_seed42_value": 0.078,
    "explained_by_seed": true
+  },
+  "wiki_2019t|0.1": {
+   "seeds": 8,
+   "per_seed": {
+    "1": 0.3015,
+    "2": 0.3016,
+    "3": 0.2304,
+    "4": 0.2954,
+    "5": 0.2953,
+    "6": 0.2963,
+    "7": 0.2963,
+    "8": 0.2963
+   },
+   "min": 0.2304,
+   "max": 0.3016,
+   "nearest_paper_dot": 0.2311,
+   "distance_outside_range": 0,
+   "our_seed42_value": 0.2908,
+   "explained_by_seed": true
   }
  },
  "sampling": {

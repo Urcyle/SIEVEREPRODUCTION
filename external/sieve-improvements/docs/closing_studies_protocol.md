@@ -84,3 +84,11 @@ Study 3's `wiki_2016u` runs were **not run**. Each CACHEUS run on that trace pea
 free. Free memory stayed between 3 and 6 GB all day, and the runner never started one. That cell is reported as
 untested, not as explained or unexplained. Study 2 completed all 240 runs with no failures. The replication never ran
 cluster 53's full trace at the 10% cache, so that comparison has four clusters instead of five.
+
+## Note (2026-12-06, 17:33 MST, after study 3 finished)
+
+The rule's "paper's value" is taken as the paper's dot nearest the seeds' range (`scripts/closing_analysis.py`).
+For both `wiki_2019t` cells this is also the dot matched to that trace by marker opacity in the first reproduction
+(`results/fig4_comparison.csv`: 0.0825 at 0.1%, 0.2311 at 10%), so the two matchings give the same verdict. The
+0.0218 discrepancy in the question above came from matching our seed-42 run (0.2908) to the nearest dot, 0.3126,
+which by opacity is another Wiki trace's marker.
