@@ -1,0 +1,96 @@
+cells with both runs: 48 of 48; incomplete: []
+  Alibaba block alibaba_113                  0.001    +1.617%
+  Alibaba block alibaba_113                  0.1      +6.217%
+  Alibaba block alibaba_157                  0.001    +1.929%
+  Alibaba block alibaba_157                  0.1      +6.546%
+  Alibaba block alibaba_193                  0.001    +0.331%
+  Alibaba block alibaba_193                  0.1      +4.069%
+  Alibaba block alibaba_47                   0.001    +0.310%
+  Alibaba block alibaba_47                   0.1      +0.014%
+  Alibaba block alibaba_746                  0.001    +0.594%
+  Alibaba block alibaba_746                  0.1      +0.808%
+  Alibaba block alibaba_76                   0.001    +3.551%
+  Alibaba block alibaba_76                   0.1      +7.015%
+  CloudPhysics cloudphysics_w15             0.001    +0.030%
+  CloudPhysics cloudphysics_w15             0.1      -2.153%
+  CloudPhysics cloudphysics_w22             0.001    +0.207%
+  CloudPhysics cloudphysics_w22             0.1      +0.020%
+  CloudPhysics cloudphysics_w45             0.001    +4.146%
+  CloudPhysics cloudphysics_w45             0.1      +5.327%
+  CloudPhysics cloudphysics_w48             0.001    +0.423%
+  CloudPhysics cloudphysics_w48             0.1      +0.021%
+  CloudPhysics cloudphysics_w68             0.001    +0.695%
+  CloudPhysics cloudphysics_w68             0.1      +5.395%
+  CloudPhysics cloudphysics_w77             0.001    +0.804%
+  CloudPhysics cloudphysics_w77             0.1      +1.479%
+  metaStorage  metastorage_block_traces_2   0.001    +0.562%
+  metaStorage  metastorage_block_traces_2   0.1      +0.061%
+  metaStorage  metastorage_block_traces_3   0.001    +0.496%
+  metaStorage  metastorage_block_traces_3   0.1      -0.006%
+  metaStorage  metastorage_block_traces_4   0.001    +0.505%
+  metaStorage  metastorage_block_traces_4   0.1      +0.003%
+  metaStorage  metastorage_block_traces_5   0.001    +0.474%
+  metaStorage  metastorage_block_traces_5   0.1      +0.000%
+  Tencent block tencentblock_1148            0.001    +2.872%
+  Tencent block tencentblock_1148            0.1      +0.398%
+  Tencent block tencentblock_11887           0.001    +8.493%
+  Tencent block tencentblock_11887           0.1      +2.214%
+  Tencent block tencentblock_5334            0.001    +1.360%
+  Tencent block tencentblock_5334            0.1      +4.574%
+  Tencent block tencentblock_8526            0.001    +1.528%
+  Tencent block tencentblock_8526            0.1     +10.561%
+  Tencent block tencentblock_9372            0.001    +3.232%
+  Tencent block tencentblock_9372            0.1      +1.989%
+  Tencent block tencentblock_9673            0.001    +2.368%
+  Tencent block tencentblock_9673            0.1      +2.802%
+  Twitter      twitter_cluster11_sample10   0.001    +0.860%
+  Twitter      twitter_cluster11_sample10   0.1      +7.164%
+  Twitter      twitter_cluster4_sample10    0.001    +0.951%
+  Twitter      twitter_cluster4_sample10    0.1      +0.329%
+{
+ "cells": 48,
+ "gains": 46,
+ "losses": 2,
+ "worst": -2.1531951440665713,
+ "c1": true,
+ "c2": true,
+ "by_size": {
+  "0.001": {
+   "n": 24,
+   "median": 0.8322768703686833,
+   "k": 8,
+   "lower_bound": 0.5051331978573937
+  },
+  "0.1": {
+   "n": 24,
+   "median": 1.7336085637121228,
+   "k": 8,
+   "lower_bound": 0.0608596987799387
+  }
+ },
+ "c3": true,
+ "families": {
+  "Alibaba block 0.001": 1.1053086036768014,
+  "Alibaba block 0.1": 5.1427735613501415,
+  "CloudPhysics 0.001": 0.5585020370080418,
+  "CloudPhysics 0.1": 0.7496144342919723,
+  "Tencent block 0.001": 2.6198093369448863,
+  "Tencent block 0.1": 2.508028439714437,
+  "Twitter 0.001": 0.9057080336397512,
+  "Twitter 0.1": 3.746624954338683,
+  "metaStorage 0.001": 0.5006917949121177,
+  "metaStorage 0.1": 0.001488594695183401
+ },
+ "c4": true
+}
+RULE C: PASS 
+
+Comparison policies (descriptive, not part of the verdict): rel against SIEVE
+  Ain-size-ratio=0.25,Aout-size-ratio=0.5 0.001  n=24 below SIEVE= 5 worst=  -0.980% median= +1.589%
+  Ain-size-ratio=0.25,Aout-size-ratio=0.5 0.1    n=24 below SIEVE= 6 worst=  -3.243% median= +0.971%
+  fifo       0.001  n=24 below SIEVE=16 worst= -36.196% median= -3.045%
+  fifo       0.1    n=24 below SIEVE=16 worst= -64.191% median= -5.987%
+  s3fifo     0.001  n=24 below SIEVE= 5 worst=  -1.278% median= +1.762%
+  s3fifo     0.1    n=24 below SIEVE=15 worst= -10.993% median= -1.064%
+  s3fifod    0.001  n=24 below SIEVE= 0 worst=  +0.053% median= +1.395%
+  s3fifod    0.1    n=24 below SIEVE= 6 worst= -10.362% median= +1.349%

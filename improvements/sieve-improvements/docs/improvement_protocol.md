@@ -611,3 +611,166 @@ on its condition 1 (median at 0.1% is +0.642%, below +1.0%), so its condition 4 
 Twitter comparison runs, which existed only for condition 4 and are the slowest part of the plan, were therefore
 stopped and not run. The CloudPhysics comparison runs, which are seconds each, were completed and are reported
 descriptively. Nothing about the verdict cells, the candidate or the rules changed.
+
+### Amendment 15 (2026-12-07, written and committed before any trace below was downloaded or simulated): a third sealed test, of a consistency claim, and the descriptive studies asked for by review
+
+**Why.** Both earlier confirmatory tests failed and stand (amendment 8's finalist on sealed set 1; `ghost-fp=0.25` on
+sealed set 2, amendment 14). Both rules tested a *magnitude* claim: a median gain of at least +2.0% (Rule A) or +1.0%
+(Rule B) at the 0.1% cache. Sealed set 2 suggested a different claim: the table gains on almost every workload and
+rarely loses much (29 of 30 cells gained, worst −1.21%). That hypothesis came from sealed set 2, so it can only be
+tested on new traces. This amendment tests it once. It does not re-read Rules A or B, and it does not change either
+earlier verdict. The paper reports all three tests in one table, failures first, each with the claim it tested.
+
+**Candidate (one, unchanged).** `ghost-fp=0.25` with the study binary `build/sieve-improve/bin/cachesim`
+(SHA-256 `a3af37bb5d373285…`), the same binary as sealed sets 1 and 2. Baseline: the same binary with no parameter.
+
+**Sealed set 3 (fixed now, before any download).** Every public family in the cache-dataset collection with traces
+that no variant of SIEVE has been run on, in either round:
+
+* **CloudPhysics, 6 traces: `w48, w77, w45, w22, w68, w15`.** These are positions 9-14 of amendment 14's draw order.
+  They were downloaded and counted on 2026-12-06 as reserves for that draw and were never simulated (no run record
+  names them). All hold at least 100,000 distinct objects (`local_results/closing/identity/unique_counts.csv`).
+* **Alibaba block, 6 traces; Tencent block, 6 traces.** Neither family has been used in this study. From the top-level
+  files of `2020_alibabaBlock/` and `2020_tencentBlock/` in the saved listing
+  (`public_s3_key_inventory_oracleGeneral_20261018.json`), keep files of 10 MB to 1.5 GB, sort by key, and shuffle with
+  `random.Random(20261207)`. Take files in that order; a file with fewer than 100,000 distinct objects is skipped and
+  the skip recorded, until six are kept. The orders begin:
+  Alibaba `76, 47, 746, 113, 193, 157, 466, 28, 68, 730, 336, 354, 311, 751, …`;
+  Tencent `5334, 1148, 9673, 8526, 11887, 9372, 12973, 4833, 16923, 4620, 11669, 2771, 5369, 12200, …`.
+  The size window is a time limit chosen before any distinct-object count is known.
+* **Twitter, 2 traces: clusters 4 and 11 (`sample10`).** The two smallest of the clusters never run under any variant
+  (4, 5, 6, 9, 11, 15, 16, 17, 18), by listed size (1.97 GB and 2.18 GB). Only 1-in-10 samples are published; they can
+  hide SIEVE's tiny-cache failure (paper §4), which works against the candidate, not for it.
+* **metaStorage, 4 traces: `block_traces_2` to `block_traces_5`.** `block_traces_1` was used by the panel; the other
+  four were never run.
+* **Excluded, with reasons.** Wiki, Meta CDN, Tencent photo, MSR and FIU: every public trace already used. Meta KV:
+  provenance of the merged files is unresolved (`docs/metakv_provenance_audit.md`) and trace 1 was in the round-two
+  split. `2026-alibaba-thinkahead` and `other`: not cache-trace collections of the same kind.
+
+That is 24 traces in five families, 48 cells. If a download fails three times, the next file in the same family's
+draw order replaces it and the replacement is recorded.
+
+**Measurement.** As amendment 14: capacity = floor(exact distinct objects × fraction), fractions 0.001 and 0.1,
+sizes ignored, cold start, one thread, SHA-256 recorded at download, exact distinct counts before any simulation,
+`rel` = (SIEVE misses − candidate misses) / SIEVE misses. Each cell runs once; only a failed process is re-run.
+
+**Rule C (the consistency claim), fixed now.** Over the 48 cells:
+
+1. `rel > 0` on at least 80% of cells (a cell with `rel = 0` exactly is not a gain).
+2. No cell below −3.0%.
+3. At each cache size separately, over its 24 cells: the median `rel` is positive, and the distribution-free
+   one-sided 95% lower confidence bound for the median is positive. The bound is the k-th smallest value, with k the
+   largest integer such that P(Binomial(24, 0.5) ≤ k − 1) ≤ 0.05 (k = 8 for n = 24).
+4. No family whose median `rel` is below −1.0% at either size.
+5. Cost: 8.25 extra bits per slot, reported.
+
+Rule C passes only if conditions 1-4 all hold. The verdict is computed by `scripts/sealed3_verdict.py`, committed with
+this amendment and tested on hand-computed examples. If the script and this text disagree, the text decides and the
+disagreement is reported.
+
+**Claim if Rule C passes:** "on 24 traces in five families that no variant had been run on, `ghost-fp=0.25` reduced
+misses against SIEVE on X of 48 cells, lost at most Y%, with a median of Z% at a 0.1% cache and W% at 10%; two earlier
+sealed tests of larger-gain claims failed." If it fails, that is reported in the abstract and conclusion.
+
+**Comparison policies on the same cells (descriptive; cannot change the verdict).** S3-FIFO at its defaults
+(`fifo-size-ratio=0.10, ghost-size-ratio=0.90, move-to-main-threshold=2`), S3FIFOd at its defaults, TwoQ and FIFO, all
+from the same binary, run after the 48 verdict cells. Reported per policy: cells below SIEVE, worst cell, median at
+each size. Stated expectation, not a rule: S3-FIFO has the higher median, and the ghost has the better worst cell.
+
+**Descriptive studies (no pass/fail rule; each reported in full).** Gaps G1-G11 are in
+`docs/ispass_review_response_plan.md` §7.
+
+* **D1, throughput and miss-path cost.** `throughput/cache_bench.cpp` gains `sieve_ghost` (fingerprint table of
+  0.25·C, probed on a miss and written on an eviction, both under the queue lock) and `s3fifo` (as in the pinned
+  build). Gates before any timing: single-thread miss counts equal libCacheSim's on two traces (a difference must be
+  traced to a fingerprint collision and reported); the existing structural stress test; ThreadSanitizer clean.
+  Protocol otherwise as `docs/throughput_protocol.md` round 2: 1, 2, 4, 8 threads (this machine has 4 cores, 8 SMT
+  threads; 16 is not run), 7 passes, shuffled order, quiet-run table. Also single-thread ns per hit and per miss.
+  No sentence about a cost advantage over S3-FIFO is written before this is measured.
+* **D2, byte miss ratio.** A new parameter `ghost-fp-n=N` sets the table to N entries;
+  N = floor(0.25 × B / s̄), with B the cache in bytes and s̄ the trace's footprint bytes over distinct objects
+  (first-seen size). Off control (`N = 0` equals SIEVE) and the differential test re-run before any study cell, plus
+  a sized random-stream test. Traces: Meta CDN (3), Tencent photo (2), `wiki_2019t`, `wiki_2019u`. Policies: SIEVE,
+  ghost, S3-FIFO, S3FIFOd. B = 0.1% and 10% of footprint bytes. Report byte and object miss ratio and the count of
+  requests too large to insert (the ghost entry such a request consumes is lost; declared, not fixed).
+* **D3, S3-FIFO everywhere.** S3-FIFO, S3FIFOd and TwoQ at matched capacity on every earlier cell: development (18),
+  sealed set 1 (10), sealed set 2 (30), panel (42). Metadata bits per slot reported for each policy.
+* **D4, cache-size sweep.** Fractions 0.001, 0.005, 0.01, 0.02, 0.05, 0.1 on full Twitter clusters 26, 45, 50,
+  `tencent_photo1`, `wiki_2019u`, `fiu_webmail`, `fiu_casa`, `msr_prn_0`, `msr_usr_1`; SIEVE, FIFO, ghost, S3-FIFO,
+  S3FIFOd. Twitter 41 is only published as a sample, so its +14% cannot be checked on a full trace; stated.
+* **D5, where the hand evicts.** The diagnostic build records, for every eviction, the victim's rank from the head
+  (number of cached objects inserted after it, kept exactly with a Fenwick tree over insertion order) divided by the
+  number of cached objects. Each diagnostic run must reproduce the study binary's miss count exactly. Cells: full
+  Twitter 50 and `twitter_cluster41_sample10` at 0.1%, `wiki_2019u` and `wiki_2019t` at 10%, `tencent_photo1` at 0.1%;
+  SIEVE and ghost. Prediction, written now: where the ghost gains most (Twitter 50, Twitter 41), plain SIEVE takes a
+  large share of its victims from the youngest 1% of the queue, and the ghost lowers that share; on `wiki_2019u` the
+  share is small under both and the ghost does not lower it. The prediction is reported as supported or not.
+* **D6, intervals.** Every median in the paper gets the order-statistic interval of condition 3 (two-sided 95%),
+  resampling traces, not cells; for fewer than 6 values, min-max is reported and labelled as such.
+
+**What this does not change.** Rules A and B, both earlier verdicts, the candidate, and every earlier number.
+
+**Amendment 15a (2026-12-08, before any D2 or D4 cell and before any sealed-set-3 cell was simulated).**
+(1) *Downloads.* All 26 files (10 Alibaba, 10 Tencent block, Twitter clusters 4 and 11, metaStorage 2-5) downloaded
+on the first attempt; lengths equal the listing; SHA-256 in `local_results/sealed3/identity/downloads.log`.
+(2) *Meta CDN sizes (D2).* In the first 4 million requests of `meta_reag`, the 32-bit size field holds
+4,294,967,295 (its maximum) on at least 0.1% of requests and the 99th percentile is 454 MB, so the true size of the
+largest objects is not recorded. Byte miss ratio on Meta CDN would be dominated by sizes the trace cannot represent.
+The three Meta CDN traces are still run for D2 but reported in a separate table labelled "size field saturated",
+with the saturated share of requests and bytes, and never pooled with the other D2 traces. The primary D2 traces are
+`tencent_photo1`, `tencent_photo2`, `wiki_2019t` and `wiki_2019u` (no saturated values and no size changes in the
+same sample). (3) *D2 gates passed* (`scripts/bytes_patch.py`, build `build/sieve-improve-bytes`): with sizes ignored,
+`ghost-fp-n=3065` reproduces the study binary's `ghost-fp=0.25` miss count on `meta_reag` at 0.1% exactly
+(19,415,096) and `ghost-fp-n=0` reproduces SIEVE (19,476,259); sized, `ghost-fp-n=0` equals the study binary's SIEVE.
+(4) *D1 gates passed* (`tests/test_throughput_harness.py`, class `Amendment15D1Gates`). The harness's S3-FIFO caps its
+counter at 3; libCacheSim's is unbounded, but every decision reads it as `>= 2` or `min(f, 3)`, so no decision
+changes, and miss counts are equal. Concurrent hit updates of that counter (and of SIEVE's bit) are relaxed
+load/store, so an update can be lost under contention; this is the same for both policies and is stated.
+(5) *D3 paths.* `block_traces_1` and `msr_prn_0` moved to the KINGSTON1 drive after their panel runs; the moved copies
+are used only because their SHA-256 equals the recorded one (`scripts/d3_jobs.py`).
+(6) *D5 checks.* The hand-rank build reproduced a hand-computed 7-request example and, for every D5 cell so far, the
+study binary's miss count exactly.
+
+**Amendment 15b (2026-12-08, after the distinct counts and before any sealed-set-3 cell ran).** Every drawn file holds
+at least 100,000 distinct objects, so no file was skipped: Alibaba `76, 47, 746, 113, 193, 157`; Tencent block
+`5334, 1148, 9673, 8526, 11887, 9372` (the first six of each declared order). Counts in
+`local_results/sealed3/identity/unique_counts.csv`; job list from `scripts/sealed3_jobs.py` (96 verdict runs, then
+192 comparison runs).
+
+**Amendment 15c (2026-12-08, 02:35 MST, after all 96 verdict runs and 192 comparison runs): the sealed-set-3
+result.** Computed once by `scripts/sealed3_verdict.py`, unchanged since amendment 15; output in
+`local_results/sealed3/verdict.txt`. **Rule C passes.** C1: 46 of 48 cells gain (95.8%). C2: worst cell
+`cloudphysics_w15` at 10%, −2.153% (29,243,564 → 29,873,235 misses), above −3.0%; the only other loss is
+`metastorage_block_traces_3` at 10%, −0.006% (437 misses). C3: at 0.1% the median is +0.832% and the k=8 lower bound
++0.505%; at 10%, median +1.734% and lower bound +0.061%. C4: every family median is positive. The smallest is
+metaStorage at 10%, +0.0015%, where the four cells differ from SIEVE by −437 to +196 misses out of about 7 million:
+there the ghost has no effect, and that is how it is reported. C5: 8.25 bits per cache slot.
+The claim that passed is consistency against SIEVE, not size. The medians are of the same order as sealed set 2's
+(+0.64% and +1.39%).
+*Comparisons (descriptive, as fixed in amendment 15).* Against the comparison policies at the same capacity, the ghost
+has fewer misses than S3-FIFO in 9 of 24 cells at 0.1% (median −0.34%) and 15 of 24 at 10% (median +1.07%). Against
+S3FIFOd it has fewer in 1 of 24 at 0.1% (median −0.53%) and 13 of 24 at 10% (median +0.02%). Against TwoQ it has fewer
+in 8 of 24 at 0.1% and 14 of 24 at 10%. Signs are "ghost better" when positive. S3FIFOd never loses to SIEVE at 0.1%
+here (worst +0.053%). So the paper may say the ghost makes SIEVE consistently better at a small, fixed cost. It may
+not say the ghost beats S3-FIFO or S3FIFOd; at small caches S3FIFOd is better on these traces. (The verdict script
+prints TwoQ under its parameter string instead of its label. This affects only the printout.)
+
+**Amendment 15d (2026-12-08, 02:40 MST, before the first D2 cell ran).** *D2 gates.* The unsized differential and
+mutant suites (`tests/test_sieve_improve.py`, `tests/test_sieve_improve_mutants.py`, 11 tests) pass again. The sized
+random-stream test (`tests/test_sized_ghost.py`) passes: an independent sized model of SIEVE with an N-entry ghost
+matches the bytes build's object and byte misses in all 180 cases (3 universes x 3 size ranges, including objects
+larger than the cache, x 4 capacities x N in {0, 1, 3, 17, 250}). `ghost-fp-n=0` equals the study binary's sized
+SIEVE. Three mutants (wrong bucket count, hand reset to the tail, fit check off by one byte) are each caught. In that
+test every object keeps one size, so the lost-entry case (a request that consumes a ghost entry and is then too large
+to insert) is declared, not tested. D2 jobs come from `scripts/d2_jobs.py`. The two Tencent photo traces are added
+when their footprints finish. Requests larger than the cache are counted by `scripts/oversize_count.py`, which was
+checked against a direct count on a synthetic 10-million-request trace.
+
+**Amendment 15e (2026-12-08, 03:58 MST): a reboot, and the order of the largest cells.** The machine rebooted at about
+03:50 while D2-D5 were running. Records are written atomically on completion; every existing record was checked
+(return code 0, miss count present), and the four jobs that were running are re-run from the start. The cells
+expected to hold more than 20 million objects (the Tencent photo cells at 10% in D2 and D3, and `tencent_photo1` at
+5% and 10% in D4) were moved to `jobs_big.jsonl` in each study's folder by `scripts/split_big_jobs.py`, with memory
+estimates taken from measured peak bytes per cached object, and run after everything else. The earlier estimate
+(400 B per object) made the largest of them impossible to start on this 23 GB machine. Which cells exist and what
+they compute are unchanged; a cell that cannot be run is reported as not run, with the reason.

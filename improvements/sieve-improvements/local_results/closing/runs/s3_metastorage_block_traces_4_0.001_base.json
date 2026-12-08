@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "s3_metastorage_block_traces_4_0.001_base",
+  "study": "sealed3",
+  "trace": "metastorage_block_traces_4",
+  "path": "<KINGSTON1>/traces/sealed3/2022_metaStorage/block_traces_4.oracleGeneral.bin.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 6815,
+  "params": null,
+  "est_gib": 0.15,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "73fe1d3acc97fd21be44ef70a21b99665235c682581f5741ab20807e3eb89171",
+  "extra": {
+   "family": "metaStorage",
+   "unique_objects": 6815503
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/sealed3/2022_metaStorage/block_traces_4.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "sieve",
+  "6815",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T08:16:52.492108+00:00",
+ "wall_seconds": 9.8,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 151868,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 6815,
+  "n_req": 14262406,
+  "n_miss": 7719944,
+  "n_req_byte": 14262406,
+  "n_miss_byte": 7719944
+ }
+}

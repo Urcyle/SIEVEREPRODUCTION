@@ -1,0 +1,50 @@
+{
+ "job": {
+  "id": "s3_alibaba_193_0.1_fp0.25",
+  "study": "sealed3",
+  "trace": "alibaba_193",
+  "path": "<KINGSTON1>/traces/sealed3/2020_alibabaBlock/alibabaBlock_193.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 150402,
+  "params": "ghost-fp=0.25",
+  "est_gib": 0.17,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "5993ab841763526f1021b09a2ba3dd34b8b475eb238456ec018ef6d20ebf87c3",
+  "extra": {
+   "family": "Alibaba block",
+   "unique_objects": 1504023
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/sealed3/2020_alibabaBlock/alibabaBlock_193.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "150402",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "ghost-fp=0.25"
+ ],
+ "started_utc": "2026-12-08T07:59:34.071757+00:00",
+ "wall_seconds": 8.8,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 286428,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 150402,
+  "n_req": 34509267,
+  "n_miss": 2942664,
+  "n_req_byte": 34509267,
+  "n_miss_byte": 2942664
+ }
+}
