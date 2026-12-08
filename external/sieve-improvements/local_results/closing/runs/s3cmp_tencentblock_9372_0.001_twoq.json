@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "s3cmp_tencentblock_9372_0.001_twoq",
+  "study": "sealed3cmp",
+  "trace": "tencentblock_9372",
+  "path": "<KINGSTON1>/traces/sealed3/2020_tencentBlock/tencentBlock_9372.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "2q",
+  "capacity": 2873,
+  "params": "Ain-size-ratio=0.25,Aout-size-ratio=0.5",
+  "est_gib": 0.22,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "dec6056fe22a52a6369e98f3790cee1059b19a0016fb978e086cebc9d4bf950a",
+  "extra": {
+   "family": "Tencent block",
+   "label": "twoq",
+   "unique_objects": 2873705
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/sealed3/2020_tencentBlock/tencentBlock_9372.oracleGeneral.zst",
+  "oracleGeneral",
+  "2q",
+  "2873",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "Ain-size-ratio=0.25,Aout-size-ratio=0.5"
+ ],
+ "started_utc": "2026-12-08T08:53:20.584284+00:00",
+ "wall_seconds": 59.9,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 667308,
+ "status": "complete",
+ "counters": {
+  "policy": "TwoQ",
+  "cache_size": 2873,
+  "n_req": 50772149,
+  "n_miss": 37448879,
+  "n_req_byte": 50772149,
+  "n_miss_byte": 37448879
+ }
+}

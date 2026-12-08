@@ -31,7 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "local_results/closing/runs"
 GIB = 1024 ** 3
 HEADROOM = 4 * GIB
-COUNTERS = re.compile(r"SIEVE_COUNTERS policy=(\S+) cache_size=(\d+) n_req=(\d+) n_miss=(\d+)")
+COUNTERS = re.compile(r"SIEVE_COUNTERS policy=(\S+) cache_size=(\d+) n_req=(\d+) n_miss=(\d+)"
+                      r"(?: n_req_byte=(\d+) n_miss_byte=(\d+))?")
+HAND = re.compile(r"SIEVE_HAND_RANK (.*)")  # amendment 15 D5 (build/sieve-improve-rank)
 DIAG = re.compile(r"SIEVE_GHOST_DIAG (.*)")
 _sha: dict = {}
 _lock = threading.Lock()
@@ -56,8 +58,10 @@ def mem_available() -> int:
 
 
 def command(job: dict) -> list[str]:
+    # job["sized"] (amendment 15 D2): capacity is bytes and object sizes are used
+    size_flag = [] if job.get("sized") else ["--ignore-obj-size", "1"]
     cmd = [str(ROOT / job["binary"]), job["path"], "oracleGeneral", job["policy"], str(job["capacity"]),
-           "--ignore-obj-size", "1", "--num-thread", "1", "--warmup-sec", "-1"]
+           *size_flag, "--num-thread", "1", "--warmup-sec", "-1"]
     if job.get("params"):
         cmd += ["--eviction-params", job["params"]]
     if job.get("admission"):
@@ -102,6 +106,12 @@ def run_one(job: dict) -> None:
     rec["status"] = "complete"
     rec["counters"] = {"policy": m.group(1), "cache_size": int(m.group(2)), "n_req": int(m.group(3)),
                        "n_miss": int(m.group(4))}
+    if m.group(5) is not None:
+        rec["counters"]["n_req_byte"] = int(m.group(5))
+        rec["counters"]["n_miss_byte"] = int(m.group(6))
+    h = HAND.search(text)
+    if h:
+        rec["hand_rank"] = {k: float(v) for k, v in (kv.split("=") for kv in h.group(1).split())}
     d = DIAG.search(text)
     if d:
         rec["diag"] = {k: int(v) for k, v in (kv.split("=") for kv in d.group(1).split())}

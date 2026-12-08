@@ -1,0 +1,49 @@
+{
+ "job": {
+  "id": "s3cmp_tencentblock_1148_0.1_s3fifo",
+  "study": "sealed3cmp",
+  "trace": "tencentblock_1148",
+  "path": "<KINGSTON1>/traces/sealed3/2020_tencentBlock/tencentBlock_1148.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifo",
+  "capacity": 301248,
+  "params": null,
+  "est_gib": 0.27,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "eeee33d8a67726e0162c688c5032e2b1289b473ee2f99f8b7cdf80b562929390",
+  "extra": {
+   "family": "Tencent block",
+   "label": "s3fifo",
+   "unique_objects": 3012484
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/sealed3/2020_tencentBlock/tencentBlock_1148.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifo",
+  "301248",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T08:37:21.784623+00:00",
+ "wall_seconds": 15.9,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 713816,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFO-0.1000-2",
+  "cache_size": 301248,
+  "n_req": 23723310,
+  "n_miss": 3531034,
+  "n_req_byte": 23723310,
+  "n_miss_byte": 3531034
+ }
+}
