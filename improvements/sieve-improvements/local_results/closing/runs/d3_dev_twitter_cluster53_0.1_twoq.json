@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d3_dev_twitter_cluster53_0.1_twoq",
+  "study": "d3",
+  "trace": "twitter_cluster53",
+  "path": "data/twitter/cluster53.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "2q",
+  "capacity": 726333,
+  "params": "Ain-size-ratio=0.25,Aout-size-ratio=0.5",
+  "est_gib": 0.57,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "8f44e69788950caf20fdd7de5988b417f291b2cf0558724d15e4ba471487f632",
+  "extra": {
+   "set": "dev",
+   "label": "twoq",
+   "sieve_n_miss": 13669550
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/twitter/cluster53.oracleGeneral.zst",
+  "oracleGeneral",
+  "2q",
+  "726333",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "Ain-size-ratio=0.25,Aout-size-ratio=0.5"
+ ],
+ "started_utc": "2026-12-08T11:42:07.003186+00:00",
+ "wall_seconds": 106.4,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 754476,
+ "status": "complete",
+ "counters": {
+  "policy": "TwoQ",
+  "cache_size": 726333,
+  "n_req": 246508262,
+  "n_miss": 13759103,
+  "n_req_byte": 246508262,
+  "n_miss_byte": 13759103
+ }
+}

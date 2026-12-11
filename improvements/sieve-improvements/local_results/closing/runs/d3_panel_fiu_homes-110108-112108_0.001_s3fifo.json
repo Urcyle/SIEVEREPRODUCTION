@@ -1,0 +1,49 @@
+{
+ "job": {
+  "id": "d3_panel_fiu_homes-110108-112108_0.001_s3fifo",
+  "study": "d3",
+  "trace": "fiu_homes-110108-112108",
+  "path": "<KINGSTON1>/traces/consistency/fiu_homes-110108-112108.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifo",
+  "capacity": 1684,
+  "params": null,
+  "est_gib": 0.3,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "5f3537b9ab909b731755af8b80f9006caced81aef7ebed325ffd21b54b121480",
+  "extra": {
+   "set": "panel",
+   "label": "s3fifo",
+   "sieve_n_miss": 11458718
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/consistency/fiu_homes-110108-112108.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifo",
+  "1684",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T12:59:37.411159+00:00",
+ "wall_seconds": 11.2,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 539008,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFO-0.1000-2",
+  "cache_size": 1684,
+  "n_req": 17836701,
+  "n_miss": 9228389,
+  "n_req_byte": 17836701,
+  "n_miss_byte": 9228389
+ }
+}

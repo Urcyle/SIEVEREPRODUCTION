@@ -1,0 +1,45 @@
+{
+  "runs": 168,
+  "quiet_runs": 168,
+  "cost_runs": 42,
+  "costs": [
+    {
+      "policy": "sieve",
+      "passes": 7,
+      "ns_per_hit_median": 98.43,
+      "ns_per_hit_min": 97.57,
+      "ns_per_hit_max": 99.37,
+      "ns_per_miss_median": 38.48,
+      "ns_per_miss_min": 38.33,
+      "ns_per_miss_max": 39.44
+    },
+    {
+      "policy": "sieve_ghost",
+      "passes": 7,
+      "ns_per_hit_median": 99.3,
+      "ns_per_hit_min": 98.38,
+      "ns_per_hit_max": 100.69,
+      "ns_per_miss_median": 39.31,
+      "ns_per_miss_min": 39.27,
+      "ns_per_miss_max": 43.14
+    },
+    {
+      "policy": "s3fifo",
+      "passes": 7,
+      "ns_per_hit_median": 119.77,
+      "ns_per_hit_min": 115.9,
+      "ns_per_hit_max": 125.67,
+      "ns_per_miss_median": 86.03,
+      "ns_per_miss_min": 85.92,
+      "ns_per_miss_max": 86.5
+    }
+  ],
+  "figures": [
+    "local_results/throughput/figures/throughput_all_round3.png",
+    "local_results/throughput/figures/throughput_all_round3.svg",
+    "local_results/throughput/figures/throughput_all_round3.pdf",
+    "local_results/throughput/figures/throughput_ratio_all_round3.png",
+    "local_results/throughput/figures/throughput_ratio_all_round3.svg",
+    "local_results/throughput/figures/throughput_ratio_all_round3.pdf"
+  ]
+}

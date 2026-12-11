@@ -12,6 +12,19 @@
     ]
   },
   "fig4_own_max_distance_to_nearest_paper_dot": {
+    "SIEVE": 0.0003,
+    "ARC": 0.0002,
+    "LIRS": 0.0005,
+    "CACHEUS": 0.0389,
+    "LHD": 0.0055,
+    "TwoQ": 0.0005,
+    "CLOCK": 0.0007,
+    "LRU": 0.0003,
+    "TinyLFU": 0.0121,
+    "B-LRU": 0.0005,
+    "Hyperbolic": 0.0005
+  },
+  "fig4_own_max_distance_label_calibrated": {
     "SIEVE": 0.0019,
     "ARC": 0.0018,
     "LIRS": 0.0022,
@@ -23,6 +36,10 @@
     "TinyLFU": 0.0104,
     "B-LRU": 0.0023,
     "Hyperbolic": 0.0019
+  },
+  "fig4_digitization_shift": {
+    "large": 0.00171,
+    "small": 0.00084
   },
   "fig4_snapshot_sieve_cells": 26,
   "fig4_snapshot_sieve_max_distance": 0.0001,

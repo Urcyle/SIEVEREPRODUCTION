@@ -1,0 +1,53 @@
+{
+ "job": {
+  "id": "d2_tencent_photo2_0.1_s3fifod",
+  "study": "d2",
+  "trace": "tencent_photo2",
+  "path": "data/tencent/tencent_photo2.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifod",
+  "capacity": 1279080588341,
+  "params": null,
+  "est_gib": 7.76,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "876237cb4668125e7c1c7a1aa700081b0917292722fd8790cf24879997af5385",
+  "sized": true,
+  "extra": {
+   "label": "s3fifod",
+   "group": "primary",
+   "footprint_bytes": 12790805883414,
+   "unique_objects": 508614757,
+   "ghost_entries": 12715368,
+   "saturated_requests": 0
+  },
+  "est_gib_original": 15.15,
+  "est_basis": "measured d2 tencent_photo2 10% SIEVE peak 4.84 GiB x per-object policy ratio x 1.1 (12-10)"
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/tencent/tencent_photo2.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifod",
+  "1279080588341",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-10T15:16:33.922134+00:00",
+ "wall_seconds": 8962.6,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 13005508,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFOd-Clock2-1",
+  "cache_size": 1279080588341,
+  "n_req": 2731876301,
+  "n_miss": 698441562,
+  "n_req_byte": 78533513631912,
+  "n_miss_byte": 17405278292874
+ }
+}

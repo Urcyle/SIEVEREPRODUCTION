@@ -1,0 +1,17 @@
+scope,comparison,capacity,threads,n_pairs,ratio_of_medians,min_pass_ratio,max_pass_ratio
+all runs,sieve / lru_strict,large,1,7,1.6259,1.2033,2.0934
+all runs,sieve / lru_strict,large,2,7,2.6035,1.6838,3.6549
+all runs,sieve / lru_strict,large,4,7,3.7037,3.4058,6.1767
+all runs,sieve / lru_strict,large,8,7,2.9388,2.6327,3.523
+all runs,sieve / lru_strict,small,1,7,1.3041,0.8317,2.8437
+all runs,sieve / lru_strict,small,2,7,2.3214,1.0639,3.5948
+all runs,sieve / lru_strict,small,4,7,2.4644,1.9999,3.5567
+all runs,sieve / lru_strict,small,8,7,1.9099,1.7469,4.0648
+all runs,sieve / lru_trylock,large,1,7,1.5737,1.3043,2.6164
+all runs,sieve / lru_trylock,large,2,7,2.158,1.8652,3.8579
+all runs,sieve / lru_trylock,large,4,7,3.3311,2.8739,7.2802
+all runs,sieve / lru_trylock,large,8,7,2.3681,2.2404,3.3557
+all runs,sieve / lru_trylock,small,1,7,1.0426,0.5815,1.7787
+all runs,sieve / lru_trylock,small,2,7,2.4166,1.5168,5.001
+all runs,sieve / lru_trylock,small,4,7,2.4747,2.0279,3.9309
+all runs,sieve / lru_trylock,small,8,7,2.1138,1.8089,3.0285

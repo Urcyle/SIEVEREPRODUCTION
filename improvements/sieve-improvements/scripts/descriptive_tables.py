@@ -78,7 +78,8 @@ def ghost_rel_by_cell() -> dict:
     return out
 
 
-def d3(csv_out=None) -> None:
+def d3_rows() -> tuple[list, int]:
+    """One row per (earlier cell, comparison policy): its reduction against SIEVE and the ghost's on that cell."""
     ghost = ghost_rel_by_cell()
     cells = {}
     for p in glob.glob(str(RUNS / "d3_*.json")):
@@ -92,7 +93,12 @@ def d3(csv_out=None) -> None:
         g = ghost.get(("panel:" + t if s == "panel" else t, f))
         for lab, r in pol.items():
             rows.append(dict(set=s, trace=t, fraction=f, policy=lab, rel=r, ghost_rel=g))
-    print(f"D3: {len(rows)} policy cells over {len(cells)} earlier cells (of 100)")
+    return rows, len(cells)
+
+
+def d3(csv_out=None) -> None:
+    rows, n_cells = d3_rows()
+    print(f"D3: {len(rows)} policy cells over {n_cells} earlier cells (of 100)")
     for s in ("dev", "sealed1", "sealed2", "panel", "all"):
         for f in ("0.001", "0.1"):
             for lab in ("s3fifo", "s3fifod", "twoq"):
@@ -112,7 +118,20 @@ def d3(csv_out=None) -> None:
             w.writerows(sorted(rows, key=lambda r: (r["set"], r["trace"], r["fraction"], r["policy"])))
 
 
+def d4_module():
+    spec = importlib.util.spec_from_file_location("d4_jobs", ROOT / "scripts/d4_jobs.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def d4(csv_out=None) -> None:
+    rows, mod = d4_rows()
+    _d4_print(rows, mod, csv_out)
+
+
+def d4_rows():
+    """One row per (trace, fraction): rel against SIEVE for fifo, fp0.25, s3fifo, s3fifod (None if not yet run)."""
     spec = importlib.util.spec_from_file_location("d4_jobs", ROOT / "scripts/d4_jobs.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -162,6 +181,10 @@ def d4(csv_out=None) -> None:
                 else:
                     row[lab] = None if (m is None or sv is None) else rel(sv, m)
             rows.append(row)
+    return rows, mod
+
+
+def _d4_print(rows, mod, csv_out=None) -> None:
     print("D4: rel vs SIEVE (%), '-' = not yet run")
     print(f"  {'trace':20s} {'frac':6s} " + " ".join(f"{x:>8s}" for x in ("fifo", "fp0.25", "s3fifo", "s3fifod")))
     for r in rows:
@@ -180,6 +203,63 @@ def d4(csv_out=None) -> None:
             w.writerows(rows)
 
 
+def d5(csv_out=None) -> None:
+    """D5: where the hand evicts. Shares are of all evictions; rank is the victim's position from the head over the
+    number of cached objects (0 = newest)."""
+    rows = []
+    for p in sorted(glob.glob(str(RUNS / "d5_*.json"))):
+        d = json.loads(Path(p).read_text())
+        j, h = d["job"], d["hand_rank"]
+        e = h["evictions"]
+        rows.append(dict(trace=j["trace"], fraction=j["fraction"], policy="ghost" if j.get("params") else "sieve",
+                         n_miss=d["counters"]["n_miss"], evictions=int(e),
+                         young1=round(100 * h["young1"] / e, 2), young5=round(100 * h["young5"] / e, 2),
+                         young10=round(100 * h["young10"] / e, 2), young50=round(100 * h["young50"] / e, 2),
+                         mean_rank=round(h["rank_sum"] / e, 3), never_hit=round(100 * h["nohit"] / e, 1)))
+    print(f"D5: {len(rows)} of 10 runs")
+    print(f"  {'trace':30s} {'frac':6s} {'policy':6s} {'young1%':>8s} {'young10%':>9s} {'rank':>6s} {'no-hit%':>8s}")
+    for r in rows:
+        print(f"  {r['trace']:30s} {r['fraction']:6s} {r['policy']:6s} {r['young1']:8.2f} {r['young10']:9.2f}"
+              f" {r['mean_rank']:6.3f} {r['never_hit']:8.1f}")
+    if csv_out:
+        with open(csv_out, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+
+
+def d2(csv_out=None) -> None:
+    """D2: sized runs. rel against sized SIEVE on byte misses and on object misses, per trace and cache size
+    (B = 0.1% and 10% of footprint bytes). Meta CDN rows are listed but flagged: their size field saturates."""
+    cells = {}
+    for p in glob.glob(str(RUNS / "d2_*.json")):
+        d = json.loads(Path(p).read_text())
+        j = d["job"]
+        cells.setdefault((j["trace"], j["fraction"]), {})[j["extra"]["label"]] = (
+            d["counters"]["n_miss_byte"], d["counters"]["n_miss"], j["extra"].get("saturated_requests", 0),
+            j["extra"].get("group", ""))
+    rows = []
+    for (t, f), v in sorted(cells.items()):
+        if "sieve" not in v:
+            continue
+        sb, so = v["sieve"][0], v["sieve"][1]
+        row = dict(trace=t, fraction=f, group=v["sieve"][3], saturated_requests=v["sieve"][2])
+        for lab in ("fp0.25", "s3fifo", "s3fifod"):
+            row[f"{lab}_byte"] = round(rel(sb, v[lab][0]), 3) if lab in v else None
+            row[f"{lab}_obj"] = round(rel(so, v[lab][1]), 3) if lab in v else None
+        rows.append(row)
+    print(f"D2: {len(rows)} cells with a SIEVE run; rel vs sized SIEVE (%), byte / object")
+    for r in rows:
+        print(f"  {r['trace']:22s} {r['fraction']:6s} {r['group']:8s} sat={r['saturated_requests']:<8} " + "  ".join(
+            f"{lab} {r[lab + '_byte']:+.2f}/{r[lab + '_obj']:+.2f}" if r[lab + "_byte"] is not None else f"{lab} -"
+            for lab in ("fp0.25", "s3fifo", "s3fifod")))
+    if csv_out and rows:
+        with open(csv_out, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+
+
 def selftest(_=None) -> None:
     m, lo, hi, lab = median_ci(list(range(1, 25)))  # n=24: P(B<=6)=0.0113, so k=7 and coverage 97.7%
     assert (lo, hi) == (7, 18) and lab == "97.7%", (lo, hi, lab)
@@ -190,4 +270,4 @@ def selftest(_=None) -> None:
 
 if __name__ == "__main__":
     out = sys.argv[sys.argv.index("--csv") + 1] if "--csv" in sys.argv else None
-    {"d3": d3, "d4": d4, "selftest": selftest}[sys.argv[1]](out)
+    {"d2": d2, "d3": d3, "d4": d4, "d5": d5, "selftest": selftest}[sys.argv[1]](out)

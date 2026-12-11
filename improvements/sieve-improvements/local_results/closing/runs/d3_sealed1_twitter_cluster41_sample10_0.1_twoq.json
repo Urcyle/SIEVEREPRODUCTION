@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d3_sealed1_twitter_cluster41_sample10_0.1_twoq",
+  "study": "d3",
+  "trace": "twitter_cluster41_sample10",
+  "path": "data/twitter_sample100/cluster41.oracleGeneral.sample10.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "2q",
+  "capacity": 2518189,
+  "params": "Ain-size-ratio=0.25,Aout-size-ratio=0.5",
+  "est_gib": 1.24,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "61801089c7d7bc7ba5319d2bff37ec9842d860ebbc12fa63e3e9c11fb03ee4fa",
+  "extra": {
+   "set": "sealed1",
+   "label": "twoq",
+   "sieve_n_miss": 27743229
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/twitter_sample100/cluster41.oracleGeneral.sample10.zst",
+  "oracleGeneral",
+  "2q",
+  "2518189",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "Ain-size-ratio=0.25,Aout-size-ratio=0.5"
+ ],
+ "started_utc": "2026-12-08T10:07:35.055133+00:00",
+ "wall_seconds": 134.0,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 842224,
+ "status": "complete",
+ "counters": {
+  "policy": "TwoQ",
+  "cache_size": 2518189,
+  "n_req": 320359608,
+  "n_miss": 29084821,
+  "n_req_byte": 320359608,
+  "n_miss_byte": 29084821
+ }
+}

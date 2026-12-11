@@ -1,0 +1,67 @@
+{
+ "job": {
+  "id": "d5_twitter_cluster50_0.001_fp0.25",
+  "study": "d5_hand_rank",
+  "trace": "twitter_cluster50",
+  "path": "data/twitter/cluster50.oracleGeneral.zst",
+  "binary": "build/sieve-improve-rank/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 2658,
+  "params": "ghost-fp=0.25",
+  "est_gib": 0.5,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "extra": {
+   "reference_n_miss": 102391063
+  },
+  "trace_sha256": "7279aae2e6ec075d85ca44c0708d306c243fb33cefb6dbf7c182427b024f7ce0"
+ },
+ "command": [
+  "build/sieve-improve-rank/bin/cachesim",
+  "data/twitter/cluster50.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "2658",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "ghost-fp=0.25"
+ ],
+ "started_utc": "2026-12-08T07:12:52.812643+00:00",
+ "wall_seconds": 90.9,
+ "returncode": 0,
+ "binary_sha256": "534d616c06f5dade8f8628835221dd025cc3c44b1abce59995adb28784f201b5",
+ "peak_rss_kib": 1262820,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 2658,
+  "n_req": 139655585,
+  "n_miss": 102391063,
+  "n_req_byte": 139655585,
+  "n_miss_byte": 102391063
+ },
+ "hand_rank": {
+  "evictions": 102388405.0,
+  "young1": 1216382.0,
+  "young5": 5804126.0,
+  "young10": 9488948.0,
+  "young25": 19032900.0,
+  "young50": 34871464.0,
+  "rank_sum": 67409621.111956,
+  "nohit": 66760372.0,
+  "live_end": 2658.0
+ },
+ "diag": {
+  "readmit": 1823094,
+  "redundant": 11668,
+  "rescued": 36153,
+  "wasted": 1775242,
+  "evictions": 102388405
+ }
+}

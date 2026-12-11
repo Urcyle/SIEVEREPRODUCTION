@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d3_panel_fiu_madmax-110108-112108_0.1_twoq",
+  "study": "d3",
+  "trace": "fiu_madmax-110108-112108",
+  "path": "<KINGSTON1>/traces/consistency/fiu_madmax-110108-112108.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "2q",
+  "capacity": 6996,
+  "params": "Ain-size-ratio=0.25,Aout-size-ratio=0.5",
+  "est_gib": 0.3,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "9da30ef8179b53ee05ab89ad62764e11dea4fb4a1640b475b2d9cb69f7cde88d",
+  "extra": {
+   "set": "panel",
+   "label": "twoq",
+   "sieve_n_miss": 759189
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/consistency/fiu_madmax-110108-112108.oracleGeneral.zst",
+  "oracleGeneral",
+  "2q",
+  "6996",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "Ain-size-ratio=0.25,Aout-size-ratio=0.5"
+ ],
+ "started_utc": "2026-12-08T13:02:35.169443+00:00",
+ "wall_seconds": 1.0,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 545996,
+ "status": "complete",
+ "counters": {
+  "policy": "TwoQ",
+  "cache_size": 6996,
+  "n_req": 918010,
+  "n_miss": 765636,
+  "n_req_byte": 918010,
+  "n_miss_byte": 765636
+ }
+}

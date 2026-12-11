@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "d4_fiu_casa_0.005_sieve",
+  "study": "d4",
+  "trace": "fiu_casa",
+  "path": "<KINGSTON1>/traces/consistency/fiu_casa-110108-112108.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 1629,
+  "params": null,
+  "est_gib": 0.3,
+  "fraction": "0.005",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "711eff2c7debbf886e8adf948b51503529a7780d0f4ba29998e78bf78f45ed30",
+  "extra": {
+   "label": "sieve",
+   "unique_objects": 325844
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/consistency/fiu_casa-110108-112108.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "1629",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T07:39:30.628672+00:00",
+ "wall_seconds": 12.5,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 146420,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 1629,
+  "n_req": 8973201,
+  "n_miss": 3447456,
+  "n_req_byte": 8973201,
+  "n_miss_byte": 3447456
+ }
+}

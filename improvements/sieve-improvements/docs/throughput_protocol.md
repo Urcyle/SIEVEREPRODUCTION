@@ -52,3 +52,26 @@ Round 1 (168 runs, `runs.jsonl`, [report](throughput_report.md)) showed that no 
 * **Plan:** all five designs (the three round-1 designs plus the two sharded ones), same workload, caches, thread counts, 7 interleaved passes with a fixed shuffle seed, new file `runs_round2.jsonl`. Round 1 numbers are kept and are not mixed with round 2 in any paired ratio, because every round-2 pass interleaves all five designs. The harness binary changed (the partition wrapper, run with one partition for the unsharded designs); round 2 uses it for all five, and the binary hash is recorded.
 * **Analysis added:** SIEVE-sharded over LRU-sharded and over each unsharded design, ratios of medians with per-pass ranges, scaling efficiency for all five. Same all-runs and quiet-only tables.
 * **Timing hygiene:** round 2 runs only when no other experiment of mine is running; background load is still recorded and reported, not controlled.
+
+### Amendment 2 (2026-12-08, 04:50 MST): round 3, SIEVE + ghost and S3-FIFO (improvement protocol amendment 15, D1); written before any round-3 timing
+
+* **Designs:** `sieve` (the round-2 binary's design), `sieve_ghost` (SIEVE plus a fingerprint table of 0.25·C entries,
+  probed on a miss and written on an eviction, both under the queue lock) and `s3fifo` (the pinned build's S3-FIFO:
+  small FIFO 0.10·C, exact-ID ghost 0.90·C, threshold 2, main FIFO with reinsertion, one lock). Gates passed before
+  any timing (`tests/test_throughput_harness.py`, class `Amendment15D1Gates`): single-thread miss counts equal
+  libCacheSim's on a Zipf fixture and on a Twitter sample, the structural stress test, and ThreadSanitizer.
+* **Scaling plan:** the round-2 workload, caches (10,000 and 100,000 objects per thread) and thread counts (1, 2, 4,
+  8; 16 is not possible on 4 cores / 8 SMT threads), 7 passes, each block's policy order shuffled with seed 20261208.
+  New file `runs_round3.jsonl`; no ratio mixes rounds.
+* **Cost runs (single thread, CPU 0):** two workloads with the same generator (uniform over 1,000,000 keys, 2M warm-up,
+  4M timed requests): cache of 1,000,000 ("hit", 3.3% misses in a trial) and of 1,000 ("miss", 99.9% misses). Per pass,
+  `seconds = hits·t_hit + misses·t_miss` is solved over the pair; median and range over 7 passes are reported, order
+  shuffled with seed 20261209, file `costs_round3.jsonl`. The two caches differ in size, so the cache's own memory
+  locality is not separated from the hit and miss paths; this is stated with the numbers.
+* **Timing hygiene:** the runs start at 06:25 MST, when Kevin allowed other applications to be closed (video players
+  excepted). All of my simulation runs are suspended (SIGSTOP) for the duration and resumed afterwards. VS Code stays
+  open because this session runs in it, as do the desktop shell and system services. Background load is recorded per
+  run and the quiet-run table (busy < 25% before the run) is reported beside the all-runs table.
+* **Reporting:** throughput medians with min-max over passes, paired ratios `sieve_ghost/sieve`, `sieve_ghost/s3fifo`,
+  `s3fifo/sieve`. No sentence about a cost advantage of either design is written unless these ratios support it;
+  a result in which S3-FIFO is as fast or faster is reported as such.

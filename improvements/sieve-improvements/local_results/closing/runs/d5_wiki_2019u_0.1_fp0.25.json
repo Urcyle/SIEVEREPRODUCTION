@@ -1,0 +1,67 @@
+{
+ "job": {
+  "id": "d5_wiki_2019u_0.1_fp0.25",
+  "study": "d5_hand_rank",
+  "trace": "wiki_2019u",
+  "path": "data/wiki/wiki_2019u.oracleGeneral.zst",
+  "binary": "build/sieve-improve-rank/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 4970700,
+  "params": "ghost-fp=0.25",
+  "est_gib": 1.5,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "extra": {
+   "reference_n_miss": 246989136
+  },
+  "trace_sha256": "271294871178c0ee999989d08e4a4ecfbf205c304096518a6e5ce3f9ab9123c2"
+ },
+ "command": [
+  "build/sieve-improve-rank/bin/cachesim",
+  "data/wiki/wiki_2019u.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "4970700",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "ghost-fp=0.25"
+ ],
+ "started_utc": "2026-12-08T08:15:26.341021+00:00",
+ "wall_seconds": 2271.5,
+ "returncode": 0,
+ "binary_sha256": "534d616c06f5dade8f8628835221dd025cc3c44b1abce59995adb28784f201b5",
+ "peak_rss_kib": 1850120,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 4970700,
+  "n_req": 2655612611,
+  "n_miss": 246989136,
+  "n_req_byte": 2655612611,
+  "n_miss_byte": 246989136
+ },
+ "hand_rank": {
+  "evictions": 242018436.0,
+  "young1": 14358464.0,
+  "young5": 66608155.0,
+  "young10": 121282001.0,
+  "young25": 216842488.0,
+  "young50": 236830864.0,
+  "rank_sum": 31021593.861669,
+  "nohit": 217463899.0,
+  "live_end": 4970700.0
+ },
+ "diag": {
+  "readmit": 24980656,
+  "redundant": 2984393,
+  "rescued": 8955153,
+  "wasted": 12684600,
+  "evictions": 242018436
+ }
+}

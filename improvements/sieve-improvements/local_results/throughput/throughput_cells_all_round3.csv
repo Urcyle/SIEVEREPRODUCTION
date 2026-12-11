@@ -1,0 +1,25 @@
+scope,capacity,threads,policy,n_runs,median_mops,min_mops,max_mops,median_miss_ratio,scaling_efficiency
+all runs,large,1,sieve,7,14.6465,14.4514,14.8345,0.18527,1.0
+all runs,large,1,sieve_ghost,7,13.5874,13.407,13.8119,0.18144,1.0
+all runs,large,1,s3fifo,7,9.1594,8.9976,9.283,0.1819,1.0
+all runs,large,2,sieve,7,19.7853,18.8514,19.9995,0.18533,0.6754
+all runs,large,2,sieve_ghost,7,18.1763,17.3837,18.3786,0.18136,0.6689
+all runs,large,2,s3fifo,7,12.2288,11.6555,12.2793,0.18183,0.6676
+all runs,large,4,sieve,7,17.069,16.4984,17.3446,0.18473,0.2913
+all runs,large,4,sieve_ghost,7,15.459,15.2254,15.5888,0.18002,0.2844
+all runs,large,4,s3fifo,7,12.1408,11.8897,12.3452,0.18024,0.3314
+all runs,large,8,sieve,7,13.6247,12.4876,13.6705,0.18454,0.1163
+all runs,large,8,sieve_ghost,7,12.2542,11.9706,12.6895,0.18008,0.1127
+all runs,large,8,s3fifo,7,9.7736,9.636,9.9634,0.18,0.1334
+all runs,small,1,sieve,7,32.5642,32.0364,33.537,0.33977,1.0
+all runs,small,1,sieve_ghost,7,28.825,26.9767,30.6164,0.3317,1.0
+all runs,small,1,s3fifo,7,21.1698,19.6624,22.1753,0.33624,1.0
+all runs,small,2,sieve,7,18.4243,17.7535,18.9507,0.34037,0.2829
+all runs,small,2,sieve_ghost,7,16.6782,15.9266,17.1477,0.33178,0.2893
+all runs,small,2,s3fifo,7,14.6425,13.8944,14.8666,0.3361,0.3458
+all runs,small,4,sieve,7,11.2002,10.8994,12.7268,0.34386,0.086
+all runs,small,4,sieve_ghost,7,10.9493,9.9357,11.2308,0.32029,0.095
+all runs,small,4,s3fifo,7,9.5008,9.065,9.8316,0.32222,0.1122
+all runs,small,8,sieve,7,8.6499,7.4545,8.7073,0.3382,0.0332
+all runs,small,8,sieve_ghost,7,8.0642,7.2489,8.103,0.32657,0.035
+all runs,small,8,s3fifo,7,6.3932,6.0177,6.4687,0.32588,0.0377

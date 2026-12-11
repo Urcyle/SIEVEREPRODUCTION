@@ -1,0 +1,5 @@
+data/wiki/wiki_2019t.oracleGeneral.zst 429911251 42991125132
+data/wiki/wiki_2019u.oracleGeneral.zst 8223819688 822381968832
+data/metaCDN/meta_reag.oracleGeneral.zst 181175213422 18117521342262
+data/metaCDN/meta_rprn.oracleGeneral.zst 732614762987 73261476298709
+data/metaCDN/meta_rnha.oracleGeneral.zst 764690081280 76469008128027

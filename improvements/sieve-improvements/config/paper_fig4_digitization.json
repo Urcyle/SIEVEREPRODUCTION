@@ -1,0 +1,63 @@
+{
+  "pdf_page_index": 6,
+  "panels": {
+    "large": {
+      "tick_labels": [
+        0.0,
+        0.2,
+        0.4
+      ],
+      "label_centre_y": [
+        423.995,
+        403.643,
+        383.291
+      ],
+      "tick_mark_y": [
+        423.82,
+        403.469,
+        383.117
+      ],
+      "offset_pt": [
+        0.175,
+        0.174,
+        0.174
+      ],
+      "value_per_pt": 0.009827,
+      "label_minus_tick_value_shift": 0.00171,
+      "shift_range": [
+        0.00171,
+        0.00172
+      ],
+      "tick_fit_max_residual": 3e-06
+    },
+    "small": {
+      "tick_labels": [
+        0.0,
+        0.1,
+        0.2
+      ],
+      "label_centre_y": [
+        420.81,
+        400.018,
+        379.227
+      ],
+      "tick_mark_y": [
+        420.636,
+        399.844,
+        379.052
+      ],
+      "offset_pt": [
+        0.174,
+        0.174,
+        0.175
+      ],
+      "value_per_pt": 0.00481,
+      "label_minus_tick_value_shift": 0.00084,
+      "shift_range": [
+        0.00084,
+        0.00084
+      ],
+      "tick_fit_max_residual": 0.0
+    }
+  }
+}

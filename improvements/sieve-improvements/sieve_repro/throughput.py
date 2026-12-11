@@ -20,6 +20,17 @@ POLICIES = ("lru_strict", "lru_trylock", "sieve")
 POLICY_SPECS = {"lru_strict": ("lru_strict", 1), "lru_trylock": ("lru_trylock", 1), "sieve": ("sieve", 1),
                 "lru_sharded16": ("lru_strict", 16), "sieve_sharded16": ("sieve", 16)}
 POLICIES_R2 = tuple(POLICY_SPECS)
+# round 3 (improvement protocol amendment 15, D1; throughput_protocol.md amendment 2): SIEVE, SIEVE with the
+# 0.25-C fingerprint ghost, and S3-FIFO, each behind one queue lock.
+POLICY_SPECS.update({"sieve_ghost": ("sieve_ghost", 1), "s3fifo": ("s3fifo", 1)})
+POLICIES_R3 = ("sieve", "sieve_ghost", "s3fifo")
+RATIO_PAIRS_R3 = (("sieve_ghost", "sieve"), ("sieve_ghost", "s3fifo"), ("s3fifo", "sieve"))
+# Single-thread cost workloads: (capacity, objects, alpha). Both draw uniformly from the same 1M keys, so the key
+# generator is identical; only the cache size differs. "hit" holds every key (misses are first touches only), "miss"
+# holds 1,000 (nearly every request misses). Per-hit and per-miss times come from solving
+# seconds = hits * t_hit + misses * t_miss over the pair, pass by pass. The two caches differ in size, so memory
+# locality of the cache itself is not separated from the hit/miss path; this is stated with the result.
+COST_WORKLOADS = {"hit": (1_000_000, 1_000_000, 0.0), "miss": (1_000, 1_000_000, 0.0)}
 RATIO_PAIRS = (("sieve", "lru_strict"), ("sieve", "lru_trylock"))
 RATIO_PAIRS_R2 = (("sieve_sharded16", "lru_sharded16"), ("sieve_sharded16", "sieve"),
                   ("sieve_sharded16", "lru_strict"), ("sieve", "lru_strict"))
@@ -28,10 +39,11 @@ CAPACITIES = {"small": 10_000, "large": 100_000}  # objects per thread; 1% and 1
 PIN_ORDER = (0, 2, 4, 6, 1, 3, 5, 7)  # physical cores first, then SMT siblings
 QUIET_BUSY_LIMIT = 0.25
 COLORS = {"lru_strict": "#CC79A7", "lru_trylock": "#E69F00", "sieve": "#0072B2",
-          "lru_sharded16": "#8E3B6B", "sieve_sharded16": "#003A63"}
+          "lru_sharded16": "#8E3B6B", "sieve_sharded16": "#003A63", "sieve_ghost": "#009E73", "s3fifo": "#D55E00"}
 PAIR_COLORS = ("#0072B2", "#D55E00", "#009E73", "#CC79A7")  # one colour per comparison
 PAIR_MARKERS = ("o", "s", "^", "D")
-MARKERS = {"lru_strict": "s", "lru_trylock": "^", "sieve": "o", "lru_sharded16": "D", "sieve_sharded16": "v"}
+MARKERS = {"lru_strict": "s", "lru_trylock": "^", "sieve": "o", "lru_sharded16": "D", "sieve_sharded16": "v",
+           "sieve_ghost": "P", "s3fifo": "X"}
 
 
 def make_plan(passes: int, seed: int = 20261019, policies=POLICIES) -> list[dict]:
