@@ -271,7 +271,7 @@ say, and that is reported when they finish.
 
 Source: `local_results/improvement/headtohead.csv`, produced by `scripts/improvement_headtohead.py` from the
 saved records. This comparison was not possible before: round one was a separate implementation in
-`external/sieve-g/`, while round two is a parameter of the patched `Sieve.c`. Both are now parameters of the
+`improvements/sieve-g/`, while round two is a parameter of the patched `Sieve.c`. Both are now parameters of the
 same build, so they share one binary, one capacity convention and one plain-SIEVE control per cell. The
 comparison uses ratio 0.25 and 0.5 for both, and 0.25 is the ratio SIEVE-G pre-registered, so round two is not
 given a favourable setting.

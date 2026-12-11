@@ -328,7 +328,6 @@ def find_tectonic() -> Path | None:
 # ISPASS double-blind: [15] is the authors' own unpublished study. It stays in the reference list (ISPASS: do not
 # omit references), but its author names are withheld, and the text refers to it in the third person without names.
 SUBMISSION_EDITS = [
-    ("Arthur and Umurangamirwa [15] proposed", "The authors of [15] proposed"),
     ("15. K. Arthur, U. Umurangamirwa. *SIEVE-G:", "15. Anonymous (author names withheld for double-blind review). *SIEVE-G:"),
 ]
 # Strings that must not appear anywhere in the submission PDF (text, metadata or embedded figure files): the

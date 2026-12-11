@@ -14,6 +14,8 @@ study's verifier (scripts/verify_improvement_numbers.py) checks against saved re
   local_results/improvement/figures_v2/figure_data.json      sealed, development, share-of-gap, headroom
   local_results/improvement/review_20261206/consistency_corrected.csv   21-trace panel at exact sizes
   local_results/improvement/review_20261206/cloudphysics_w01/summary.csv
+  local_results/closing/runs/{s3_,s3cmp_,d5_}*.json                     test 3, its comparisons, hand position
+  local_results/throughput/summary_round3.json                          cost (DRAFT=1 builds without it)
 
   STUDY_ROOT=/path/to/study TEMPLATE=/path/to/template.pptx  python3 build_deck.py
 """
@@ -324,13 +326,13 @@ def note(slide, x, y, w, h, body, size=11, italic=True):
     return text(slide, x, y, w, h, body, size=size, space_after=0, italic=italic)
 
 
-# ============================================================================================ slide 1
+# ============================================================================================ slide 1 (title)
 s = prs.slides.add_slide(DARK)
 text(s, 0.9, 1.0, 9.0, 0.4, "CSCI 7645   |   IMPROVEMENT, ROUND TWO", size=14, bold=True,
      color=MSO_THEME_COLOR.ACCENT_1, space_after=0)
 set_title(s, "When do ghosts help SIEVE remember?\vRe\u2011admitting recently evicted objects in small caches", 36)
-text(s, 0.9, 3.55, 11.0, 0.8, "Round two: a sized fingerprint ghost, frozen on development data, tested once on "
-     "sealed traces against our replicated baseline", size=20, color=SUB, space_after=0)
+text(s, 0.9, 3.55, 11.0, 0.8, "Round two: a sized fingerprint ghost, tested on three held-out sets of traces "
+     "against our replicated baseline", size=20, color=SUB, space_after=0)
 text(s, 0.9, 4.75, 8.0, 0.45, "Kevin Arthur   and   Urcyle Umurangamirwa", size=22, bold=True,
      color=MSO_THEME_COLOR.BACKGROUND_1, space_after=0)
 text(s, 0.9, 5.35, 7.4, 0.7, ["Paper: Zhang, Yang, Yue, Vigfusson and Rashmi, \"SIEVE is Simpler than LRU\", NSDI 2024",
@@ -343,7 +345,7 @@ s.notes_slide.notes_text_frame.text = (
     "sealed traces under a stricter protocol. Short answer: the finalist we froze failed, a smaller setting held up on "
     "21 later traces, and our own review found errors that we corrected and will show you.")
 
-# ============================================================================================ slide 2 (paper)
+# ============================================================================================ slide 2 (paper and baseline)
 P4 = list(csv.DictReader((STUDY / "config/paper_fig4_points.csv").open()))
 RUNS = [r for f in ("local_results/online_baselines_public_extension/public_twelve_subset.csv",
                     "local_results/wiki_2016u_extension/wiki_2016u_extension.csv",
@@ -360,18 +362,21 @@ def rng(vals):
 
 paper_rows, our_rows = [["SIEVE vs FIFO", "10% cache", "0.1% cache"]], [["SIEVE vs FIFO", "10% cache", "0.1% cache"]]
 for fam, (ds, trs) in FAM4.items():
-    paper_rows.append([f"{fam} (3)"] + [rng([float(r["value"]) for r in P4 if r["algo"] == "SIEVE" and r["dataset"] == ds
-                                              and r["size_label"] == sz]) for sz in ("large", "small")])
+    paper_rows.append([f"{fam} (3)"] + [rng([float(r["value"]) - REP["fig4_digitization_shift"][sz] for r in P4
+                                              if r["algo"] == "SIEVE" and r["dataset"] == ds and r["size_label"] == sz])
+                                         for sz in ("large", "small")])
     our_rows.append([f"{fam} (3)"] + [rng([float(r["reduction_from_fifo"]) for r in RUNS if r["policy"] == "sieve"
                                             and r["trace"] in trs and r["capacity_fraction"] == fr]) for fr in ("0.1", "0.001")])
-assert REP["fig4_own_max_distance_to_nearest_paper_dot"]["SIEVE"] == 0.0019
+# Paper values are read at the drawn tick marks (errata 2026-12-08 E1); the label-centred reading was 0.0019 off.
+assert (REP["fig4_own_max_distance_to_nearest_paper_dot"]["SIEVE"],
+        REP["fig4_own_max_distance_label_calibrated"]["SIEVE"]) == (0.0003, 0.0019)
 s = content_slide(
     "The paper we replicated: SIEVE, and the baseline we reproduced in Presentation II", "Urcyle",
     "The paper is SIEVE, NSDI 2024. The problem: LRU moves an object to the head on every hit, which needs a lock. SIEVE "
     "keeps one FIFO queue, a hand and a visited bit; a hit only sets the bit, and on a miss the hand evicts the first "
     "unvisited object, leaving survivors in place. The paper reports the lowest miss ratio of ten algorithms on more than "
     "45% of 1,559 traces. Our baseline is the authors' own simulator at commit 0861f82. On the six public Meta CDN and "
-    "Wiki traces of the paper's Figure 4, our SIEVE points are within 0.002 of the paper's; the ordering of eleven policies "
+    "Wiki traces of the paper's Figure 4, our SIEVE points are within 0.0003 of the paper's; the ordering of eleven policies "
     "on Twitter matches with rank correlation 0.99 and 0.98; and all 18 printed miss ratios in Figure 11 are reproduced. "
     "Every improvement result today is measured against this reproduced SIEVE.")
 head(s, 0.5, 1.35, 4.0, "The paper: SIEVE (NSDI 2024)")
@@ -391,15 +396,16 @@ table(s, 4.8, 3.95, [1.5, 1.2, 1.2], our_rows, row_h=0.42, size=11)
 note(s, 4.8, 5.3, 3.9, 1.4, "Reduction of the miss ratio from FIFO, range over the three traces of each family. "
      "Paper values and ours are kept in separate tables.", size=10)
 head(s, 9.1, 1.35, 3.75, "How close the baseline is")
-stat(s, 9.1, 1.85, 3.73, "0.0019", "largest distance of our SIEVE points from the paper's Fig. 4 (6 traces, 2 sizes)")
+stat(s, 9.1, 1.85, 3.73, "0.0003", "largest distance of our SIEVE points from the paper's Fig. 4, read at its tick "
+     "marks (0.0019 at the label centres we first used)")
 stat(s, 9.1, 3.15, 3.73, "0.991 / 0.982", "rank correlation of 11 policy means with the paper's, Twitter, 10% / 0.1%")
 stat(s, 9.1, 4.45, 3.73, "18 of 18", "printed miss ratios in the paper's Fig. 11 reproduced at two decimals")
 note(s, 9.1, 5.8, 3.73, 0.9, "Simulator: the authors' libCacheSim at commit 0861f82, the same build for every number "
      "in this talk.", size=11, italic=False)
 
-# ============================================================================================ slide 2
+# ============================================================================================ slide 3 (round one)
 s = content_slide(
-    "SIEVE-G passed on held-out Twitter; round two asks whether a cheaper, sized ghost holds on sealed traces", "Urcyle",
+    "SIEVE-G passed on held-out Twitter; round two asks whether a cheaper, sized ghost holds on held-out traces", "Urcyle",
     "Our replication found SIEVE's weak spot: in tiny caches a new object can be evicted before its second request. SIEVE-G remembers the last quarter-cache of evicted ids and re-inserts a returning id already "
     "visited. It passed on 29 held-out clusters: mean +1.90% at 0.1%, +0.45% at 10% (external/sieve-g/results/verdict.md). "
     "Its 16-bit fingerprint variant failed at 10%. Round two widens fingerprints to 32 bits, stores them in a "
@@ -415,7 +421,7 @@ head(s, 0.5, 4.45, 4.0, "Round two's change")
 text(s, 0.5, 4.9, 4.0, 1.9, [
     "32-bit fingerprints in a direct-mapped table of ⌊g·C⌋ slots; a new victim overwrites its bucket.",
     "Size g is a parameter; cost is 33·g bits per cache slot.",
-    "Protocol frozen first, then five sealed traces, run once."],
+    "Protocol frozen first, then three held-out tests on traces no variant had seen."],
     size=14, bullets=True)
 head(s, 4.85, 1.35, 3.9, "How the ghost re-admits")
 text(s, 4.85, 1.85, 2.0, 0.3, "head (newest)", size=11, space_after=0)
@@ -437,7 +443,7 @@ stat(s, 9.1, 4.45, 3.73, "33·g bits", "per slot for round two's table: 8.25 at 
 note(s, 9.1, 5.8, 3.73, 0.8, "Baseline: the authors' libCacheSim (commit 0861f82), the same build for every SIEVE "
      "number here.", size=12, italic=False)
 
-# ============================================================================================ slide 3
+# ============================================================================================ slide 4 (headroom)
 H = FIG["headroom"]
 assert len(H["0.001"]) == 42 and len(H["0.1"]) == 40
 s = content_slide(
@@ -463,7 +469,7 @@ stat(s, 8.3, 4.45, 4.53, "13.7-15.2%", "SIEVE above Belady at 0.1% on the 3 Meta
 note(s, 8.3, 5.8, 4.53, 0.9, "Gap = (m_SIEVE − m_best) / m_best; one degenerate cell excluded. Reproduction data, "
      "not paper values.")
 
-# ============================================================================================ slide 4
+# ============================================================================================ slide 5 (candidates)
 s = content_slide(
     "Five candidates, each with an off switch, checked against an independent model after every request", "Urcyle",
     "The fingerprint table is the main candidate. The exact FIFO ghost is round one's mechanism, kept as a comparison. The "
@@ -492,7 +498,7 @@ gate(s, 6.5, 5.09, 6.33, "G4", "Combined probation + ghost",
 note(s, 6.5, 6.15, 6.33, 0.7, "G2 caught two probation defects before any study cell: an object linked into both lists, "
      "and a hand walk that followed a NULL tail. G4 was found in our 2026-12-06 review.")
 
-# ============================================================================================ slide 5
+# ============================================================================================ slide 6 (development)
 D = FIG["dev"]
 sizes = ["0.25", "0.5", "1.0", "2.0", "4.0"]
 s = content_slide(
@@ -524,9 +530,9 @@ text(s, 8.55, 5.87, 2.85, 0.3, "Validation split never run", size=13, bold=True,
 text(s, 8.55, 6.2, 2.85, 0.45, "wiki_2016u + 7 clusters; the omission was not recorded", size=11, space_after=0)
 pill(s, 11.5, 6.05, "NOT MET", AMBER)
 
-# ============================================================================================ slide 6
+# ============================================================================================ slide 7 (protocol)
 s = content_slide(
-    "Protocol: freeze on development data, then one sealed test under two rules written in advance", "Kevin",
+    "Protocol: freeze on development data, then one sealed test under two rules written in advance", "Urcyle",
     "The protocol was committed before any candidate ran. Develop on nine traces, freeze one finalist, then run five sealed "
     "traces once. The sealed traces were verified by SHA-256 and by a decompressed-stream hash, which caught one corrupt "
     "download of the right length. Rule A is the claim 'improves SIEVE', with six conditions. Rule B is a narrow claim. The "
@@ -579,11 +585,11 @@ for i, (k, v) in enumerate(rows):
     text(s, 8.75, y, 4.08, 0.28, k, size=12, bold=True, color=MSO_THEME_COLOR.TEXT_2, space_after=0)
     text(s, 8.75, y + 0.3, 4.08, 0.55, v, size=12, space_after=0)
 
-# ============================================================================================ slide 7
+# ============================================================================================ slide 8 (test 1)
 SE = FIG["sealed"]
 traces = ["Twitter 29", "Twitter 41", "Wiki 2019u", "Tencent 1", "Tencent 2"]
 s = content_slide(
-    "Sealed test against the replicated SIEVE baseline: the frozen finalist fails on one Wiki trace", "Kevin",
+    "Test 1 against the replicated SIEVE baseline: the frozen finalist fails on one Wiki trace", "Kevin",
     "The table puts every sealed result next to the replicated SIEVE baseline from Presentation II, as miss ratios. Five sealed traces, three table sizes plus plain SIEVE, both cache sizes: 40 runs, none missing. Three traces gain at every setting. "
     "Twitter 41 gains 14.1% at 0.1%, which takes SIEVE from worse than FIFO to better. Wiki 2019u loses at 10% at every "
     "size, more as the table grows: −2.17, −4.51, −8.09%. The frozen finalist, 0.5, fails Rule A on condition 3, because its "
@@ -624,7 +630,7 @@ card(s, 8.2, 5.75, 4.63, 0.95, name="ambiguity card")
 text(s, 8.35, 5.82, 4.35, 0.85, "The pre-seal script read Rule B's −3% bound as 0.1% cells only; under that reading 0.5 "
      "would meet it at 0.1%. We follow the protocol text and report both.", size=11, space_after=0)
 
-# ============================================================================================ slide 8
+# ============================================================================================ slide 9 (why Wiki loses)
 DIAG = {(r["trace"], r["fraction"], r["params"]): r
         for r in json.loads((STUDY / "local_results/closing/summary.json").read_text())["diag"]}
 assert all(r["reproduces_study_binary"] for r in DIAG.values()), "a diagnostic run did not reproduce the study binary"
@@ -649,43 +655,21 @@ stat(s, 8.4, 1.85, 4.43, f"κ = {K19U:.2f}", f"other hits lost per wasted lap: W
      f"{-D[0][1]['rel_pct']:.1f}%. On Wiki 2019t, which gains {D[1][1]['rel_pct']:.1f}%, κ is {K19T:.2f}")
 stat(s, 8.4, 3.15, 4.43, "Not supported", "our pre-stated hypothesis: the losing cell does not have the lowest "
      "rescued-to-wasted ratio (0.59 vs 0.65)")
-stat(s, 8.4, 4.45, 4.43, "76-83%", "of SIEVE's gap to LHD closed on both Tencent days; 53% on Twitter 41, where the "
-     "gain comes from moving the stuck hand")
-note(s, 8.4, 5.8, 4.43, 0.9, "Post hoc: a diagnostic build counts each re-admission's fate and reproduces the study "
-     "binary's miss count exactly. κ = (rescued − net hits gained) / wasted.")
+HAND = {}
+for f in (STUDY / "local_results/closing/runs").glob("d5_*.json"):
+    r = json.loads(f.read_text())
+    h = r["hand_rank"]
+    HAND[(r["job"]["trace"], bool(r["job"].get("params")))] = 100 * h["young1"] / h["evictions"]
+y50, y50g = HAND[("twitter_cluster50", False)], HAND[("twitter_cluster50", True)]
+y19u, y19ug = HAND[("wiki_2019u", False)], HAND[("wiki_2019u", True)]
+assert (round(y50, 1), round(y50g, 1), round(y19u, 1), round(y19ug, 1)) == (63.4, 1.2, 19.6, 5.9)
+stat(s, 8.4, 4.45, 4.43, f"{y50:.0f}% → {y50g:.0f}%", f"of victims taken from the newest 1% of the queue, Twitter 50 "
+     f"(SIEVE → ghost). Wiki 2019u: {y19u:.0f}% → {y19ug:.0f}%, and it still loses")
+note(s, 8.4, 5.8, 4.43, 0.9, "Post hoc diagnostic builds; each reproduces the study binary's miss count exactly. "
+     "κ = (rescued − net hits gained) / wasted. A pinned hand is common to gaining and losing traces.")
 
 
-# ============================================================================================ slide 9
-def short(t: str) -> str:
-    t = t.split("-1101")[0].split("-0304")[0].replace(".cs.fiu.edu", "")
-    return {"block_traces_1": "metaStorage"}.get(t, t.replace("fiu_", "FIU ").replace("msr_", "MSR "))
-
-
-order = sorted({r["trace"] for r in PANEL}, key=lambda t: (not t.startswith("fiu"), not t.startswith("msr"), t))
-val = {(r["trace"], r["fraction"]): float(r["ghost-fp=0.25"]) for r in PANEL}
-s = content_slide(
-    "On 21 traces named in advance and run at exact cache sizes, the 0.25 ghost never loses", "Kevin",
-    "After the verdict we pre-declared a panel of every MSR and FIU trace in the public collection plus one metaStorage "
-    "block trace, and named the 0.25 table before it ran. Our first pass sized the caches from the wrong count: SIEVE's "
-    "misses at capacity 1, which counts requests whose object differs from the previous one. That overstated the footprint "
-    "by up to 82 times. We counted distinct objects exactly and re-ran all 210 cells. At exact sizes, FIU gains a median "
-    "9.14% at 0.1% and every trace gains. MSR gains a median 1.33%; it meets the rule only by its letter, because msr_web_2 "
-    "gains 6 misses out of 5.2 million. At 10% the median is +1.14% and no trace is negative. The cloudphysics trace, also "
-    "re-run at its exact footprint, gains 6.91% at 0.1%.")
-column_chart(s, 0.5, 1.35, 7.6, 5.45, [short(t) for t in order][::-1],
-             [("0.1% cache", tuple(val[(t, "0.001")] for t in order[::-1])),
-              ("10% cache", tuple(val[(t, "0.1")] for t in order[::-1]))],
-             "Exact-size panel, ghost-fp=0.25: % fewer misses than SIEVE", [FP1, MUTED],
-             kind=XL_CHART_TYPE.BAR_CLUSTERED, labels=False)
-head(s, 8.4, 1.35, 4.4, "Pre-declared panel rule")
-stat(s, 8.4, 1.85, 4.43, f"+{FIU_MED:.2f}%", "FIU median at 0.1%; 8 of 8 traces gain: consistent")
-stat(s, 8.4, 3.15, 4.43, f"+{MSR_MED:.2f}%", "MSR median at 0.1%; consistent only by the letter (msr_web_2: 6 fewer "
-     "misses in 5.2 M)")
-stat(s, 8.4, 4.45, 4.43, f"+{TEN_MED:.2f}%", f"median at the true 10% cache; {NEG} of 21 traces negative at either size")
-note(s, 8.4, 5.8, 4.43, 0.9, "Our first pass sized caches from the wrong count (up to 82× too large); all 210 cells were "
-     f"re-run at exact sizes. Cloudphysics w01 at exact size: +{CLOUD_SMALL:.2f}% at 0.1%.")
-
-# ============================================================================================ slide 10
+# ============================================================================================ slide 10 (test 2)
 S2 = json.loads((STUDY / "local_results/closing/summary.json").read_text())["sealed2"]
 assert S2["n_cells"] == 30, "sealed set 2 is incomplete"
 
@@ -698,11 +682,11 @@ def s2_short(t: str) -> str:
 s2_traces = sorted({c["trace"] for c in S2["cells"]}, key=lambda t: (not t.startswith("wiki"), not t.startswith("tw"), t))
 s2_val = {(c["trace"], c["fraction"]): c["rel_pct"] for c in S2["cells"]}
 verdict = "passes Rule A" if S2["rule_a_pass"] else ("meets only Rule B" if S2["rule_b_pass"] else "fails both rules")
-s = content_slide(f"Second sealed test, 15 untouched traces: the 0.25 ghost {verdict}", "Kevin", "sealed set 2")
+s = content_slide(f"Test 2, 15 untouched traces: the 0.25 ghost {verdict}", "Kevin", "sealed set 2")
 column_chart(s, 0.5, 1.35, 7.6, 5.45, [s2_short(t) for t in s2_traces][::-1],
              [("0.1% cache", tuple(s2_val[(t, "0.001")] for t in s2_traces[::-1])),
               ("10% cache", tuple(s2_val[(t, "0.1")] for t in s2_traces[::-1]))],
-             "Sealed set 2, ghost-fp=0.25: % fewer misses than SIEVE", [FP1, MUTED],
+             "Test 2, ghost-fp=0.25: % fewer misses than SIEVE", [FP1, MUTED],
              kind=XL_CHART_TYPE.BAR_CLUSTERED, labels=False)
 head(s, 8.4, 1.35, 4.4, "Declared before download")
 stat(s, 8.4, 1.85, 4.43, f"{S2['median_small']:+.2f}%", f"median at 0.1% (Rule A needs +2%); mean "
@@ -716,50 +700,139 @@ stat(s, 8.4, 4.45, 4.43, "Rule A: " + ("PASS" if S2["rule_a_pass"] else "FAIL"),
 note(s, 8.4, 5.8, 4.43, 0.9, "Wiki 2016u, the 6 smallest untouched Twitter clusters, 8 random CloudPhysics traces; "
      "no variant had run on any of them. One run per cell, rules as worded in §5.")
 
-# ============================================================================================ slide 11
+# ============================================================================================ slide 11 (test 3)
+RUNDIR = STUDY / "local_results/closing/runs"
+S3, S3CMP, S3FAM = {}, {}, {}
+for f in RUNDIR.glob("s3*.json"):
+    r = json.loads(f.read_text())
+    j = r["job"]
+    k = (j["trace"], j["fraction"])
+    if j["study"] == "sealed3":
+        S3.setdefault(k, {})[j["params"] or "base"] = r["counters"]["n_miss"]
+        S3FAM[k] = j["extra"]["family"]
+    elif j["study"] == "sealed3cmp":
+        S3CMP.setdefault(k, {})[j["extra"]["label"]] = r["counters"]["n_miss"]
+sgn = lambda x: f"{x:+.2f}".replace("-", "−")  # U+2212, as in the paper
+S3REL = {k: 100 * (v["base"] - v["ghost-fp=0.25"]) / v["base"] for k, v in S3.items() if len(v) == 2}
+assert len(S3REL) == 48, "test 3 is incomplete"
+
+
+def s3_rel(k, lab):
+    return 100 * (S3[k]["base"] - S3CMP[k][lab]) / S3[k]["base"]
+
+
+def s3_short(t: str) -> str:
+    return (t.replace("alibaba_", "Ali ").replace("cloudphysics_", "CP ").replace("metastorage_block_traces_", "mStor ")
+            .replace("tencentblock_", "TBlk ").replace("twitter_cluster", "Tw ").replace("_sample10", ""))
+
+
+s3_traces = sorted({k[0] for k in S3REL}, key=lambda t: (S3FAM[(t, "0.001")], t))
+small3 = sorted(v for k, v in S3REL.items() if k[1] == "0.001")
+large3 = sorted(v for k, v in S3REL.items() if k[1] == "0.1")
+gains3 = sum(v > 0 for v in S3REL.values())
+worst3 = min(S3REL, key=S3REL.get)
+assert (gains3, round(statistics.median(small3), 2), round(statistics.median(large3), 2), round(small3[7], 2),
+        round(large3[7], 2), round(S3REL[worst3], 2)) == (46, 0.83, 1.73, 0.51, 0.06, -2.15), "test 3 records disagree"
+s = content_slide("Third held-out test, 24 new traces: the unchanged 0.25 ghost passes the consistency rule", "Kevin",
+                  "test 3")
+column_chart(s, 0.5, 1.35, 7.6, 5.45, [s3_short(t) for t in s3_traces][::-1],
+             [("0.1% cache", tuple(S3REL[(t, "0.001")] for t in s3_traces[::-1])),
+              ("10% cache", tuple(S3REL[(t, "0.1")] for t in s3_traces[::-1]))],
+             "Test 3, ghost-fp=0.25: % fewer misses than SIEVE", [FP1, MUTED],
+             kind=XL_CHART_TYPE.BAR_CLUSTERED, labels=False)
+head(s, 8.4, 1.35, 4.4, "Rule C, written after tests 1 and 2")
+stat(s, 8.4, 1.85, 4.43, f"{gains3} of 48", f"cells gain (rule: ≥ 80%); worst {sgn(S3REL[worst3])}%, "
+     f"{s3_short(worst3[0])} at 10% (rule: ≥ −3%)")
+stat(s, 8.4, 3.15, 4.43, f"{statistics.median(small3):+.2f}% / {statistics.median(large3):+.2f}%",
+     f"median at 0.1% / 10%; one-sided 95% lower bounds {small3[7]:+.2f}% and {large3[7]:+.2f}% are both positive")
+stat(s, 8.4, 4.45, 4.43, "Rule C: PASS", "every family median ≥ −1%; cost reported: 8.25 bits per slot")
+note(s, 8.4, 5.8, 4.43, 0.9, "Alibaba, Tencent block, CloudPhysics reserves, Twitter 4 and 11, metaStorage 2-5, drawn "
+     "before download. A consistency claim: the gain is no larger than in test 2.")
+
+# ============================================================================================ slide 12 (S3-FIFO, cost)
+fewer = lambda lab, f: sum(1 for k in S3REL if k[1] == f and S3[k]["ghost-fp=0.25"] < S3CMP[k][lab])
+F_D = (fewer("s3fifod", "0.001"), fewer("s3fifod", "0.1"))
+F_S = (fewer("s3fifo", "0.001"), fewer("s3fifo", "0.1"))
+assert (F_D, F_S) == ((1, 13), (9, 15)), "test 3 comparison records disagree"
+med = lambda lab, f: statistics.median(s3_rel(k, lab) for k in S3REL if k[1] == f)
+TP = STUDY / "local_results/throughput"
+DRAFT = os.environ.get("DRAFT") == "1"
+if (TP / "summary_round3.json").is_file():
+    RAT = {(r["comparison"], r["capacity"], int(r["threads"])): float(r["ratio_of_medians"])
+           for r in csv.DictReader((TP / "throughput_ratios_all_round3.csv").open())}
+    COST = {r["policy"]: r for r in json.loads((TP / "summary_round3.json").read_text())["costs"]}
+else:
+    assert DRAFT, "round-3 throughput results missing; build with DRAFT=1 for a draft deck"
+    RAT, COST = {}, {}
+s = content_slide("Against S3-FIFO: its adaptive variant still has fewer misses on 23 of 24 small-cache cells",
+                  "Kevin", "s3fifo")
+column_chart(s, 0.5, 1.35, 7.6, 5.3, ["0.1% cache", "10% cache"],
+             [("ghost 0.25", (statistics.median(small3), statistics.median(large3))),
+              ("S3-FIFO", (med("s3fifo", "0.001"), med("s3fifo", "0.1"))),
+              ("S3FIFOd", (med("s3fifod", "0.001"), med("s3fifod", "0.1")))],
+             "Test 3, median % fewer misses than SIEVE (24 traces, same capacity)", [FP1, ORANGE, NAVY],
+             number_format="0.00")
+head(s, 8.4, 1.35, 4.4, "Miss ratio, then cost")
+stat(s, 8.4, 1.85, 4.43, f"{F_D[0]} and {F_D[1]} of 24", "test-3 cells at 0.1% and 10% where the ghost has fewer "
+     f"misses than S3FIFOd (S3-FIFO: {F_S[0]} and {F_S[1]})")
+
+
+def ratio_text(cmp_, cap):
+    vals = [RAT.get((cmp_, cap, t)) for t in (1, 8)]
+    return "pending" if None in vals else f"{vals[0]:.2f} / {vals[1]:.2f}"
+
+
+stat(s, 8.4, 3.15, 4.43, ratio_text("sieve_ghost / sieve", "large"),
+     "throughput of SIEVE + ghost over SIEVE at 1 / 8 threads, 100k objects per thread; S3-FIFO over SIEVE "
+     + ratio_text("s3fifo / sieve", "large"))
+hit = lambda p: f"{float(COST[p]['ns_per_hit_median']):.0f}" if p in COST else "?"
+miss = lambda p: f"{float(COST[p]['ns_per_miss_median']):.0f}" if p in COST else "?"
+stat(s, 8.4, 4.45, 4.43, f"{hit('sieve')} / {hit('sieve_ghost')} / {hit('s3fifo')} ns",
+     f"per hit, SIEVE / ghost / S3-FIFO, one thread; per miss {miss('sieve')} / {miss('sieve_ghost')} / "
+     f"{miss('s3fifo')} ns")
+note(s, 8.4, 5.8, 4.43, 0.9, "4 cores, 8 hardware threads, other applications closed or paused; 7 passes, shuffled. "
+     "The ghost is the cheaper change to SIEVE, not the better cache.")
+
+# ============================================================================================ slide 13 (discussion)
 s = content_slide(
-    "Discussion: a safe repair for tiny caches, two failed sealed tests, and errors we found in our own work", "Kevin",
-    "What held: the ghost repairs SIEVE's tiny-cache failure where that failure is early eviction of returning objects, and "
-    "on 21 later traces it never lost. What did not: the finalist we froze failed, the Wiki loss was not foreseen, and three "
-    "of the other candidates were negative or inert. Our errors: the panel cache sizes, the share-of-gap table, the rule "
-    "script, a PDF build that dropped every minus sign, four references, and the inert probation-plus-ghost cells. Each was "
-    "found by recomputing a claim from saved records, and each is listed with its correction in "
-    "docs/review_20261206_errata.md.")
+    "Discussion: a consistent, cheap repair for SIEVE, not a better cache than S3-FIFO", "Kevin",
+    "discussion")
 cols = [("What held", GREEN, [
+            f"Test 3: the unchanged 0.25 table gains on {gains3} of 48 new cells; Rule C passes.",
             "Twitter 41: SIEVE goes from worse than FIFO to better (+14.1%).",
-            "Tencent: 76-83% of SIEVE's gap to LHD closed.",
-            f"21-trace panel: no losses; +{FIU_MED:.1f}% FIU, +{MSR_MED:.1f}% MSR at 0.1%, +{TEN_MED:.1f}% at 10%.",
-            f"Cloudphysics at exact size: +{CLOUD_SMALL:.1f}% at 0.1%."]),
+            f"Where the hand is pinned near the head, the ghost moves it: {y50:.0f}% → {y50g:.0f}% of victims from the "
+            "newest 1%."]),
         ("What didn't", RED, [
             "The frozen finalist fails Rule A (3, 4) and Rule B as worded.",
-            f"0.25 on 15 new traces: median {S2['median_small']:+.2f}% at 0.1%, fails both rules.",
-            "Our guess for the Wiki loss was wrong; κ, not waste, explains it.",
-            "S3-FIFO beats the ghost on 15 of 18 development cells."]),
+            f"Test 2: median {S2['median_small']:+.2f}% at 0.1% fails both median rules.",
+            "Our guess for the Wiki loss was wrong, and so was half of our hand prediction.",
+            f"S3FIFOd has fewer misses on {24 - F_D[0]} of 24 small-cache cells."]),
         ("Our errors, fixed", AMBER, [
             "Panel caches sized from the wrong count: all 210 cells re-run.",
-            "Share of gap mixed denominators; the rule script pooled sizes.",
-            "The old PDF dropped every minus sign; four references were wrong.",
-            "Probation + ghost cells never ran the ghost; validation was skipped."])]
+            "Fig. 4 read at label centres, 0.0017 high: corrected to the ticks.",
+            "The rule script pooled sizes; the old PDF dropped minus signs.",
+            "The validation split was skipped and the skip not recorded."])]
 for i, (label, dot, items) in enumerate(cols):
     bx = 0.5 + i * 4.18
     card(s, bx, 1.35, 3.97, 3.9, name=label)
     rect(s, bx + 0.2, 1.52, 0.32, 0.32, dot, shape=MSO_SHAPE.OVAL)
     text(s, bx + 0.62, 1.48, 3.2, 0.4, label, size=17, bold=True, color=MSO_THEME_COLOR.TEXT_2, anchor="ctr",
          space_after=0)
-    text(s, bx + 0.2, 2.0, 3.6, 3.15, items, size=14, bullets=True, space_after=9)
+    text(s, bx + 0.2, 2.0, 3.6, 3.15, items, size=13, bullets=True, space_after=9)
 rect(s, 0.5, 5.45, 12.33, 1.3, NAVY, adj=0.08, name="conclusion card")
 text(s, 0.75, 5.53, 11.85, 1.15, [[("Conclusion: ", {"bold": True, "color": ORANGE}),
-     ("both sealed tests failed. The 0.25 × C ghost (8.25 bits per slot) is safe, losing at most "
-      f"{-S2['worst']:.1f}% on 30 new cells and nothing on 21 panel traces, but its typical small-cache gain is under 1%. "
-      "It repairs SIEVE where returning objects are evicted too early; it is not a general improvement.",
-      {"bold": False, "color": WHITE})]], size=14, anchor="ctr", space_after=0)
+     ("at 8.25 bits per slot, re-admitting returning victims visited improves SIEVE consistently on traces it never saw "
+      f"({gains3} of 48 cells, worst {sgn(S3REL[worst3])}%), with typical gains near 1%. It does not beat S3-FIFO's "
+      "adaptive variant on miss ratio.", {"bold": False, "color": WHITE})]], size=14, anchor="ctr",
+     space_after=0)
 
-# ============================================================================================ slide 12
+# ============================================================================================ slide 14 (thank you)
 s = prs.slides.add_slide(DARK)
 set_title(s, "Thank you", 44)
 text(s, 0.9, 3.55, 11.0, 1.0, ["Every number in this talk comes from a saved log or CSV and is re-derived by "
                                "scripts/verify_improvement_numbers.py.",
-                               "Corrections and their evidence: docs/review_20261206_errata.md"], size=18, color=SUB)
+                               "Corrections and their evidence: docs/review_20261206_errata.md and "
+                               "docs/review_20261208_errata.md"], size=18, color=SUB)
 text(s, 0.9, 4.75, 8.0, 0.45, "Kevin Arthur   and   Urcyle Umurangamirwa", size=22, bold=True,
      color=MSO_THEME_COLOR.BACKGROUND_1, space_after=0)
 queue(s, 8.55, 5.45, 0.6, "ABCDEF", [ORANGE, NAVY, ORANGE, NAVY, NAVY, ORANGE], 4)
