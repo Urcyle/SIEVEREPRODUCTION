@@ -1,0 +1,48 @@
+{
+ "job": {
+  "id": "d4_fiu_webmail_0.05_sieve",
+  "study": "d4",
+  "trace": "fiu_webmail",
+  "path": "<KINGSTON1>/traces/consistency/fiu_webmail.cs.fiu.edu-110108-113008.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 24433,
+  "params": null,
+  "est_gib": 0.31,
+  "fraction": "0.05",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "6c7c95eb29ae8f0be1824152d8132771d7444b51bd3d6eb83fd1ea0c05c9802c",
+  "extra": {
+   "label": "sieve",
+   "unique_objects": 488667
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/consistency/fiu_webmail.cs.fiu.edu-110108-113008.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "24433",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T07:51:28.946652+00:00",
+ "wall_seconds": 3.1,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 147640,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 24433,
+  "n_req": 7795815,
+  "n_miss": 3951941,
+  "n_req_byte": 7795815,
+  "n_miss_byte": 3951941
+ }
+}

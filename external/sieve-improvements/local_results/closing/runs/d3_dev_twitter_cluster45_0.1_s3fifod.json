@@ -1,0 +1,49 @@
+{
+ "job": {
+  "id": "d3_dev_twitter_cluster45_0.1_s3fifod",
+  "study": "d3",
+  "trace": "twitter_cluster45",
+  "path": "data/twitter/cluster45.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifod",
+  "capacity": 6551363,
+  "params": null,
+  "est_gib": 2.74,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "8570551714c0fafba3202b6800c3d89fe23e24dd618b7a650a249b3513358b8f",
+  "extra": {
+   "set": "dev",
+   "label": "s3fifod",
+   "sieve_n_miss": 83938548
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/twitter/cluster45.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifod",
+  "6551363",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T12:13:23.374890+00:00",
+ "wall_seconds": 225.7,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 1774860,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFOd-Clock2-1",
+  "cache_size": 6551363,
+  "n_req": 227773739,
+  "n_miss": 82822351,
+  "n_req_byte": 227773739,
+  "n_miss_byte": 82822351
+ }
+}

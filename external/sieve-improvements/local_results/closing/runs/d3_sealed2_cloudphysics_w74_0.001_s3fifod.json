@@ -1,0 +1,49 @@
+{
+ "job": {
+  "id": "d3_sealed2_cloudphysics_w74_0.001_s3fifod",
+  "study": "d3",
+  "trace": "cloudphysics_w74",
+  "path": "<KINGSTON1>/traces/cloudphysics/w74.oracleGeneral.bin.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifod",
+  "capacity": 296,
+  "params": null,
+  "est_gib": 0.3,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "9a826139e58988c8135fd722c4d49718d47bf63684143faac413967a6e814b85",
+  "extra": {
+   "set": "sealed2",
+   "label": "s3fifod",
+   "sieve_n_miss": 1785422
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/cloudphysics/w74.oracleGeneral.bin.zst",
+  "oracleGeneral",
+  "s3fifod",
+  "296",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T07:37:46.902273+00:00",
+ "wall_seconds": 11.9,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 682772,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFOd-Clock2-1",
+  "cache_size": 296,
+  "n_req": 6343762,
+  "n_miss": 1616363,
+  "n_req_byte": 6343762,
+  "n_miss_byte": 1616363
+ }
+}

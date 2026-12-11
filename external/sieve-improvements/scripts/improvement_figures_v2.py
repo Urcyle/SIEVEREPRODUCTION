@@ -392,8 +392,21 @@ def fig_s3(sweep: dict) -> None:
     save(fig, "s3fifo_sweep")
 
 
+def linear_band(ax, thresh: float, label: bool = True, where: str = "upper right") -> None:
+    """Shade the linear part of a symlog y axis, so the change of scale is visible."""
+    ax.axhspan(-thresh, thresh, color="#F3F4F6", zorder=0, linewidth=0)
+    if label:
+        if where == "upper right":
+            xy, off, ha, va = (1.0, thresh), (-2, 2), "right", "bottom"
+        else:  # inside the band, lower left, clear of the per-test median labels
+            xy, off, ha, va = (0.0, -thresh), (3, 2), "left", "bottom"
+        ax.annotate(f"linear within ±{thresh:g}%", xy, xycoords=("axes fraction", "data"),
+                    xytext=off, textcoords="offset points", ha=ha, va=va, fontsize=5.5, color=GRAY)
+
+
 def fig_headroom(h: dict) -> None:
-    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
+    top = max(max(h[f]) for f in h)
     for i, (frac, label) in enumerate((("0.001", "0.1% cache"), ("0.1", "10% cache"))):
         vals = sorted(h[frac])
         jitter = [i + ((k % 7) - 3) * 0.035 for k in range(len(vals))]
@@ -401,14 +414,143 @@ def fig_headroom(h: dict) -> None:
         med = st.median(vals)
         ax.plot([i - 0.25, i + 0.25], [med, med], color=ORANGE, linewidth=2)
         ax.annotate(f"median {med:+.2f}%\n(n={len(vals)})", (i + 0.27, med), fontsize=6, va="center")
+    ax.annotate(f"{top:.1f}%", (0, top), xytext=(6, 0), textcoords="offset points", fontsize=6, va="center")
     ax.axhline(0, color=INK, linewidth=0.8)
     ax.set_yscale("symlog", linthresh=2)
-    plain_symlog(ax, [-2, 0, 2, 5, 10, 25, 50, 100])
+    linear_band(ax, 2)
+    plain_symlog(ax, [-2, 0, 2, 5, 10, 25, 50, 100, 200])
+    ax.set_ylim(-3, top * 1.6)  # headroom above the largest point, so it is not pinned to the frame
     ax.set_xticks([0, 1], ["0.1% cache", "10% cache"])
     ax.set_xlim(-0.5, 1.9)
     ax.set_ylabel("SIEVE above best of 11 others\n(% of best miss ratio)")
-    ax.set_title("Headroom against online policies\n(reproduction data)", fontsize=8)
     save(fig, "headroom")
+
+
+def fig4_scatter() -> dict:
+    """Ours against the nearest tick-calibrated paper dot, and the residual, for the six traces of [1, Fig. 4]."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import replication_for_paper as rp
+    paper, ours = rp.paper_points(), rp.our_points()
+    odd = {"CACHEUS": ORANGE, "TinyLFU": PURPLE, "LHD": "#B91C1C"}
+    pts = []
+    for (ds, size, algo), vals in ours.items():
+        for v in vals:
+            p = min(paper[(ds, size, algo)], key=lambda q: abs(q - v))
+            pts.append({"dataset": ds, "size": size, "algo": algo, "paper": p, "ours": v})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(3.45, 2.0), gridspec_kw={"width_ratios": [1.1, 1]})
+    for pt in pts:
+        col = NAVY if pt["algo"] == "SIEVE" else odd.get(pt["algo"], GRAY)
+        mk = "o" if pt["dataset"] == "metaCDN" else "^"
+        a1.scatter(pt["paper"], pt["ours"], s=9 if pt["algo"] == "SIEVE" else 6, marker=mk, color=col,
+                   alpha=0.9 if pt["algo"] == "SIEVE" else 0.6, edgecolor="none", zorder=3 if pt["algo"] == "SIEVE" else 2)
+    lo = min(min(p["paper"], p["ours"]) for p in pts) - 0.02
+    hi = max(max(p["paper"], p["ours"]) for p in pts) + 0.02
+    a1.plot([lo, hi], [lo, hi], color=INK, linewidth=0.6, linestyle="--", zorder=1)
+    a1.set_xlim(lo, hi)
+    a1.set_ylim(lo, hi)
+    a1.set_xlabel("paper [1], reduction from FIFO")
+    a1.set_ylabel("ours")
+    algos = ["SIEVE", "ARC", "LIRS", "TwoQ", "CLOCK", "LRU", "B-LRU", "Hyperbolic", "LHD", "TinyLFU", "CACHEUS"]
+    for i, al in enumerate(algos):
+        r = [abs(p["ours"] - p["paper"]) for p in pts if p["algo"] == al]
+        col = NAVY if al == "SIEVE" else odd.get(al, GRAY)
+        a2.scatter([max(x, 1e-5) for x in r], [i] * len(r), s=6, color=col, alpha=0.7, edgecolor="none")
+    a2.set_xscale("log")
+    a2.set_xlim(1e-5, 0.1)
+    a2.set_yticks(range(len(algos)), algos, fontsize=5.5)
+    a2.invert_yaxis()
+    a2.set_xlabel("|ours − paper|")
+    a2.axvline(0.003, color=GRAY, linewidth=0.5, linestyle=":")
+    fig.tight_layout(w_pad=0.6)
+    save(fig, "fig4_scatter")
+    return {"points": len(pts)}
+
+
+def heldout() -> dict:
+    """rel against SIEVE for every cell of the three held-out tests."""
+    rec = records()
+    out = {"test 1, 0.5": {}, "test 1, 0.25": {}, "test 2": {}, "test 3": {}}
+    for t in SEALED:
+        for f in ("0.001", "0.1"):
+            b = rec[(t, f, "base")][2]
+            out["test 1, 0.5"].setdefault(f, []).append(rel(b, rec[(t, f, "ghost-fp=0.5")][2]))
+            out["test 1, 0.25"].setdefault(f, []).append(rel(b, rec[(t, f, "ghost-fp=0.25")][2]))
+    for study, label, pre in (("sealed2", "test 2", "s2_"), ("sealed3", "test 3", "s3_")):
+        cells = {}
+        for p in glob.glob(str(ROOT / "local_results/closing/runs" / f"{pre}*.json")):
+            d = json.loads(Path(p).read_text())
+            j = d["job"]
+            if j["study"] != study:
+                continue
+            cells.setdefault((j["trace"], j["fraction"]), {})["g" if j["params"] else "b"] = d["counters"]["n_miss"]
+        for (t, f), v in cells.items():
+            out[label].setdefault(f, []).append(rel(v["b"], v["g"]))
+    return out
+
+
+def fig_heldout(h: dict) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.0), sharey=True)
+    cols = {"test 1, 0.5": PURPLES["0.5"], "test 1, 0.25": PURPLE, "test 2": PURPLE, "test 3": PURPLE}
+    for ax, f, label in ((axes[0], "0.001", "0.1% cache"), (axes[1], "0.1", "10% cache")):
+        for i, (name, by) in enumerate(h.items()):
+            vals = sorted(by[f])
+            xs = [i + ((k % 9) - 4) * 0.045 for k in range(len(vals))]
+            ax.scatter(xs, vals, s=9, color=cols[name], alpha=0.75, edgecolor="none", zorder=3)
+            med = st.median(vals)
+            ax.plot([i - 0.28, i + 0.28], [med, med], color=ORANGE, linewidth=1.8, zorder=4)
+            ax.annotate(f"{med:+.2f}%", (i + 0.3, med), fontsize=5.5, va="center")
+            ax.annotate(f"n={len(vals)}", (i, 0), xytext=(0, -3), textcoords="offset points", xycoords=("data", "axes fraction"),
+                        ha="center", va="top", fontsize=5.5, color=GRAY)
+        ax.axhline(0, color=INK, linewidth=0.8)
+        ax.set_yscale("symlog", linthresh=1)
+        linear_band(ax, 1, label=(f == "0.1"), where="lower left")
+        plain_symlog(ax, [-5, -1, 0, 1, 5, 20])
+        ax.set_xticks(range(len(h)), list(h), fontsize=6.5)
+        ax.set_xlim(-0.6, len(h) - 0.2)
+        ax.set_xlabel(label, labelpad=8)
+    axes[0].set_ylabel("% fewer misses than SIEVE")
+    fig.tight_layout(w_pad=1.0)
+    save(fig, "heldout_tests")
+
+
+def fig_sweep() -> dict:
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import descriptive_tables as dt
+    rows, mod = dt.d4_rows()
+    fr = [float(f) for f in mod.FRACTIONS]
+    fig, ax = plt.subplots(figsize=(3.4, 2.1))
+    out = {}
+    style = {"fp0.25": ("ghost 0.25", PURPLE, "o", 0.0), "s3fifo": ("S3-FIFO", ORANGE, "s", -0.04),
+             "s3fifod": ("S3FIFOd", NAVY, "^", 0.04)}
+    for lab, (name, col, mk, dx) in style.items():
+        xs, med, lo, hi = [], [], [], []
+        for f, ff in zip(mod.FRACTIONS, fr):
+            vals = [r[lab] for r in rows if r["fraction"] == f and r[lab] is not None]
+            if len(vals) < len(mod.ORDER):
+                continue  # only fractions where every trace has run
+            m, a, b, _ = dt.median_ci(vals)
+            xs.append(ff * (1 + dx))
+            med.append(m)
+            lo.append(m - a)
+            hi.append(b - m)
+        out[lab] = {"fractions": xs, "median": med}
+        if xs:
+            ax.errorbar(xs, med, yerr=[lo, hi], color=col, marker=mk, markersize=3.5, linewidth=1.1, capsize=1.5,
+                        elinewidth=0.6, label=name)
+    ax.axhline(0, color=INK, linewidth=0.8)
+    ax.set_xscale("log")
+    ax.set_xticks(fr, [f"{100 * x:g}%" for x in fr])
+    ax.minorticks_off()
+    ax.set_yscale("symlog", linthresh=1)
+    linear_band(ax, 1, where="lower left")
+    plain_symlog(ax, [-1, 0, 1, 5, 20])
+    ax.set_xlabel("cache size (share of distinct objects)")
+    ax.set_ylabel("median % fewer misses than SIEVE")
+    ax.legend(frameon=False, fontsize=6, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, borderaxespad=0.2)
+    save(fig, "size_sweep")
+    return out
 
 
 def main() -> None:
@@ -428,6 +570,11 @@ def main() -> None:
     fig_fp_exact(data["fp_vs_exact"])
     fig_s3(data["s3fifo"])
     fig_headroom(data["headroom"])
+    data["fig4_scatter"] = fig4_scatter()
+    data["heldout"] = heldout()
+    fig_heldout(data["heldout"])
+    data["size_sweep"] = fig_sweep()
+    (OUT / "figure_data.json").write_text(json.dumps(data, indent=1))
     print(json.dumps(data["share_of_gap"], indent=1))
     print("figures:", sorted(p.name for p in OUT.glob("*.png")))
 

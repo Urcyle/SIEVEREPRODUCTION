@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d3_panel_msr_hm_0_0.1_twoq",
+  "study": "d3",
+  "trace": "msr_hm_0",
+  "path": "<KINGSTON1>/traces/consistency/msr_hm_0.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "2q",
+  "capacity": 43918,
+  "params": "Ain-size-ratio=0.25,Aout-size-ratio=0.5",
+  "est_gib": 0.32,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "5fc99e798d5e06f61ad97019298ea7226d1afff9ef577e87b447c63a4480de17",
+  "extra": {
+   "set": "panel",
+   "label": "twoq",
+   "sieve_n_miss": 1194483
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/consistency/msr_hm_0.oracleGeneral.zst",
+  "oracleGeneral",
+  "2q",
+  "43918",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1",
+  "--eviction-params",
+  "Ain-size-ratio=0.25,Aout-size-ratio=0.5"
+ ],
+ "started_utc": "2026-12-08T13:07:00.315302+00:00",
+ "wall_seconds": 4.8,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 639508,
+ "status": "complete",
+ "counters": {
+  "policy": "TwoQ",
+  "cache_size": 43918,
+  "n_req": 3993316,
+  "n_miss": 1194878,
+  "n_req_byte": 3993316,
+  "n_miss_byte": 1194878
+ }
+}

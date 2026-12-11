@@ -1,0 +1,65 @@
+{
+ "job": {
+  "id": "d5_tencent_photo1_0.001_base",
+  "study": "d5_hand_rank",
+  "trace": "tencent_photo1",
+  "path": "data/tencent/tencent_photo1.oracleGeneral.zst",
+  "binary": "build/sieve-improve-rank/bin/cachesim",
+  "policy": "sieve",
+  "capacity": 529266,
+  "params": null,
+  "est_gib": 0.6,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "extra": {
+   "reference_n_miss": 1978898442
+  },
+  "trace_sha256": "fd0f256e3b28d53dde159c7ac3fe557e7b39391d1ae634731e4f4fdefd2a32c9"
+ },
+ "command": [
+  "build/sieve-improve-rank/bin/cachesim",
+  "data/tencent/tencent_photo1.oracleGeneral.zst",
+  "oracleGeneral",
+  "sieve",
+  "529266",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T08:53:19.830363+00:00",
+ "wall_seconds": 3001.1,
+ "returncode": 0,
+ "binary_sha256": "534d616c06f5dade8f8628835221dd025cc3c44b1abce59995adb28784f201b5",
+ "peak_rss_kib": 8623320,
+ "status": "complete",
+ "counters": {
+  "policy": "Sieve",
+  "cache_size": 529266,
+  "n_req": 2917228640,
+  "n_miss": 1978898442,
+  "n_req_byte": 2917228640,
+  "n_miss_byte": 1978898442
+ },
+ "hand_rank": {
+  "evictions": 1978369176.0,
+  "young1": 294509864.0,
+  "young5": 784285256.0,
+  "young10": 1063287635.0,
+  "young25": 1537805305.0,
+  "young50": 1902090787.0,
+  "rank_sum": 287950363.019992,
+  "nohit": 1874399324.0,
+  "live_end": 529266.0
+ },
+ "diag": {
+  "readmit": 0,
+  "redundant": 0,
+  "rescued": 0,
+  "wasted": 0,
+  "evictions": 1978369176
+ }
+}

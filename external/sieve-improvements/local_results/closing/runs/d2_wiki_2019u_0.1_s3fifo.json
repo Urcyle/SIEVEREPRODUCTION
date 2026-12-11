@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d2_wiki_2019u_0.1_s3fifo",
+  "study": "d2",
+  "trace": "wiki_2019u",
+  "path": "data/wiki/wiki_2019u.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifo",
+  "capacity": 822381968832,
+  "params": null,
+  "est_gib": 4.2,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "271294871178c0ee999989d08e4a4ecfbf205c304096518a6e5ce3f9ab9123c2",
+  "sized": true,
+  "extra": {
+   "label": "s3fifo",
+   "group": "primary",
+   "footprint_bytes": 8223819688320,
+   "unique_objects": 49707463,
+   "ghost_entries": 1242686,
+   "saturated_requests": 0
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/wiki/wiki_2019u.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifo",
+  "822381968832",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T21:50:18.116413+00:00",
+ "wall_seconds": 2731.5,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 1664968,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFO-0.1000-2",
+  "cache_size": 822381968832,
+  "n_req": 2655612611,
+  "n_miss": 133220177,
+  "n_req_byte": 108670239790027,
+  "n_miss_byte": 18911679978459
+ }
+}

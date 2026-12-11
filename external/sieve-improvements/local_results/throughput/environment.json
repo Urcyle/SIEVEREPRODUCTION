@@ -1,0 +1,14 @@
+{
+  "bench_sha256": "a6efb1646590163475194c38224f0940d8176a057ab5c09002419e838aefbf9d",
+  "bench_source_sha256": "de3a218b2f52ed61eaeac7700e124d6af53a47b9af2f26c99ece885f5ec21281",
+  "boost": "1",
+  "cpu_model": "AMD Ryzen 7 3750H with Radeon Vega Mobile Gfx",
+  "governor": "schedutil",
+  "host": "cachyos-x8664",
+  "kernel": "7.2.9-2-cachyos",
+  "logical_cpus": 8,
+  "machine": "x86_64",
+  "protocol_sha256": "314dd155961207da3e945dfce8a6a8db0de7d9635c4ef3f00e57c31bee222653",
+  "recorded_at_utc": "2026-10-20T02:39:31.521913+00:00",
+  "smt_active": "1"
+}

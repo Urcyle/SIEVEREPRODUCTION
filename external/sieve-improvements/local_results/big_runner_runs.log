@@ -1,0 +1,45 @@
+1 of 1 jobs to run
+done d4_tencent_photo1_0.05_fifo miss=946463609 wall=2230s
+1 of 1 jobs to run
+done d4_tencent_photo1_0.05_sieve miss=810045792 wall=3509s
+1 of 1 jobs to run
+done d4_tencent_photo1_0.05_fp0.25 miss=796077452 wall=7619s
+1 of 1 jobs to run
+done d4_tencent_photo1_0.05_s3fifod miss=795532100 wall=7591s
+1 of 1 jobs to run
+done d4_tencent_photo1_0.1_fifo miss=791000102 wall=1925s
+1 of 1 jobs to run
+done d4_tencent_photo1_0.05_s3fifo miss=795470622 wall=3185s
+1 of 1 jobs to run
+1 of 1 jobs to run
+done d3_sealed1_tencent_photo2_sealed_0.1_s3fifod miss=689270160 wall=8475s
+1 of 1 jobs to run
+done d3_sealed1_tencent_photo1_sealed_0.1_s3fifod miss=726028811 wall=16779s
+1 of 1 jobs to run
+done d2_tencent_photo2_0.1_sieve miss=669993614 wall=1659s
+1 of 1 jobs to run
+done d2_tencent_photo2_0.1_fp0.25 miss=664572396 wall=1782s
+1 of 1 jobs to run
+1 of 1 jobs to run
+done d2_tencent_photo1_0.1_sieve miss=699673327 wall=1774s
+1 of 1 jobs to run
+done d2_tencent_photo1_0.1_fp0.25 miss=693689405 wall=1874s
+1 of 1 jobs to run
+done d2_tencent_photo2_0.1_s3fifod miss=698441562 wall=8963s
+1 of 1 jobs to run
+done d2_tencent_photo1_0.1_s3fifod miss=735648716 wall=32166s
+1 of 1 jobs to run
+done d2_tencent_photo2_0.1_s3fifo miss=666479841 wall=3444s
+1 of 1 jobs to run
+done d2_tencent_photo1_0.1_s3fifo miss=695607920 wall=3576s
+1 of 1 jobs to run
+1 of 1 jobs to run
+1 of 1 jobs to run
+done d3_sealed1_tencent_photo2_sealed_0.1_s3fifo miss=662768462 wall=2762s
+1 of 1 jobs to run
+done d3_sealed1_tencent_photo1_sealed_0.1_s3fifo miss=691874838 wall=3027s
+1 of 1 jobs to run
+1 of 1 jobs to run
+done d3_sealed1_tencent_photo2_sealed_0.1_twoq miss=720072456 wall=2788s
+1 of 1 jobs to run
+done d3_sealed1_tencent_photo1_sealed_0.1_twoq miss=752329391 wall=4014s

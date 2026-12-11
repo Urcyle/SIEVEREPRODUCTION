@@ -1,0 +1,49 @@
+{
+ "job": {
+  "id": "d3_panel_msr_usr_2_0.1_s3fifod",
+  "study": "d3",
+  "trace": "msr_usr_2",
+  "path": "<KINGSTON1>/traces/consistency/msr_usr_2.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifod",
+  "capacity": 737475,
+  "params": null,
+  "est_gib": 0.57,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "8904be27e78385f68b617c2492df8b08b5ad919c7b421b98aac962632eb68c42",
+  "extra": {
+   "set": "panel",
+   "label": "s3fifod",
+   "sieve_n_miss": 7626933
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "<KINGSTON1>/traces/consistency/msr_usr_2.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifod",
+  "737475",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-08T13:46:12.122098+00:00",
+ "wall_seconds": 25.9,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 799308,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFOd-Clock2-1",
+  "cache_size": 737475,
+  "n_req": 10570046,
+  "n_miss": 7609269,
+  "n_req_byte": 10570046,
+  "n_miss_byte": 7609269
+ }
+}

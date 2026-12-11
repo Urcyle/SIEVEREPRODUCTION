@@ -1,0 +1,59 @@
+12-08 17:11 start: 20 big jobs
+12-09 09:48 start: 20 big jobs
+12-09 09:48 regular queues finished (checked by hand 12-09 09:50); headroom 1 GiB, idle pages can go to zram
+12-09 09:48 run d4_tencent_photo1_0.05_fifo est 3.66 GiB, available 7.6
+12-09 10:25 done d4_tencent_photo1_0.05_fifo rc=0 ok=True
+12-09 10:25 run d4_tencent_photo1_0.05_sieve est 4.1 GiB, available 8.8
+12-09 11:23 done d4_tencent_photo1_0.05_sieve rc=0 ok=True
+12-09 11:23 run d4_tencent_photo1_0.05_fp0.25 est 4.1 GiB, available 4.9
+12-09 13:38 done d4_tencent_photo1_0.05_fp0.25 rc=0 ok=True
+12-09 13:38 run d4_tencent_photo1_0.05_s3fifod est 5.45 GiB, available 7.2
+12-09 15:44 done d4_tencent_photo1_0.05_s3fifod rc=0 ok=True
+12-09 15:44 run d4_tencent_photo1_0.1_fifo est 7.02 GiB, available 8.2
+12-09 16:16 done d4_tencent_photo1_0.1_fifo rc=0 ok=True
+12-09 16:16 run d4_tencent_photo1_0.05_s3fifo est 7.13 GiB, available 7.3
+12-09 22:45 done d4_tencent_photo1_0.05_s3fifo rc=0 ok=True
+12-09 22:45 run d3_sealed1_tencent_photo2_sealed_0.1_s3fifod est 10.2 GiB, available 9.3
+12-09 22:48 start: 20 big jobs
+12-09 22:48 regular queues finished (checked by hand 12-09 09:50); headroom 0 GiB from 12-09 22:55 (apps closed), idle pages can go to zram
+12-09 22:48 run d3_sealed1_tencent_photo2_sealed_0.1_s3fifod est 10.2 GiB, available 10.2
+12-10 01:09 done d3_sealed1_tencent_photo2_sealed_0.1_s3fifod rc=0 ok=True
+12-10 01:09 run d3_sealed1_tencent_photo1_sealed_0.1_s3fifod est 10.6 GiB, available 12.4
+12-10 05:49 done d3_sealed1_tencent_photo1_sealed_0.1_s3fifod rc=0 ok=True
+12-10 05:49 run d2_tencent_photo2_0.1_sieve est 11.24 GiB, available 12.8
+12-10 06:17 done d2_tencent_photo2_0.1_sieve rc=0 ok=True
+12-10 06:17 run d2_tencent_photo2_0.1_fp0.25 est 11.24 GiB, available 11.7
+12-10 06:46 done d2_tencent_photo2_0.1_fp0.25 rc=0 ok=True
+12-10 06:46 run d2_tencent_photo1_0.1_sieve est 11.69 GiB, available 11.4
+12-10 07:15 start: 20 big jobs
+12-10 07:15 regular queues finished (checked by hand 12-09 09:50); headroom 0 GiB from 12-09 22:55 (apps closed), idle pages can go to zram
+12-10 07:15 run d2_tencent_photo1_0.1_sieve est 5.8 GiB, available 11.3
+12-10 07:45 done d2_tencent_photo1_0.1_sieve rc=0 ok=True
+12-10 07:45 run d2_tencent_photo1_0.1_fp0.25 est 5.8 GiB, available 11.3
+12-10 08:16 done d2_tencent_photo1_0.1_fp0.25 rc=0 ok=True
+12-10 08:16 run d2_tencent_photo2_0.1_s3fifod est 7.76 GiB, available 11.5
+12-10 10:45 done d2_tencent_photo2_0.1_s3fifod rc=0 ok=True
+12-10 10:45 run d2_tencent_photo1_0.1_s3fifod est 7.76 GiB, available 12.9
+12-10 19:42 done d2_tencent_photo1_0.1_s3fifod rc=0 ok=True
+12-10 19:42 run d2_tencent_photo2_0.1_s3fifo est 10.2 GiB, available 11.6
+12-10 20:39 done d2_tencent_photo2_0.1_s3fifo rc=0 ok=True
+12-10 20:39 run d2_tencent_photo1_0.1_s3fifo est 10.2 GiB, available 11.1
+12-10 21:39 done d2_tencent_photo1_0.1_s3fifo rc=0 ok=True
+12-10 21:39 run d3_sealed1_tencent_photo2_sealed_0.1_twoq est 14.17 GiB, available 11.3
+12-10 22:08 start: 20 big jobs
+12-10 22:08 regular queues finished (checked by hand 12-09 09:50); headroom 0 GiB from 12-09 22:55 (apps closed), idle pages can go to zram
+12-10 22:08 run d3_sealed1_tencent_photo2_sealed_0.1_s3fifo est 10.5 GiB, available 9.7
+12-10 22:34 start: 20 big jobs
+12-10 22:34 regular queues finished (checked by hand 12-09 09:50); headroom -1.5 GiB from 12-10 22:35 (start up to 1.5 GiB short; zram takes idle pages), idle pages can go to zram
+12-10 22:34 run d3_sealed1_tencent_photo2_sealed_0.1_s3fifo est 10.5 GiB, available 9.5
+12-10 23:21 done d3_sealed1_tencent_photo2_sealed_0.1_s3fifo rc=0 ok=True
+12-10 23:21 run d3_sealed1_tencent_photo1_sealed_0.1_s3fifo est 10.5 GiB, available 11.3
+12-11 00:11 done d3_sealed1_tencent_photo1_sealed_0.1_s3fifo rc=0 ok=True
+12-11 00:11 run d3_sealed1_tencent_photo2_sealed_0.1_twoq est 14.17 GiB, available 11.5
+12-11 00:37 start: 20 big jobs
+12-11 00:37 regular queues finished (checked by hand 12-09 09:50); headroom -1.5 GiB from 12-10 22:35 (start up to 1.5 GiB short; zram takes idle pages), idle pages can go to zram
+12-11 00:37 run d3_sealed1_tencent_photo2_sealed_0.1_twoq est 10.5 GiB, available 8.8
+12-11 01:23 done d3_sealed1_tencent_photo2_sealed_0.1_twoq rc=0 ok=True
+12-11 01:23 run d3_sealed1_tencent_photo1_sealed_0.1_twoq est 10.5 GiB, available 10.2
+12-11 02:30 done d3_sealed1_tencent_photo1_sealed_0.1_twoq rc=0 ok=True
+12-11 02:30 all big jobs attempted

@@ -1,0 +1,18 @@
+{
+  "runs": 280,
+  "quiet_runs": 280,
+  "figures": [
+    "local_results/throughput/figures/throughput_all_round2.png",
+    "local_results/throughput/figures/throughput_all_round2.svg",
+    "local_results/throughput/figures/throughput_all_round2.pdf",
+    "local_results/throughput/figures/throughput_ratio_all_round2.png",
+    "local_results/throughput/figures/throughput_ratio_all_round2.svg",
+    "local_results/throughput/figures/throughput_ratio_all_round2.pdf",
+    "local_results/throughput/figures/throughput_quiet_round2.png",
+    "local_results/throughput/figures/throughput_quiet_round2.svg",
+    "local_results/throughput/figures/throughput_quiet_round2.pdf",
+    "local_results/throughput/figures/throughput_ratio_quiet_round2.png",
+    "local_results/throughput/figures/throughput_ratio_quiet_round2.svg",
+    "local_results/throughput/figures/throughput_ratio_quiet_round2.pdf"
+  ]
+}

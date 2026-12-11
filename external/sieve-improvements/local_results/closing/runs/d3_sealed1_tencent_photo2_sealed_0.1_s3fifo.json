@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d3_sealed1_tencent_photo2_sealed_0.1_s3fifo",
+  "study": "d3",
+  "trace": "tencent_photo2_sealed",
+  "path": "data/tencent/tencent_photo2.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifo",
+  "capacity": 50861400,
+  "params": null,
+  "est_gib": 10.5,
+  "fraction": "0.1",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "876237cb4668125e7c1c7a1aa700081b0917292722fd8790cf24879997af5385",
+  "extra": {
+   "set": "sealed1",
+   "label": "s3fifo",
+   "sieve_n_miss": 668270810
+  },
+  "est_gib_original": 13.43,
+  "est_basis": "S3FIFOd peaks match between d3 (12.34/12.36) and d2 10% (12.17/12.40), so the d2 S3-FIFO peaks (9.86/10.16 GiB) are used for S3-FIFO and TwoQ (12-10)"
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/tencent/tencent_photo2.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifo",
+  "50861400",
+  "--ignore-obj-size",
+  "1",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-11T05:34:59.987930+00:00",
+ "wall_seconds": 2762.0,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 9603892,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFO-0.1000-2",
+  "cache_size": 50861400,
+  "n_req": 2731876301,
+  "n_miss": 662768462,
+  "n_req_byte": 2731876301,
+  "n_miss_byte": 662768462
+ }
+}

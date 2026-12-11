@@ -1,0 +1,10 @@
+scope,comparison,capacity,threads,n_pairs,ratio_of_medians,min_pass_ratio,max_pass_ratio
+background busy < 25%,sieve / lru_strict,large,1,1,2.1243,1.4301,1.4301
+background busy < 25%,sieve / lru_strict,large,2,1,3.1029,3.0084,3.0084
+background busy < 25%,sieve / lru_strict,small,1,1,1.1345,1.2622,1.2622
+background busy < 25%,sieve / lru_strict,small,2,2,1.7936,1.7767,2.0174
+background busy < 25%,sieve / lru_strict,small,4,1,2.899,3.5567,3.5567
+background busy < 25%,sieve / lru_trylock,large,1,1,1.7942,1.4907,1.4907
+background busy < 25%,sieve / lru_trylock,large,4,1,3.3063,3.3063,3.3063
+background busy < 25%,sieve / lru_trylock,small,1,1,1.0204,1.1342,1.1342
+background busy < 25%,sieve / lru_trylock,small,2,1,1.7727,1.7893,1.7893

@@ -162,7 +162,7 @@ def main() -> None:
     for label, path, tokens in (
             ("report", REPORT, ("−0.674%", "−0.907%", "+0.047%", "+0.026%", "+0.031%",
                                 "−45.4%", "−55.7%", "0.0934", "0.0965")),
-            ("paper", PAPER, ("−0.674%", "+0.047%", "+0.026%", "+0.031%", "0.0934"))):
+            ("paper", PAPER, ("0.0934",))):
         if not path.is_file():
             continue
         for token in tokens:
@@ -363,6 +363,7 @@ def main() -> None:
     corrected_checks(head if head_path.is_file() else [])
     replication_and_sensitivity_checks()
     closing_checks()
+    rewrite_checks()
 
     print()
     print(f"{len(TRUE)} passed, {len(FALSE)} failed")
@@ -479,8 +480,9 @@ def corrected_checks(head: list[dict]) -> None:
     # The paper states the corrected values.
     if PAPER.is_file():
         text = PAPER.read_text()
-        for token in ("+9.14%", "+1.33%", "+1.14%", "−0.415%", "−4.511%", "+3.148%", "53%", "76-77%", "53-77%",
-                      "+6.91%", "40 of 42", "24.57%"):
+        # The rewrite (2026-12-08) no longer states the FIU/MSR family medians, the test-1 0.25 median or the
+        # share-of-gap values; they stay derived above and in the report. Tokens are the paper's own rounding.
+        for token in ("+1.14%", "−0.415%", "−4.51%", "+3.42%", "−2.17%", "40 of 42", "24.57%"):
             flat = " ".join(text.split())
             check(f"paper states {token}", True, token in flat)
 
@@ -500,7 +502,16 @@ def replication_and_sensitivity_checks() -> None:
     fam = {"metaCDN": ("meta_reag", "meta_rprn", "meta_rnha"), "wiki": ("wiki_2016u", "wiki_2019t", "wiki_2019u")}
     size = {"large": "0.1", "small": "0.001"}
     ours = [r for p in runs for r in csv.DictReader(p.open())]
-    paper = list(csv.DictReader(need[0].open()))
+    # The extracted dots are calibrated on tick-label centres, which sit a constant 0.17 pt below the drawn tick
+    # marks (scripts/measure_fig4_digitization.py); the paper uses the tick-calibrated values.
+    dig = json.loads((ROOT / "config/paper_fig4_digitization.json").read_text())["panels"]
+    shift = {k: v["label_minus_tick_value_shift"] for k, v in dig.items()}
+    check("digitization shift 10% / 0.1% (0.0017, 0.0008)", (0.0017, 0.0008),
+          (round(shift["large"], 4), round(shift["small"], 4)))
+    check("label offset is constant within 0.002 pt on both panels", True,
+          all(max(v["offset_pt"]) - min(v["offset_pt"]) <= 0.002 for v in dig.values()))
+    raw = list(csv.DictReader(need[0].open()))
+    paper = [{**r, "value": str(float(r["value"]) - shift[r["size_label"]])} for r in raw]
     flat = " ".join(PAPER.read_text().split()) if PAPER.is_file() else ""
     for ds, traces in fam.items():
         for lab, fr in size.items():
@@ -513,7 +524,12 @@ def replication_and_sensitivity_checks() -> None:
                     if p["algo"] == "SIEVE" and p["dataset"] == ds and p["size_label"] == lab)
                 for ds, traces in fam.items() for lab, fr in size.items() for o in ours
                 if o["policy"] == "sieve" and o["trace"] in traces and o["capacity_fraction"] == fr)
-    check("SIEVE max distance to nearest paper dot (0.0019)", 0.0019, round(worst, 4))
+    check("SIEVE max distance to nearest tick-calibrated paper dot (0.0003)", 0.0003, round(worst, 4))
+    worst_label = max(min(abs(float(o["reduction_from_fifo"]) - float(p["value"])) for p in raw
+                          if p["algo"] == "SIEVE" and p["dataset"] == ds and p["size_label"] == lab)
+                      for ds, traces in fam.items() for lab, fr in size.items() for o in ours
+                      if o["policy"] == "sieve" and o["trace"] in traces and o["capacity_fraction"] == fr)
+    check("SIEVE max distance to label-calibrated dot (0.0019)", 0.0019, round(worst_label, 4))
     m = {r["size"]: r for r in csv.DictReader(need[1].open()) if r["algo"] == "SIEVE"}
     check("Twitter union mean SIEVE 10% (0.160)", 0.160, round(float(m["large"]["union_mean"]), 3))
     check("Twitter union mean SIEVE 0.1% (0.093)", 0.093, round(float(m["small"]["union_mean"]), 3))
@@ -540,7 +556,7 @@ def replication_and_sensitivity_checks() -> None:
     check("dev median 0.1% at 0.25 (+0.31%)", 0.31, round(med("0.25", "0.001"), 2))
     check("dev median 0.1% at 4.0 (+0.85%)", 0.85, round(med("4.0", "0.001"), 2))
     check("dev median 10% at 0.5 (+1.05%)", 1.05, round(med("0.5", "0.1"), 2))
-    for token in ("0.0019", "0.991", "0.982", "18 of 18", "+0.31%", "+0.85%", "+1.05%"):
+    for token in ("0.0003", "0.0019", "0.991", "0.982"):
         check(f"paper states {token}", True, token in flat)
 
 
@@ -633,8 +649,243 @@ def closing_checks() -> None:
     check("CACHEUS wiki_2019t 10%: closest seed within 0.0007 of the opacity-matched dot 0.2311", (0.2311, 0.0007),
           (dot, round(min(abs(v - dot) for v in cl.values()), 4)))
     flat = " ".join(PAPER.read_text().split())
-    for token in ("+0.64%", "+1.39%", "+1.08%", "+2.33%", "−1.21%", "29 of 30", "171,390,311", "κ ≈ 1.1", "0.59 against 0.65", "−0.012 and −0.080 against −0.182", "0.078-0.081", "0.230-0.302", "0.0007 from the paper's dot", "26 objects"):
+    for token in ("+0.64%", "+1.39%", "+1.08%", "+2.33%", "−1.21%", "29 of 30", "171,390,311", "κ ≈ 1.1", "0.59 against 0.65", "−0.012 and −0.080", "against −0.182", "0.078-0.081", "0.230-0.302", "0.0007 from the paper's dot", "26 objects"):
         check(f"paper states {token}", True, token in flat)
+
+
+def rewrite_checks() -> None:
+    """Numbers added by the paper rewrite of 2026-12-08 (review response): test 3 (Rule C), its descriptive
+    comparisons, the hand-position table, the diagnostic shares, the order-statistic intervals and Belady, each
+    derived from run records, then a gate that no placeholder is left in the paper."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("dt", ROOT / "scripts/descriptive_tables.py")
+    dt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dt)
+    runs = ROOT / "local_results/closing/runs"
+    recs = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(runs / "*.json")))
+            if not f.endswith(".failed.json")]
+    ci = lambda xs: tuple(round(v, 2) for v in dt.median_ci(xs)[1:3])
+    flat = " ".join(PAPER.read_text().split()) if PAPER.is_file() else ""
+    tokens = []
+
+    # test 3
+    s3, cmp_, fam = {}, {}, {}
+    for r in recs:
+        j = r["job"]
+        k = (j["trace"], j["fraction"])
+        if j["study"] == "sealed3":
+            s3.setdefault(k, {})[j["params"] or "base"] = r["counters"]["n_miss"]
+            fam[k] = j["extra"]["family"]
+        elif j["study"] == "sealed3cmp":
+            cmp_.setdefault(k, {})[j["extra"]["label"]] = r["counters"]["n_miss"]
+    rv = {k: 100 * (v["base"] - v["ghost-fp=0.25"]) / v["base"] for k, v in s3.items() if len(v) == 2}
+    if len(rv) == 48:
+        check("test 3: 48 cells, 46 gain", (48, 46), (len(rv), sum(x > 0 for x in rv.values())))
+        worst = min(rv, key=rv.get)
+        check("test 3 worst cell (−2.15%, cloudphysics_w15 10%)", (-2.15, ("cloudphysics_w15", "0.1")),
+              (round(rv[worst], 2), worst))
+        m3 = ("metastorage_block_traces_3", "0.1")
+        check("test 3 metaStorage 3 at 10%: −0.006%, 437 misses", (-0.006, 437),
+              (round(rv[m3], 3), s3[m3]["ghost-fp=0.25"] - s3[m3]["base"]))
+        claims = {"0.001": (0.83, 0.51, (0.50, 1.93), 1.60, (1.11, 0.56, 2.62, 0.91, 0.50)),
+                  "0.1": (1.73, 0.06, (0.02, 5.33), 2.70, (5.14, 0.75, 2.51, 3.75, 0.00))}
+        fams = ("Alibaba block", "CloudPhysics", "Tencent block", "Twitter", "metaStorage")
+        for f, (med, lb, two, mean, fm) in claims.items():
+            xs = sorted(x for k, x in rv.items() if k[1] == f)
+            check(f"test 3 {f} median / one-sided bound (k=8) / two-sided / mean", (med, lb, two, mean),
+                  (round(statistics.median(xs), 2), round(xs[7], 2), ci(xs), round(statistics.fmean(xs), 2)))
+            fmed = lambda fa: round(statistics.median(x for k, x in rv.items() if k[1] == f and fam[k] == fa), 2) + 0.0
+            check(f"test 3 {f} family medians", fm, tuple(fmed(fa) for fa in fams))  # + 0.0 turns -0.0 into 0.0
+        tokens += ["46 of 48", "−2.15%", "−0.006%, 437 misses", "+0.83%", "+1.73%", "+0.51%", "+0.06%",
+                   "[+0.50, +1.93]", "[+0.02, +5.33]", "+1.60%", "+2.70%", "+1.11, +0.56, +2.62, +0.91, +0.50",
+                   "+5.14, +0.75, +2.51, +3.75, +0.00"]
+        # descriptive comparisons on test 3
+        fewer = lambda lab, f: sum(1 for k in rv if k[1] == f and s3[k]["ghost-fp=0.25"] < cmp_[k][lab])
+        check("test 3: ghost fewer misses than S3FIFOd on 1 / 13 of 24", (1, 13), (fewer("s3fifod", "0.001"), fewer("s3fifod", "0.1")))
+        check("test 3: ghost fewer misses than S3-FIFO on 9 / 15 of 24", (9, 15), (fewer("s3fifo", "0.001"), fewer("s3fifo", "0.1")))
+        check("test 3: S3FIFOd worst at 0.1% against SIEVE (+0.05%)", 0.05, round(min(
+            100 * (s3[k]["base"] - cmp_[k]["s3fifod"]) / s3[k]["base"] for k in rv if k[1] == "0.001"), 2))
+        tokens += ["1 of 24 cells at 0.1% and 13 of 24 at 10%", "9 and 15 of 24", "(worst +0.05%)"]
+
+    # test 2 intervals (n=15: 96.5%)
+    s2 = {}
+    for r in recs:
+        if r["job"]["study"] == "sealed2":
+            s2.setdefault((r["job"]["trace"], r["job"]["fraction"]), {})[r["job"]["params"] or "base"] = r["counters"]["n_miss"]
+    r2 = {k: 100 * (v["base"] - v["ghost-fp=0.25"]) / v["base"] for k, v in s2.items()}
+    if r2:
+        check("test 2 intervals 0.1% / 10% and coverage", ((0.41, 1.58), (0.04, 2.52), "96.5%"),
+              (ci([x for k, x in r2.items() if k[1] == "0.001"]), ci([x for k, x in r2.items() if k[1] == "0.1"]),
+               dt.median_ci([x for k, x in r2.items() if k[1] == "0.1"])[3]))
+        tokens += ["[+0.41, +1.58]", "[+0.04, +2.52] (96.5% intervals)"]
+
+    # exploratory panel at exact sizes
+    cc = OUT / "review_20261206/consistency_corrected.csv"
+    if cc.is_file():
+        rows = list(csv.DictReader(cc.open()))
+        for f, med, two in (("0.001", 2.37, (0.58, 6.01)), ("0.1", 1.14, (0.08, 8.80))):
+            xs = [float(r["ghost-fp=0.25"]) for r in rows if r["fraction"] == f]
+            check(f"panel ghost-fp=0.25 {f} median and interval (n=21)", (21, med, two),
+                  (len(xs), round(statistics.median(xs), 2), ci(xs)))
+        check("panel interval coverage n=21 (97.3%)", "97.3%", dt.median_ci(list(range(21)))[3])
+        web = next(r for r in rows if r["trace"].startswith("fiu_webmail") and r["fraction"] == "0.1")
+        check("fiu_webmail 10%: fingerprints +37.7%, exact FIFO +11.5%", (37.7, 11.5),
+              (round(float(web["ghost-fp=0.25"]), 1), round(float(web["ghost-ratio=0.25"]), 1)))
+        tokens += ["+2.37% at 0.1% [+0.58, +6.01]", "[+0.08, +8.80] (97.3%)", "+37.7% against +11.5%"]
+
+    # diagnostic shares (tab:diag)
+    diag = {(r["job"]["trace"], r["job"]["fraction"], r["job"]["params"]): r["diag"] for r in recs
+            if r["job"]["study"] == "diag"}
+    for key, claim in ((("wiki_2019u", "0.1", "ghost-fp=0.5"), (13.9, 31.6, 53.4)),
+                       (("wiki_2019u", "0.1", "ghost-fp=0.25"), (11.9, 35.8, 50.8)),
+                       (("wiki_2019t", "0.1", "ghost-fp=0.5"), (15.9, 31.2, 48.3)),
+                       (("wiki_2019t", "0.1", "ghost-fp=0.25"), (15.1, 35.6, 46.7)),
+                       (("twitter_cluster41_sample10", "0.001", "ghost-fp=0.5"), (96.2, 0.4, 3.4))):
+        d = diag.get(key)
+        if d:
+            check(f"diag shares {key[0]} {key[1]} {key[2]}", claim,
+                  tuple(round(100 * d[x] / d["readmit"], 1) for x in ("redundant", "rescued", "wasted")))
+
+    # hand position (tab:hand)
+    hand_claims = {("twitter_cluster50", "0.001", False): (63.4, 72.6, 0.18, 89.3),
+                   ("twitter_cluster50", "0.001", True): (1.2, 9.3, 0.66, 65.2),
+                   ("twitter_cluster41_sample10", "0.001", False): (30.5, 30.6, 0.58, 31.6),
+                   ("twitter_cluster41_sample10", "0.001", True): (0.2, 0.4, 0.86, 1.8),
+                   ("wiki_2019t", "0.1", False): (7.9, 45.1, 0.15, 94.3),
+                   ("wiki_2019t", "0.1", True): (3.7, 34.3, 0.19, 90.3),
+                   ("wiki_2019u", "0.1", False): (19.6, 92.0, 0.05, 96.2),
+                   ("wiki_2019u", "0.1", True): (5.9, 50.1, 0.13, 89.9),
+                   ("tencent_photo1", "0.001", False): (14.9, 53.7, 0.15, 94.7),
+                   ("tencent_photo1", "0.001", True): (2.7, 23.7, 0.27, 91.4)}
+    for r in recs:
+        j = r["job"]
+        if j["study"] != "d5" and not j["id"].startswith("d5_"):
+            continue
+        key = (j["trace"], j["fraction"], bool(j.get("params")))
+        h = r["hand_rank"]
+        e = h["evictions"]
+        got = (round(100 * h["young1"] / e, 1), round(100 * h["young10"] / e, 1), round(h["rank_sum"] / e, 2),
+               round(100 * h["nohit"] / e, 1))
+        if key in hand_claims:
+            check(f"hand {key[0]} {key[1]} {'ghost' if key[2] else 'SIEVE'}", hand_claims[key], got)
+        if "expect_n_miss" in j.get("extra", {}):
+            check(f"hand run {j['id']} reproduces the study binary", j["extra"]["expect_n_miss"], r["counters"]["n_miss"])
+
+    d5m = {(r["job"]["trace"], bool(r["job"].get("params"))): r["counters"]["n_miss"] for r in recs
+           if r["job"]["id"].startswith("d5_tencent_photo1")}
+    if len(d5m) == 2:
+        check("tencent_photo1 0.1% ghost gain in the hand runs (3.2%)", 3.2,
+              round(100 * (d5m[("tencent_photo1", False)] - d5m[("tencent_photo1", True)]) / d5m[("tencent_photo1", False)], 1))
+        tokens.append("the ghost gains 3.2%")
+
+    # D2: byte and object miss reduction against sized SIEVE (tab:bytes), from the d2 records
+    d2c = {}
+    for r in recs:
+        j = r["job"]
+        if j["id"].startswith("d2_"):
+            d2c.setdefault((j["trace"], j["fraction"]), {})[j["extra"]["label"]] = (r["counters"]["n_miss_byte"],
+                                                                                   r["counters"]["n_miss"])
+    d2rel = lambda k, lab, i: 100 * (d2c[k]["sieve"][i] - d2c[k][lab][i]) / d2c[k]["sieve"][i]
+    sg = lambda x: f"{x:+.2f}".replace("-", "−")
+    for t in ("wiki_2019t", "wiki_2019u", "tencent_photo1", "tencent_photo2"):
+        for f, fl in (("0.001", "0.1%"), ("0.1", "10%")):
+            k = (t, f)
+            if k in d2c and len(d2c[k]) == 4:
+                row = f"| `{t}` | {fl} | " + " | ".join(f"{sg(d2rel(k, l, 0))} / {sg(d2rel(k, l, 1))}"
+                                                     for l in ("fp0.25", "s3fifo", "s3fifod")) + " |"
+                check(f"tab:bytes row {t} {fl}", True, row in PAPER.read_text())
+    prim = [k for k in d2c if k[0] in ("wiki_2019t", "wiki_2019u", "tencent_photo1", "tencent_photo2")]
+    if len(prim) == 8 and all(len(d2c[k]) == 4 for k in prim):
+        check("D2 ghost reduces byte misses on 7 of 8 cells", 7, sum(d2rel(k, "fp0.25", 0) > 0 for k in prim))
+        others = [abs(d2rel(k, "fp0.25", 0) - d2rel(k, "fp0.25", 1)) for k in prim if k != ("wiki_2019u", "0.1")]
+        check("D2 byte/object differ by at most 0.53 elsewhere", 0.53, round(max(others), 2))
+        small = [k for k in prim if k[1] == "0.001"]
+        check("D2 at 0.1% S3-FIFO beats ghost in bytes on 4, S3FIFOd on 3", (4, 3),
+              tuple(sum(d2rel(k, l, 0) > d2rel(k, "fp0.25", 0) for k in small) for l in ("s3fifo", "s3fifod")))
+        tokens += ["differ by at most 0.53 points", "ghost gains 0.85-0.88%"]
+
+    # D4: cache-size sweep over nine traces
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location("descriptive_tables", ROOT / "scripts/descriptive_tables.py")
+    _dt = _ilu.module_from_spec(_sp)
+    _sp.loader.exec_module(_dt)
+    d4r = _dt.d4_rows()[0]
+    if len(d4r) == 54 and all(r[k] is not None for r in d4r for k in ("fp0.25", "s3fifo", "s3fifod")):
+        fr = ("0.001", "0.005", "0.01", "0.02", "0.05", "0.1")
+        md = {(f, k): statistics.median(r[k] for r in d4r if r["fraction"] == f) for f in fr for k in ("fp0.25", "s3fifo", "s3fifod")}
+        check("D4 ghost medians by size", [3.19, 3.44, 1.58, 0.75, 0.77, 1.08], [round(md[(f, "fp0.25")], 2) for f in fr])
+        loss = [r for r in d4r if r["fp0.25"] < 0]
+        check("D4 ghost loses on 6 of 54, 4 on wiki_2019u, worst -2.53", (6, 4, -2.53),
+              (len(loss), sum(r["trace"] == "wiki_2019u" for r in loss), round(min(r["fp0.25"] for r in loss), 2)))
+        check("D4 S3-FIFO and S3FIFOd medians above the ghost up to 5%", True,
+              all(md[(f, k)] > md[(f, "fp0.25")] for f in fr[:5] for k in ("s3fifo", "s3fifod")))
+        check("D4 medians at 0.5% (+6.09, +5.37) and 10% (+1.08 +0.80 +0.93)", ([6.09, 5.37], [1.08, 0.80, 0.93]),
+              ([round(md[("0.005", k)], 2) for k in ("s3fifo", "s3fifod")],
+               [round(md[("0.1", k)], 2) for k in ("fp0.25", "s3fifo", "s3fifod")]))
+        beat = lambda k, fs: sum(r["fp0.25"] > r[k] for r in d4r if r["fraction"] in fs)
+        check("D4 ghost beats S3-FIFO 14, S3FIFOd 11 of 54; at 5-10% 10 and 7", (14, 11, 10, 7),
+              (beat("s3fifo", fr), beat("s3fifod", fr), beat("s3fifo", fr[4:]), beat("s3fifod", fr[4:])))
+        w = {r["fraction"]: r for r in d4r if r["trace"] == "wiki_2019u"}
+        check("D4 wiki_2019u: all lose from 1%, ghost least; 10% values", (True, [-2.17, -6.08, -8.9]),
+              (all(max(w[f][k] for k in ("fp0.25", "s3fifo", "s3fifod")) < 0 and w[f]["fp0.25"] == max(w[f][k] for k in ("fp0.25", "s3fifo", "s3fifod")) for f in fr[2:]),
+               [round(w["0.1"][k], 2) for k in ("fp0.25", "s3fifo", "s3fifod")]))
+        tokens += ["+3.19% at 0.1% and +3.44% at 0.5%", "loses on 6 of 54 cells", "(+1.08%, +0.80%, +0.93%)",
+                   "S3-FIFO on 14 of 54 and than S3FIFOd on 11"]
+
+    # D3: S3-FIFO, S3FIFOd and TwoQ on the 100 earlier cells
+    d3r, d3n = _dt.d3_rows()
+    if d3n == 100 and len(d3r) == 300 and all(r["ghost_rel"] is not None for r in d3r):
+        sel = lambda f, k: [r for r in d3r if r["fraction"] == f and r["policy"] == k]
+        gb = lambda f, k: sum(r["ghost_rel"] > r["rel"] for r in sel(f, k))
+        check("D3 ghost beats S3FIFOd/S3-FIFO/TwoQ on (7,14,21) of 50 at 0.1%, (11,22,35) at 10%",
+              ((7, 14, 21), (11, 22, 35)), tuple(tuple(gb(f, k) for k in ("s3fifod", "s3fifo", "twoq")) for f in ("0.001", "0.1")))
+        gap = {f: _dt.median_ci([r["ghost_rel"] - r["rel"] for r in sel(f, "s3fifod")]) for f in ("0.001", "0.1")}
+        check("D3 ghost-minus-S3FIFOd medians -0.57, -0.63, intervals below zero", ([-0.57, -0.63], True),
+              ([round(gap[f][0], 2) for f in ("0.001", "0.1")], all(gap[f][2] < 0 for f in ("0.001", "0.1"))))
+        lose = {f: [r for r in sel(f, "s3fifod") if r["rel"] < 0] for f in ("0.001", "0.1")}
+        worst = {f: min(lose[f], key=lambda r: r["rel"]) for f in lose}
+        check("D3 S3FIFOd loses to SIEVE on 3 (worst -6.17) and 7 (worst -8.90, wiki_2019u)",
+              (3, -6.17, 7, -8.9, True), (len(lose["0.001"]), round(worst["0.001"]["rel"], 2), len(lose["0.1"]),
+                                           round(worst["0.1"]["rel"], 2), worst["0.1"]["trace"].startswith("wiki_2019u")))
+        tokens += ["S3FIFOd on 7 of 50 cells at 0.1% and 11 of 50 at 10%", "(median gaps −0.57% and −0.63%",
+                   "than S3-FIFO on 14 and 22, and than TwoQ on 21 and 35", "(worst −6.17%)", "(worst −8.90%, `wiki_2019u`)"]
+
+    # D1: round-3 throughput and per-request costs (throughput_protocol.md amendment 2)
+    tp = ROOT / "local_results/throughput"
+    if (tp / "summary_round3.json").is_file():
+        rat = {(r["comparison"], r["capacity"], int(r["threads"])): float(r["ratio_of_medians"])
+               for r in csv.DictReader((tp / "throughput_ratios_all_round3.csv").open())}
+        g = [rat[("sieve_ghost / sieve", c, n)] for c in ("large", "small") for n in (1, 8)]
+        f = [rat[("sieve_ghost / s3fifo", c, n)] for c in ("large", "small") for n in (1, 8)]
+        check("D1 ghost/SIEVE at 1, 8 threads (0.93 0.90 0.89 0.93)", [0.93, 0.90, 0.89, 0.93], [round(x, 2) for x in g])
+        check("D1 ghost/S3-FIFO at 1, 8 threads (1.48 1.25 1.36 1.26)", [1.48, 1.25, 1.36, 1.26], [round(x, 2) for x in f])
+        check("D1 ghost slowdown range 7-11%", (7, 11), (round(100 * (1 - max(g))), round(100 * (1 - min(g)))))
+        check("D1 ghost speedup over S3-FIFO 25-48%", (25, 48), (round(100 * (min(f) - 1)), round(100 * (max(f) - 1))))
+        cost = {r["policy"]: r for r in json.loads((tp / "summary_round3.json").read_text())["costs"]}
+        hit = [round(cost[p]["ns_per_hit_median"]) for p in ("sieve", "sieve_ghost", "s3fifo")]
+        miss = [round(cost[p]["ns_per_miss_median"]) for p in ("sieve", "sieve_ghost", "s3fifo")]
+        check("D1 ns per hit (98 99 120) and miss (38 39 86)", ([98, 99, 120], [38, 39, 86]), (hit, miss))
+        check("D1 ghost adds under 1 ns per hit and per miss", True,
+              all(0 <= cost["sieve_ghost"][k] - cost["sieve"][k] < 1 for k in ("ns_per_hit_median", "ns_per_miss_median")))
+        check("D1 S3-FIFO hit 21 ns slower than SIEVE", 21, round(cost["s3fifo"]["ns_per_hit_median"] - cost["sieve"]["ns_per_hit_median"]))
+        busy = [json.loads(l)["context"]["background_busy_before"] for name in ("runs_round3.jsonl", "costs_round3.jsonl")
+                for l in (tp / name).open()]
+        check("D1 every run started below 25% background load", True, max(busy) < 0.25)
+        tokens += ["0.93× SIEVE's throughput", "1.48× and 1.25×", "98, 99 and 120 ns", "38, 39 and 86 ns",
+                   "7-11% slower than SIEVE and 25-48% faster"]
+
+    # Belady on the three Meta CDN traces, from the prefix records
+    bp = OUT / "belady_prefix.csv"
+    if bp.is_file():
+        gap = {(r["trace"], r["capacity"]): 100 * (float(r["sieve_prefix"]) - float(r["offline_belady"]))
+               / float(r["offline_belady"]) for r in csv.DictReader(bp.open())}
+        span = lambda f: (round(min(v for k, v in gap.items() if k[1] == f), 1), round(max(v for k, v in gap.items() if k[1] == f), 1))
+        check("Belady gap 0.1% / 10% (13.7-15.2, 5.8-10.3)", ((13.7, 15.2), (5.8, 10.3)), (span("0.001"), span("0.1")))
+        tokens += ["13.7-15.2%", "5.8-10.3%"]
+
+    for token in tokens:
+        check(f"paper states {token}", True, token in flat)
+    check("paper has no [TBD placeholder", 0, flat.count("[TBD"))
 
 
 if __name__ == "__main__":

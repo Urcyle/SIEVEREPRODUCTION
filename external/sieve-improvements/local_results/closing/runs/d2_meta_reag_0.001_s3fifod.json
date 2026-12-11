@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "d2_meta_reag_0.001_s3fifod",
+  "study": "d2",
+  "trace": "meta_reag",
+  "path": "data/metaCDN/meta_reag.oracleGeneral.zst",
+  "binary": "build/sieve-improve/bin/cachesim",
+  "policy": "s3fifod",
+  "capacity": 181175213422,
+  "params": null,
+  "est_gib": 0.51,
+  "fraction": "0.001",
+  "seed": null,
+  "admission": null,
+  "trace_sha256": "ff1d6b211ccf66a4115b3d532a82eb2710d6d94582da993a2ba24c7552f19039",
+  "sized": true,
+  "extra": {
+   "label": "s3fifod",
+   "group": "saturated",
+   "footprint_bytes": 181175213422620,
+   "unique_objects": 12262537,
+   "ghost_entries": 3065,
+   "saturated_requests": 198055
+  }
+ },
+ "command": [
+  "build/sieve-improve/bin/cachesim",
+  "data/metaCDN/meta_reag.oracleGeneral.zst",
+  "oracleGeneral",
+  "s3fifod",
+  "181175213422",
+  "--num-thread",
+  "1",
+  "--warmup-sec",
+  "-1"
+ ],
+ "started_utc": "2026-12-09T00:38:22.761515+00:00",
+ "wall_seconds": 45.9,
+ "returncode": 0,
+ "binary_sha256": "a3af37bb5d373285617991ad3b22dfc035fc5da357113470f4d6bb8c5629dbd4",
+ "peak_rss_kib": 569896,
+ "status": "complete",
+ "counters": {
+  "policy": "S3FIFOd-Clock2-1",
+  "cache_size": 181175213422,
+  "n_req": 45623306,
+  "n_miss": 19937612,
+  "n_req_byte": 1258018393509570,
+  "n_miss_byte": 280160948404870
+ }
+}

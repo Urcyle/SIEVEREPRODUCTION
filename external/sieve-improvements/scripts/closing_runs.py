@@ -30,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "local_results/closing/runs"
 GIB = 1024 ** 3
-HEADROOM = 4 * GIB
+HEADROOM = int(float(os.environ.get("CLOSING_HEADROOM_GIB", "4")) * GIB)  # free memory kept beside a run
 COUNTERS = re.compile(r"SIEVE_COUNTERS policy=(\S+) cache_size=(\d+) n_req=(\d+) n_miss=(\d+)"
                       r"(?: n_req_byte=(\d+) n_miss_byte=(\d+))?")
 HAND = re.compile(r"SIEVE_HAND_RANK (.*)")  # amendment 15 D5 (build/sieve-improve-rank)

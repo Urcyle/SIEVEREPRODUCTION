@@ -1,0 +1,25 @@
+scope,comparison,capacity,threads,n_pairs,ratio_of_medians,min_pass_ratio,max_pass_ratio
+background busy < 25%,sieve_ghost / sieve,large,1,7,0.9277,0.92,0.9557
+background busy < 25%,sieve_ghost / sieve,large,2,7,0.9187,0.8741,0.9642
+background busy < 25%,sieve_ghost / sieve,large,4,7,0.9057,0.8835,0.937
+background busy < 25%,sieve_ghost / sieve,large,8,7,0.8994,0.8841,0.9954
+background busy < 25%,sieve_ghost / sieve,small,1,7,0.8852,0.8044,0.9498
+background busy < 25%,sieve_ghost / sieve,small,2,7,0.9052,0.8433,0.9647
+background busy < 25%,sieve_ghost / sieve,small,4,7,0.9776,0.8825,1.0111
+background busy < 25%,sieve_ghost / sieve,small,8,7,0.9323,0.879,1.0103
+background busy < 25%,sieve_ghost / s3fifo,large,1,7,1.4834,1.4637,1.4972
+background busy < 25%,sieve_ghost / s3fifo,large,2,7,1.4864,1.4166,1.5595
+background busy < 25%,sieve_ghost / s3fifo,large,4,7,1.2733,1.235,1.305
+background busy < 25%,sieve_ghost / s3fifo,large,8,7,1.2538,1.2174,1.3081
+background busy < 25%,sieve_ghost / s3fifo,small,1,7,1.3616,1.2627,1.4462
+background busy < 25%,sieve_ghost / s3fifo,small,2,7,1.139,1.0718,1.2341
+background busy < 25%,sieve_ghost / s3fifo,small,4,7,1.1525,1.0458,1.2222
+background busy < 25%,sieve_ghost / s3fifo,small,8,7,1.2614,1.1356,1.3465
+background busy < 25%,s3fifo / sieve,large,1,7,0.6254,0.6197,0.6401
+background busy < 25%,s3fifo / sieve,large,2,7,0.6181,0.6054,0.6369
+background busy < 25%,s3fifo / sieve,large,4,7,0.7113,0.6872,0.7322
+background busy < 25%,s3fifo / sieve,large,8,7,0.7173,0.7096,0.7716
+background busy < 25%,s3fifo / sieve,small,1,7,0.6501,0.6056,0.6645
+background busy < 25%,s3fifo / sieve,small,2,7,0.7947,0.7445,0.8374
+background busy < 25%,s3fifo / sieve,small,4,7,0.8483,0.7712,0.901
+background busy < 25%,s3fifo / sieve,small,8,7,0.7391,0.6951,0.8563

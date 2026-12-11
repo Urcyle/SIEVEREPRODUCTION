@@ -1,0 +1,31 @@
+24 of 24 jobs to run
+done d4_tencent_photo1_0.02_s3fifod miss=969473367 wall=6184s
+done d4_tencent_photo1_0.02_s3fifo miss=969738960 wall=5972s
+done d4_tencent_photo1_0.02_fp0.25 miss=980676421 wall=2204s
+done d4_tencent_photo1_0.02_fifo miss=1200419509 wall=1577s
+done d4_tencent_photo1_0.02_sieve miss=1004025959 wall=2702s
+done d4_tencent_photo1_0.01_s3fifod miss=1141356826 wall=6771s
+done d4_tencent_photo1_0.01_s3fifo miss=1136713122 wall=3629s
+done d4_tencent_photo1_0.01_fp0.25 miss=1161416059 wall=1690s
+done d4_tencent_photo1_0.01_fifo miss=1418617705 wall=1477s
+Exception in thread Thread-1 (worker):
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/threading.py", line 1083, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/threading.py", line 1025, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/closing_runs.py", line 141, in worker
+    run_one(job)
+    ~~~~~~~^^^^^
+  File "scripts/closing_runs.py", line 94, in run_one
+    text = "\n".join(l for l in log.read_text(errors="replace").splitlines() if "SIEVE_" in l or "rror" in l)
+                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'local_results/closing/runs/d4_tencent_photo1_0.01_sieve.log'

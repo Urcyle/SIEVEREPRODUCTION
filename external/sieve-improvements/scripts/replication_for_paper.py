@@ -46,11 +46,22 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecol
                      "axes.spines.right": False, "savefig.dpi": 220})
 
 
-def paper_points() -> dict:
+def tick_shift() -> dict:
+    """Label-calibrated minus tick-calibrated value per panel (config/paper_fig4_digitization.json, measured by
+    scripts/measure_fig4_digitization.py): the extracted values sit this much too high."""
+    d = json.loads((ROOT / "config/paper_fig4_digitization.json").read_text())["panels"]
+    return {size: d[size]["label_minus_tick_value_shift"] for size in d}
+
+
+def paper_points(tick_calibrated: bool = True) -> dict:
+    """The paper's Fig. 4 dots. By default corrected to the drawn tick marks (the extraction calibrated on the tick
+    labels' centres, which sit a constant 0.17 pt below the ticks)."""
+    shift = tick_shift() if tick_calibrated else {}
     pts: dict = {}
     for r in csv.DictReader((ROOT / "config/paper_fig4_points.csv").open()):
         if r["dataset"] in DATASETS:
-            pts.setdefault((r["dataset"], r["size_label"], r["algo"]), []).append(float(r["value"]))
+            v = float(r["value"]) - shift.get(r["size_label"], 0.0)
+            pts.setdefault((r["dataset"], r["size_label"], r["algo"]), []).append(v)
     return pts
 
 
@@ -107,6 +118,9 @@ def main() -> None:
     # Distance from each of our points to the nearest paper dot of the same dataset, size and algorithm.
     dist = {algo: max(min(abs(v - p) for p in paper[(ds, size, algo)]) for ds in DATASETS for size in SIZES
                       for v in ours[(ds, size, algo)]) for algo in ALGOS}
+    label = paper_points(tick_calibrated=False)
+    dist_label = {algo: max(min(abs(v - p) for p in label[(ds, size, algo)]) for ds in DATASETS for size in SIZES
+                            for v in ours[(ds, size, algo)]) for algo in ALGOS}
     means = {r["size"]: r for r in csv.DictReader(
         (ROOT / "local_results/independent_replication/fig3_twitter_means.csv").open()) if r["algo"] == "SIEVE"}
     summ = json.loads((ROOT / "local_results/independent_replication/summary.json").read_text())
@@ -116,6 +130,8 @@ def main() -> None:
     out = {
         "fig4_own_traces": {ds: list(v[3]) for ds, v in DATASETS.items()},
         "fig4_own_max_distance_to_nearest_paper_dot": {a: round(d, 4) for a, d in dist.items()},
+        "fig4_own_max_distance_label_calibrated": {a: round(d, 4) for a, d in dist_label.items()},
+        "fig4_digitization_shift": tick_shift(),
         "fig4_snapshot_sieve_cells": summ["fig4_theirs_sieve_cells"],
         "fig4_snapshot_sieve_max_distance": summ["fig4_theirs_sieve_max_distance_to_nearest_dot"],
         "fig4_snapshot_deterministic_within_0.0005": [summ["fig4_theirs_deterministic_cells_within_0.0005"],
