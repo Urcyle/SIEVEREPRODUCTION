@@ -12,7 +12,7 @@ git submodule update --init external/NSDI24-SIEVE
 cd external/NSDI24-SIEVE
 # The patches build on each other, in this order:
 #   1. NSDI24-SIEVE-build-fix: builds with newer compilers (no simulator code changed)
-#   2. SIEVE-G: external/sieve-g, SIEVE with a ghost list, a new algorithm "sieveg[-<ratio>]";
+#   2. SIEVE-G: improvements/sieve-g, SIEVE with a ghost list, a new algorithm "sieveg[-<ratio>]";
 #      it changes no other algorithm
 #   3. SIEVE-G-fp: SIEVE-G's optional lean ghost of 16-bit fingerprints, "sieveg-fp[-<ratio>]"
 # Find the last one already applied, and apply the ones after it.

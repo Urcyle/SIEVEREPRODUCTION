@@ -34,7 +34,7 @@ g1)
 	: > "$log"
 	for a in 0.8 1.0 1.2; do
 		t=$G/tests/data/zipf_${a}_m10000_n10000000_s1.oracleGeneral
-		[[ -f $t ]] || $PY -I "$ROOT/external/fig8/fig8/gen_trace.py" -m 10000 -n 10000000 --alpha $a --seed 1 -o "$t"
+		[[ -f $t ]] || $PY -I "$ROOT/reproduction/fig8/fig8/gen_trace.py" -m 10000 -n 10000000 --alpha $a --seed 1 -o "$t"
 		sim "$log" "$t" sieve,sieveg-0 0.001,0.01,0.1
 	done
 	$PY -I - "$log" <<'EOF'

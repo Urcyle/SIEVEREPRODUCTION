@@ -12,9 +12,9 @@ __pycache__/
 # build output: compiled tools (the simulator builds inside external/NSDI24-SIEVE/libCacheSim/_build,
 # which the submodule's own .gitignore covers)
 *.o
-external/fig8/fig8/popular_ratio
-external/fig9/fig9/sieve_hand
-external/sieve-fig4/tools/blru_bitmap
+reproduction/fig8/fig8/popular_ratio
+reproduction/fig9/fig9/sieve_hand
+reproduction/sieve-fig4/tools/blru_bitmap
 
 # run scratch: cachesim's result/ folders, temporary files, logs of interrupted passes, locks
 result/

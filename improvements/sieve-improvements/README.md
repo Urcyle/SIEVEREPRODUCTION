@@ -1,6 +1,6 @@
 # SIEVE improvement, round two: a sized fingerprint ghost
 
-Round one ([`external/sieve-g/`](../sieve-g/)) added a ghost list of recently evicted ids to SIEVE. It passed its
+Round one ([`improvements/sieve-g/`](../sieve-g/)) added a ghost list of recently evicted ids to SIEVE. It passed its
 pre-registered rule on 29 held-out Twitter clusters. Round two asks a follow-up question: does a cheaper ghost whose
 size is a parameter hold up on sealed traces under a stricter protocol? The ghost here is a direct-mapped table of
 ⌊g·C⌋ 32-bit fingerprints, costing 33·g bits per cache slot.
